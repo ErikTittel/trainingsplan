@@ -155,8 +155,8 @@
       },
       "exercises": [
         {
-          "id": "trap-bar-hang-pull",
-          "name": "Trap-Bar-Hang-Pull (explosiv, Neutralgriff, Straps)",
+          "id": "hang-power-clean",
+          "name": "Hang Power Clean",
           "rest": "90 s",
           "phaseProgression": {
             "phase1": "4×3, leicht und schnell",
@@ -165,13 +165,7 @@
           },
           "tempo": "explosiv",
           "rpe": "6–7",
-          "why": "Schnelligkeit und Hüftkraft mit kleinem Kniewinkel wie beim Clean, aber ohne Fangposition – das rechte Handgelenk bleibt neutral",
-          "instructions": [
-            "Aus dem Stand die Trap-Bar bis knapp über die Knie absenken (Hüfte nach hinten, Knie nur leicht gebeugt)",
-            "Explosiv die Hüfte strecken bis auf die Fußballen, Arme bleiben lang, Handgelenke gerade",
-            "Kontrolliert zurück in den Stand, kurze Pause, nächste Wiederholung"
-          ],
-          "instructionsNote": "Ersetzt den Hang Power Clean: Die Fangposition zwingt das Handgelenk in Überstreckung und Rotation. Wird eine Wiederholung sichtbar langsamer, ist die Last zu hoch.",
+          "why": "Schnelligkeit und Hüftkraft mit kleinem Kniewinkel. Explosive Dreifach-Streckung aus Hüfte, Knie und Sprunggelenk",
           "log": {
             "fields": [
               "weight"
@@ -179,8 +173,8 @@
           }
         },
         {
-          "id": "trap-bar-rdl",
-          "name": "Trap-Bar-RDL (Neutralgriff, Straps)",
+          "id": "rdl",
+          "name": "Rumänisches Kreuzheben",
           "rest": "2 min",
           "phaseProgression": {
             "phase1": "3×8",
@@ -193,7 +187,7 @@
             "phase3": "2-1-1"
           },
           "rpe": "7 → 8",
-          "why": "Hüftstrecker für Sprint und Laufökonomie, kaum Kniebelastung; die Trap-Bar ersetzt die Langhantel, deren Obergriff das Handgelenk rotiert",
+          "why": "Hüftstrecker für Sprint und Laufökonomie, kaum Kniebelastung",
           "log": {
             "fields": [
               "weight"
@@ -241,7 +235,7 @@
             "phase3": "2-0-1"
           },
           "rpe": "8",
-          "why": "Zug-Hypertrophie; der Parallelgriff hält das Handgelenk neutral und schont den Zeigefinger. Bei nachlassendem Griff Straps nutzen, damit der Zug und nicht der Griff limitiert",
+          "why": "Zug-Hypertrophie; der Parallelgriff hält das Handgelenk neutral und schont den Zeigefinger.",
           "log": {
             "fields": [
               "addedWeight"
@@ -342,7 +336,7 @@
         },
         {
           "id": "spanish-squat",
-          "name": "Spanish Squat (Isometrik mit Band)",
+          "name": "Spanish Squat",
           "phaseProgression": {
             "phase1": "2×40 s",
             "phase2": "2×40 s",
@@ -359,8 +353,8 @@
           }
         },
         {
-          "id": "beinpresse",
-          "name": "Beinpresse (limitierte ROM)",
+          "id": "squat",
+          "name": "Front- oder Back-Squat (limitierte ROM)",
           "rest": "2–2,5 min",
           "phaseProgression": {
             "phase1": "4×8",
@@ -373,8 +367,7 @@
             "phase3": "2-1-X"
           },
           "rpe": "7 → 8",
-          "why": "Quadrizeps-Hypertrophie; Tiefenlimit: ca. 70° → 90° → parallel. Keine Handgelenk-Überstreckung wie bei Back oder Front Squat",
-          "instructionsNote": "Alternative: Belt Squat zur Box, Hände locker an den Griffen.",
+          "why": "Quadrizeps-Hypertrophie; Tiefenlimit: ca. 70° → 90° → parallel.",
           "log": {
             "fields": [
               "weight"
@@ -392,7 +385,7 @@
           },
           "tempo": "3-1-1",
           "rpe": "7–8",
-          "why": "spezifisch und einbeinig; hier wird zuerst die Tiefe gesteigert, dann die Last. Last als Weste oder Kurzhanteln im Neutralgriff seitlich am Körper",
+          "why": "spezifisch und einbeinig; hier wird zuerst die Tiefe gesteigert, dann die Last.",
           "log": {
             "fields": [
               "weight"
@@ -427,7 +420,7 @@
           },
           "tempo": "3-1-1",
           "rpe": "8",
-          "why": "Achilles und Sprunggelenk; bei Seitendifferenz links einen Extrasatz. Zusatzlast als Weste oder Kurzhantel im Neutralgriff; rechts nur mit Unterarm oder lockerer Faust abstützen, nie mit flacher Hand",
+          "why": "Achilles und Sprunggelenk",
           "log": {
             "fields": [
               "addedWeight"
@@ -445,7 +438,7 @@
           },
           "tempo": "3-1-1",
           "rpe": "8",
-          "why": "Push-Frequenz; Liegestützgriffe oder Kurzhanteln im Neutralgriff statt flacher Hand, damit das Handgelenk nicht überstreckt",
+          "why": "Push-Frequenz; Liegestützgriffe oder Kurzhanteln im Neutralgriff",
           "log": {
             "fields": [
               "addedWeight"
@@ -523,8 +516,8 @@
           }
         },
         {
-          "id": "schraegbank",
-          "name": "Schrägbank (Kurzhantel, Neutralgriff)",
+          "id": "bankdruecken",
+          "name": "Bankdrücken",
           "rest": "2 min",
           "phaseProgression": {
             "phase1": "4×8–10",
@@ -537,7 +530,7 @@
             "phase3": "2-1-1"
           },
           "rpe": "8",
-          "why": "Brust und Schulter; Handflächen zueinander, Handgelenk gerade über dem Unterarm",
+          "why": "Brust und Schulter",
           "log": {
             "fields": [
               "weight"
@@ -616,7 +609,7 @@
           },
           "tempo": "statisch",
           "rpe": "7",
-          "why": "Adduktoren und Rumpf für Richtungswechsel; auf dem Unterarm, Faust in Neutralstellung – nie auf der Hand",
+          "why": "Adduktoren und Rumpf für Richtungswechsel; auf dem Unterarm",
           "log": {
             "fields": [
               "seconds"
@@ -655,14 +648,9 @@
   ],
   "retiredExercises": [
     {
-      "id": "hang-power-clean",
-      "name": "Hang Power Clean",
-      "retired": "2026-11-22"
-    },
-    {
-      "id": "rdl",
-      "name": "Rumänisches Kreuzheben (Straps)",
-      "retired": "2026-11-22"
+          "id": "trap-bar-hang-pull",
+          "name": "Trap-Bar-Hang-Pull (explosiv, Neutralgriff, Straps)",
+          "retired": "2026-12-10"
     },
     {
       "id": "kniebeuge-box",
@@ -673,6 +661,21 @@
       "id": "ringrudern",
       "name": "Optional bei Zeitnot streichen: Ringrudern",
       "retired": "2026-11-22"
+    },
+    {
+      "id": "beinpresse",
+      "name": "Beinpresse (limitierte ROM)",
+      "retired": "2026-12-10"
+    },
+    {
+      "id": "schraegbank",
+      "name": "Schrägbank (Kurzhantel, Neutralgriff)",
+      "retired": "2026-12-10"
+    },
+    {
+      "id": "trap-bar-rdl",
+      "name": "Trap-Bar-RDL (Neutralgriff, Straps)",
+      "retired": "2026-12-10"
     }
   ],
   "jumpAndSpeedProgression": {
