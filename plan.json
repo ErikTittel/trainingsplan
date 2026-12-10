@@ -2,7 +2,7 @@
   "title": "12-Wochen-Trainingsplan: Muskelaufbau mit Lauf-Support",
   "created": "12. Oktober 2026",
   "startDate": "2026-10-12",
-  "basicIdea": "Ein 3-Tage-Ganzkörperplan mit wechselnden Schwerpunkten (Zug und Hüfte / Beine und Elastizität / Druck und Beschleunigung). Er baut Muskeln mit langsamem, gelenkschonendem Tempo auf, erweitert Kniebeugetiefe und Sprungbelastung stufenweise und nutzt Hang Power Cleans, Kabel-Rotationen und Widerstandsband-Starts als Schnelligkeitsreiz ohne harte Stöße. Das rechte Handgelenk ist wieder belastbar; Neutralgriff-Varianten bleiben als Ausweichmöglichkeit, falls es sich meldet.",
+  "basicIdea": "Ein 3-Tage-Ganzkörperplan mit wechselnden Schwerpunkten (Zug und Hüfte / Beine und Elastizität / Druck, Hüfte und Beschleunigung). Er baut Muskeln mit langsamem, gelenkschonendem Tempo auf, erweitert Kniebeugetiefe und Sprungbelastung stufenweise und nutzt Hang Power Cleans, Kabel-Rotationen und Widerstandsband-Starts als Schnelligkeitsreiz ohne harte Stöße. Das rechte Handgelenk ist wieder belastbar; Neutralgriff-Varianten bleiben als Ausweichmöglichkeit, falls es sich meldet.",
   "assumptions": [
     "Lauftraining: 2–3 Läufe pro Woche, davon einer lang und einer mit Qualität.",
     "Explosive Übungen werden nach Bewegungsgeschwindigkeit dosiert: Die Last bleibt so, dass jede Wiederholung schnell bleibt.",
@@ -107,7 +107,7 @@
     },
     {
       "day": "Sa",
-      "content": "Einheit 3 (Druck, Beschleunigung)"
+      "content": "Einheit 3 (Druck, Hüfte, Beschleunigung)"
     },
     {
       "day": "So",
@@ -492,7 +492,7 @@
     },
     {
       "id": "e3",
-      "title": "Einheit 3 – Druck und Beschleunigung",
+      "title": "Einheit 3 – Druck, Hüfte und Beschleunigung",
       "day": "Sa",
       "warmup": {
         "duration": "9 Min",
@@ -542,6 +542,23 @@
           "instructionsNote": "Die Kabel-Rotation ersetzt Medball-Brustpass und Rotationswurf: Abwurf und Fangen belasten das Handgelenk in Beugung und Überstreckung. Alternative zu den Band-Starts: Laufband-Gehen bergauf bei 10–12 % Steigung, 6×20–30 s zügig statt Strecke.",
           "log": {
             "fields": []
+          }
+        },
+        {
+          "id": "hip-thrust",
+          "name": "Hip Thrust",
+          "phaseProgression": {
+            "phase1": "3×10",
+            "phase2": "3×8–10",
+            "phase3": "3×8–10"
+          },
+          "tempo": "2-1-1",
+          "rpe": "8",
+          "why": "Gesäß für Sprint und Lauf, ohne Knielast; direkt nach den Antritten, solange die Hüfte frisch ist; Hip-Thrust-Maschine",
+          "log": {
+            "fields": [
+              "weight"
+            ]
           }
         },
         {
@@ -609,23 +626,6 @@
               "weight"
             ],
             "step": 1
-          }
-        },
-        {
-          "id": "hip-thrust",
-          "name": "Hip Thrust",
-          "phaseProgression": {
-            "phase1": "3×10",
-            "phase2": "3×8–10",
-            "phase3": "3×8–10"
-          },
-          "tempo": "2-1-1",
-          "rpe": "8",
-          "why": "Gesäß für Sprint und Lauf, ohne Knielast; Hip-Thrust-Maschine",
-          "log": {
-            "fields": [
-              "weight"
-            ]
           }
         },
         {
