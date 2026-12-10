@@ -121,8 +121,8 @@ Bedienelemente im Bereich sind mindestens 48 px hoch.
 
 | Art der Übung | Beispiele | Felder |
 |---|---|---|
-| Gewicht | Kreuzheben, Kniebeuge, Schrägbank, Shrimp-Squat | Gewicht (kg) |
-| Körpergewicht | Klimmzug, Liegestütz, Ringrudern, Einbein-Wadenheben | Zusatzlast (kg), leer = ohne |
+| Gewicht | Kreuzheben, Squat, Bankdrücken, Shrimp-Squat | Gewicht (kg) |
+| Körpergewicht | Klimmzug, Liegestütz, Einbein-Wadenheben | Zusatzlast (kg), leer = ohne |
 | Zeit | Copenhagen Plank | Zeit (s) |
 | Zeit und Gewicht | Spanish Squat | Zeit (s), Gewicht (kg) |
 | Block | Sprung-, Beschleunigungsblock | keine (nur Power und Kommentar) |

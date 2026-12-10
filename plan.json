@@ -2,7 +2,7 @@
   "title": "12-Wochen-Trainingsplan: Muskelaufbau mit Lauf-Support",
   "created": "12. Oktober 2026",
   "startDate": "2026-10-12",
-  "basicIdea": "Ein 3-Tage-Ganzkörperplan mit wechselnden Schwerpunkten (Zug und Hüfte / Beine und Elastizität / Druck und Beschleunigung). Er baut Muskeln mit langsamem, gelenkschonendem Tempo auf, erweitert Kniebeugetiefe und Sprungbelastung stufenweise und nutzt explosive Trap-Bar-Züge, Kabel-Rotationen und Widerstandsband-Starts als Schnelligkeitsreiz ohne harte Stöße. Alle Zug- und Druckübungen laufen im Neutralgriff, damit das rechte Handgelenk weder rotiert noch gebeugt oder überstreckt wird.",
+  "basicIdea": "Ein 3-Tage-Ganzkörperplan mit wechselnden Schwerpunkten (Zug und Hüfte / Beine und Elastizität / Druck und Beschleunigung). Er baut Muskeln mit langsamem, gelenkschonendem Tempo auf, erweitert Kniebeugetiefe und Sprungbelastung stufenweise und nutzt Hang Power Cleans, Kabel-Rotationen und Widerstandsband-Starts als Schnelligkeitsreiz ohne harte Stöße. Das rechte Handgelenk ist wieder belastbar; Neutralgriff-Varianten bleiben als Ausweichmöglichkeit, falls es sich meldet.",
   "assumptions": [
     "Lauftraining: 2–3 Läufe pro Woche, davon einer lang und einer mit Qualität.",
     "Explosive Übungen werden nach Bewegungsgeschwindigkeit dosiert: Die Last bleibt so, dass jede Wiederholung schnell bleibt.",
@@ -21,13 +21,11 @@
     },
     {
       "title": "Rechte Hand",
-      "text": "Keine Rotation, keine Beugung und keine Überstreckung im rechten Handgelenk.",
+      "text": "Wieder belastbar: Langhantel, Fangposition (Clean) und Front Rack sind erlaubt.",
       "subItems": [
-        "Zug- und Druckübungen nur im Neutralgriff (Handflächen zueinander, Daumen oben).",
         "Das Handgelenk bleibt unter Last gerade in Verlängerung des Unterarms; Gewicht nicht in die Finger kippen lassen.",
-        "Kein Abstützen auf der flachen Hand (Liegestütz, Bear Crawl, Planks): Griffe, Kurzhanteln oder Unterarm nutzen.",
-        "Keine Fangpositionen (Clean, Front Rack), keine Langhantel im Ober- oder Untergriff, keine frei drehenden Griffe wie Ringe.",
-        "Meldet die Hand mehr als 2/10, die Übung durch eine Variante ohne Handlast ersetzen (Maschine mit Polster, Manschette, Weste)."
+        "Beim Hang Power Clean locker fangen, die Ellbogen schnell nach vorn bringen.",
+        "Meldet die Hand mehr als 2/10, auf die Neutralgriff-Variante ausweichen (Kurzhantel, Trap Bar, Maschine) und eine Woche halten."
       ]
     },
     {
@@ -35,7 +33,7 @@
       "text": "",
       "subItems": [
         "Klimmzüge am Parallelgriff im vollen Umklammerungsgriff. Der Griff liegt in der Handfläche, Last auf Mittel- und Ringfinger sowie Handballen, der Zeigefinger liegt nur locker an. Kein Einhängen in die Fingerspitzen.",
-        "Straps bei Trap-Bar-Übungen, Latzug und Rudern.",
+        "Straps bei RDL, Latzug und Rudern.",
         "Dickere Griffe (z. B. Fat Grips) entlasten die vorderen Fingerglieder zusätzlich."
       ]
     },
@@ -57,7 +55,7 @@
         "volume": "ca. 8–10",
         "intensityAndTempo": "RPE 6–8, 3 s exzentrisch",
         "kneeDepth": "bis ca. 70°",
-        "jumpAndSpeed": "W1–2: keine Sprünge (Balance, Kabel-Rotation, Band-Starts, leichter Trap-Bar-Hang-Pull). W3–4: Mini-Pogos und Step-offs, ca. 30–40 Kontakte"
+        "jumpAndSpeed": "W1–2: keine Sprünge (Balance, Kabel-Rotation, Band-Starts, leichter Hang Power Clean). W3–4: Mini-Pogos und Step-offs, ca. 30–40 Kontakte"
       },
       {
         "id": "phase2",
@@ -119,7 +117,7 @@
   "weeklyScheduleNotes": [
     "Bei nur 2 Läufen entfällt der Freitag.",
     "Zwischen Einheit 2 und einem harten Lauf sollten 48 h liegen.",
-    "Nach einem Langlauf über 90 Minuten wird der Trap-Bar-RDL am Montag eine RPE-Stufe niedriger gefahren."
+    "Nach einem Langlauf über 90 Minuten wird das Rumänische Kreuzheben am Montag eine RPE-Stufe niedriger gefahren."
   ],
   "workoutGeneralNotes": {
     "breaks": "Pausen: Hauptübungen 90–150 s, übrige Übungen 60–90 s.",
@@ -148,7 +146,7 @@
             "items": [
               "Glute-Bridge-Halt 2×20 s",
               "Einbeinstand mit geschlossenen Augen 30 s/Seite (links zuerst)",
-              "Trap-Bar-Hang-Pull leer und 2 Aufbausätze"
+              "Hang Power Clean mit leerer Stange und 2 Aufbausätze"
             ]
           }
         ]
@@ -530,7 +528,7 @@
             "phase3": "2-1-1"
           },
           "rpe": "8",
-          "why": "Brust und Schulter",
+          "why": "Brust und Schulter; Langhantel oder Kurzhantel",
           "log": {
             "fields": [
               "weight"
@@ -683,8 +681,8 @@
   },
   "phaseProgressionRules": [
     "Phase 1: Doppelte Progression. Gelingen in zwei Einheiten hintereinander alle Sätze am oberen Wiederholungsende bei RPE 7 oder niedriger, steigt die Last um 2,5–5 % (Maschine: eine Stufe). Die Knie-Tiefe bleibt, nur die Last steigt.",
-    "Phase 2: W5 Ausgangsvolumen, W6 plus 1 Satz bei den Hauptübungen (Klimmzug, RDL, Kniebeuge, Schrägbank, Rudern), W7 gleiche Sätze mit plus 2,5–5 % Last. Die Tiefe wächst erst nach drei schmerzfreien Beineinheiten in Folge.",
-    "Phase 3: Die Last steigt um 2,5–5 % pro Woche bei sinkenden Wiederholungen. Der letzte Satz bei Klimmzug, Schrägbank und Rudern darf ein Satz bei RPE 9 sein. W12 ist Entlastung und Test."
+    "Phase 2: W5 Ausgangsvolumen, W6 plus 1 Satz bei den Hauptübungen (Klimmzug, RDL, Squat, Bankdrücken, Rudern), W7 gleiche Sätze mit plus 2,5–5 % Last. Die Tiefe wächst erst nach drei schmerzfreien Beineinheiten in Folge.",
+    "Phase 3: Die Last steigt um 2,5–5 % pro Woche bei sinkenden Wiederholungen. Der letzte Satz bei Klimmzug, Bankdrücken und Rudern darf ein Satz bei RPE 9 sein. W12 ist Entlastung und Test."
   ],
   "badDayTrafficLightRules": [
     {
@@ -723,8 +721,8 @@
       "ifStalled": "zuerst Tiefe und Tempo, dann Last; Knie-Reaktion prüfen"
     },
     {
-      "metric": "Trap-Bar-RDL 3×8 bei RPE 8",
-      "start": "in W3 messen",
+      "metric": "Rumänisches Kreuzheben 3×8 bei RPE 8",
+      "start": "60 kg (W5)",
       "week6": "+5 %",
       "week12": "+10 %",
       "ifStalled": "Technik per Video prüfen, 1 Satz Hip Thrust zusätzlich"
