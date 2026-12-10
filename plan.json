@@ -266,6 +266,37 @@
               "weight"
             ]
           }
+        },
+        {
+          "id": "hammer-curl",
+          "name": "Hammer Curl",
+          "phaseProgression": "3×12",
+          "tempo": "2-0-2",
+          "rpe": "8",
+          "why": "Arme; Hammergriff ist der Neutralgriff, Handgelenk nicht einrollen",
+          "log": {
+            "fields": [
+              "weight"
+            ],
+            "step": 1
+          }
+        },
+        {
+          "id": "copenhagen-plank",
+          "name": "Copenhagen Plank (Fuß auf Bank, Unterarm auf Boden)",
+          "phaseProgression": {
+            "phase1": "3×15–20 s + 3 Wdh./Seite",
+            "phase2": "3×20–30 s + 3 Wdh./Seite",
+            "phase3": "3×30 s + 6 Wdh./Seite"
+          },
+          "tempo": "statisch",
+          "rpe": "7",
+          "why": "Adduktoren und Rumpf für Richtungswechsel; auf dem Unterarm",
+          "log": {
+            "fields": [
+              "seconds"
+            ]
+          }
         }
       ]
     },
@@ -598,23 +629,6 @@
           }
         },
         {
-          "id": "copenhagen-plank",
-          "name": "Copenhagen Plank (Fuß auf Bank, Unterarm auf Boden)",
-          "phaseProgression": {
-            "phase1": "3×15–20 s + 3 Wdh./Seite",
-            "phase2": "3×20–30 s + 3 Wdh./Seite",
-            "phase3": "3×30 s + 6 Wdh./Seite"
-          },
-          "tempo": "statisch",
-          "rpe": "7",
-          "why": "Adduktoren und Rumpf für Richtungswechsel; auf dem Unterarm",
-          "log": {
-            "fields": [
-              "seconds"
-            ]
-          }
-        },
-        {
           "id": "seil-pushdown",
           "name": "Seil-Pushdown",
           "phaseProgression": "3×12",
@@ -625,20 +639,6 @@
             "fields": [
               "weight"
             ]
-          }
-        },
-        {
-          "id": "hammer-curl",
-          "name": "Hammer Curl",
-          "phaseProgression": "3×12",
-          "tempo": "2-0-2",
-          "rpe": "8",
-          "why": "Arme; Hammergriff ist der Neutralgriff, Handgelenk nicht einrollen",
-          "log": {
-            "fields": [
-              "weight"
-            ],
-            "step": 1
           }
         }
       ]
