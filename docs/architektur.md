@@ -1,7 +1,7 @@
 # Architektur
 
 Technischer Aufbau der App und Anleitung für Erweiterungen. Verbindliche Regeln:
-[Verfassung](../.specify/memory/constitution.md). Datenformate: [datenformate.md](datenformate.md).
+[Verfassung](verfassung.md). Datenformate: [datenformate.md](datenformate.md).
 Oberfläche und Verhalten: [SPEC.md](../SPEC.md).
 
 ## Überblick

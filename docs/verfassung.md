@@ -1,17 +1,18 @@
 <!--
-Sync Impact Report
-- Version: 2.4.0 → 2.5.0 (MINOR: Prinzip IV neu gefasst, Ausnahmen in V und VII)
-- Geändert: IV – `plan.json` ist die einzige Quelle des Plans (`plan.md` entfällt, PDF nur Archiv),
-  Regeln zum Bearbeiten in `plan-anleitung.md`, entfernte Übungen in `retiredExercises`, keine
-  Supersätze; V – `plan.json` und `plan-anleitung.md` network-first, kein Hochzählen von
-  `CACHE_NAME` für Planänderungen; VII – „Für KI kopieren“ als ausdrückliche Exportaktion
-- Entfernt: Pflicht, `plan.json` und `plan.md` konsistent zu halten
-- Folgedokumente: SPEC.md ✅, README.md ✅, CLAUDE.md ✅, docs/*.md ✅ (mit Feature 005);
-  Vorlagen in .specify/templates ✅ (keine Änderung nötig)
+Änderungsnotiz
+- Version: 2.5.0 → 2.6.0 (MINOR: Entwicklungsablauf und Governance ohne Spec Kit)
+- Geändert: Entwicklungsablauf – neue Funktionen werden direkt umgesetzt, kein Spec-Kit-Ablauf
+  mehr; Governance – Änderungen der Verfassung direkt in dieser Datei statt über
+  `/speckit-constitution`, kein Verfassungs-Check im Implementierungsplan mehr; Überschriften
+  auf Deutsch
+- Verschoben: von `.specify/memory/constitution.md` nach `docs/verfassung.md`; Spec Kit
+  (`.specify/`, `.claude/skills/speckit-*`) und das Archiv `specs/` entfernt (Git-Historie)
+- Unverändert: Prinzipien I–VII, Technische Rahmenbedingungen
+- Folgedokumente: README.md ✅, CLAUDE.md ✅, SPEC.md ✅, docs/*.md ✅
 -->
-# Trainingsplan-PWA Constitution
+# Verfassung der Trainingsplan-PWA
 
-## Core Principles
+## Grundprinzipien
 
 ### I. Reines Web ohne Build (NICHT VERHANDELBAR)
 
@@ -184,21 +185,21 @@ Export/Import und Migration Pflicht und kein Komfort.
   Speicher); bei Änderungen am Service Worker das Offline-Verhalten.
 - Änderungen werden kurz auf Deutsch erklärt, verständlich für Grundkenntnisse.
 - Commit-Nachrichten auf Deutsch, knapp und beschreibend.
-- Für neue Features gilt der Spec-Kit-Ablauf (`/speckit-specify` → `/speckit-plan` →
-  `/speckit-tasks` → `/speckit-implement`); jeder Plan prüft die Einhaltung dieser
-  Verfassung. Nach der Umsetzung wird der Stand in `SPEC.md` und `docs/` übernommen; die
-  Feature-Spezifikation in `specs/` bleibt als Archiv.
+- Neue Funktionen werden direkt umgesetzt, ohne vorgeschaltete Feature-Spezifikation. Vor der
+  Umsetzung wird geprüft, ob die Änderung dieser Verfassung entspricht. Ändert sich Verhalten,
+  Aufbau oder Format, werden `SPEC.md` bzw. das zuständige Dokument in `docs/` im selben Commit
+  nachgezogen.
 
 ## Governance
 
 - Diese Verfassung hat Vorrang vor anderen Projektregeln; `SPEC.md`, `README.md`,
   `CLAUDE.md` und `docs/` MÜSSEN ihr entsprechen. Jede Information hat ein maßgebliches Dokument
   (Übersicht in `README.md`); andere Dokumente verweisen darauf, statt sie zu wiederholen.
-- Änderungen erfolgen über `/speckit-constitution`, werden mit Begründung dokumentiert
-  und als eigener Commit festgehalten.
+- Änderungen erfolgen direkt in dieser Datei, werden mit Begründung in der Änderungsnotiz am
+  Dateianfang dokumentiert und als eigener Commit festgehalten.
 - Versionierung nach SemVer: MAJOR für entfernte oder neu definierte Prinzipien, MINOR für
   neue Prinzipien oder Abschnitte, PATCH für Klarstellungen und Formulierungen.
-- Jeder Implementierungsplan enthält einen Verfassungs-Check; Abweichungen MÜSSEN dort
-  begründet werden, sonst ist der Plan abzulehnen.
+- Eine Änderung, die einem Prinzip widerspricht, ist unzulässig, solange nicht vorher die
+  Verfassung selbst geändert wurde.
 
-**Version**: 2.5.0 | **Ratified**: 2026-11-14 | **Last Amended**: 2026-11-22
+**Version**: 2.6.0 | **Ratified**: 2026-11-14 | **Last Amended**: 2026-12-10

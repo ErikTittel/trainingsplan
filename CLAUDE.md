@@ -13,7 +13,7 @@ Deutsch; Erklärungen verständlich für Grundkenntnisse. Bezeichner im Code eng
 
 ## Maßgebliche Dokumente (nicht hier duplizieren – dort nachlesen und dort ändern)
 
-- [.specify/memory/constitution.md](.specify/memory/constitution.md) – verbindliche Regeln, Vorrang vor allem anderen
+- [docs/verfassung.md](docs/verfassung.md) – verbindliche Regeln, Vorrang vor allem anderen
 - [SPEC.md](SPEC.md) – Oberfläche und Verhalten
 - [docs/architektur.md](docs/architektur.md) – Module, Zustand, Abhängigkeitsregeln, „wo ändere ich was?“
 - [docs/datenformate.md](docs/datenformate.md) – `plan.json`, Protokoll, Migration, Sicherungsdatei
@@ -48,10 +48,9 @@ reload“ nutzen. Prüfumfang je Art der Änderung: [docs/pruefung.md](docs/prue
 - Erfasste Trainingswerte gehören nie ins Repository (Sicherungsdateien für Agenten nur unter
   `daten/`, von Git ignoriert).
 
-## Spec Kit
+## Neue Funktionen
 
-Neue Features: `/speckit-specify` → `/speckit-plan` → `/speckit-tasks` → `/speckit-implement`;
-jeder Plan enthält einen Verfassungs-Check. Specs als Änderung am Ist-Zustand formulieren, die
-bestehende Struktur beibehalten (`js/`, `docs/`; kein `src/`, kein `tests/`, kein Test-Framework)
-und das Hochzählen von `CACHE_NAME` als eigene Aufgabe einplanen. Nach der Umsetzung den neuen
-Stand in `SPEC.md` und `docs/` übernehmen; `specs/NNN-*/` bleibt als Archiv.
+Direkt umsetzen, ohne Spec Kit: vorher gegen die Verfassung prüfen, die bestehende Struktur
+beibehalten (`js/`, `docs/`; kein `src/`, kein `tests/`, kein Test-Framework), `CACHE_NAME`
+hochzählen und den neuen Stand im selben Commit in `SPEC.md` und `docs/` übernehmen.
+Keine Feature-Spezifikationen anlegen (kein `specs/`, kein Spec Kit).

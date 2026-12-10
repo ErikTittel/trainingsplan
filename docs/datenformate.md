@@ -1,7 +1,7 @@
 # Datenformate
 
 Maßgebliche Beschreibung beider Datenbestände der App. Die Regeln dahinter stehen in der
-[Verfassung](../.specify/memory/constitution.md) (Prinzipien IV und VII).
+[Verfassung](verfassung.md) (Prinzipien IV und VII).
 
 | | **Plan (Soll)** | **Protokoll (Ist)** |
 |---|---|---|

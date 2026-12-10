@@ -2,7 +2,7 @@
 
 Maßgebliche Beschreibung, **was** die App zeigt und wie sie sich verhält. Nicht verhandelbare
 Grundsätze (kein Build, Mobile-first, alles auf einen Blick, lokales Protokoll …) stehen in der
-[Verfassung](.specify/memory/constitution.md) und werden hier nicht wiederholt. Datenformate:
+[Verfassung](docs/verfassung.md) und werden hier nicht wiederholt. Datenformate:
 [docs/datenformate.md](docs/datenformate.md). Technischer Aufbau: [docs/architektur.md](docs/architektur.md).
 
 ## Ziel und Nutzung
