@@ -562,6 +562,24 @@
           }
         },
         {
+          "id": "step-up",
+          "name": "Step-up (Kurzhantel), links zuerst",
+          "phaseProgression": {
+            "phase1": "2×8/Seite",
+            "phase2": "3×8/Seite",
+            "phase3": "3×6–8/Seite, mehr Last"
+          },
+          "tempo": "2-0-1",
+          "rpe": "7",
+          "why": "zweiter Quadrizeps-Reiz der Woche, einbeinig und kniefreundlich; Kasten so hoch, dass der Kniewinkel im Tiefenlimit der Phase bleibt (ca. 70° → 90° → parallel). Nur mit dem oberen Bein hochdrücken, nicht vom unteren abstoßen",
+          "log": {
+            "fields": [
+              "weight"
+            ],
+            "step": 1
+          }
+        },
+        {
           "id": "bankdruecken",
           "name": "Bankdrücken",
           "rest": "2 min",
@@ -585,16 +603,29 @@
           }
         },
         {
+          "id": "kabel-fly",
+          "name": "Kabelzug-Fly stehend",
+          "phaseProgression": "3×12–15",
+          "tempo": "2-1-1",
+          "rpe": "8",
+          "why": "zusätzliches Brustvolumen mit wenig Gelenkbelastung; Arme leicht gebeugt, vorn kurz zusammendrücken. Erst 15 Wiederholungen sauber, dann mehr Last",
+          "log": {
+            "fields": [
+              "weight"
+            ]
+          }
+        },
+        {
           "id": "rudern-brustgestuetzt",
           "name": "Brustgestütztes Rudern (Neutralgriff, Straps)",
           "phaseProgression": {
             "phase1": "4×10–12",
-            "phase2": "4×8–10",
-            "phase3": "4×8–10"
+            "phase2": "3×8–10",
+            "phase3": "3×8–10"
           },
           "tempo": "2-1-2",
           "rpe": "8",
-          "why": "Rücken, kein Griff-Limit",
+          "why": "Rücken, kein Griff-Limit; ab Phase 2 ein Satz weniger, weil die Woche schon viel Zugvolumen hat",
           "log": {
             "fields": [
               "weight"
