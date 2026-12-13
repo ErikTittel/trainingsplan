@@ -1,0 +1,400 @@
+{
+  "title": "Beispielplan: 12 Wochen Ganzkörper im Studio (3 Tage)",
+  "created": "2026-12-13",
+  "startDate": "2027-01-04",
+  "basicIdea": "Beispiel, wie ein Plan für diese App aussieht – kein individueller Plan. Drei Ganzkörper-Einheiten pro Woche mit typischen Studio-Übungen. Jede Einheit enthält eine Kniebeuge- oder Hüftbewegung, eine Druck- und eine Zugübung sowie Ergänzungsübungen. Über drei Phasen steigt zuerst der Umfang (mehr Sätze), dann die Last (weniger Wiederholungen); jede vierte Woche ist eine Entlastungswoche.",
+  "assumptions": [
+    "Erfahrung: mindestens 6 Monate regelmäßiges Krafttraining, die Grundübungen sind technisch bekannt.",
+    "Zeit: 3 Einheiten pro Woche mit je etwa 60 Minuten einschließlich Aufwärmen.",
+    "Ausstattung: übliches Studio mit Langhantel, Kurzhanteln, Kabelzug, Beinpresse und Klimmzugstange.",
+    "Keine Verletzungen oder Beschwerden, die Übungen ausschließen.",
+    "RPE (Anstrengung von 1 bis 10): 10 = Maximum, 8 = noch 2 Wiederholungen möglich, 7 = noch 3."
+  ],
+  "safetyRules": [
+    {
+      "title": "Schmerzregel",
+      "text": "Belastungsgefühl im Muskel ist normal, Schmerz im Gelenk nicht. Schmerz während der Übung höchstens 2 von 10 und am nächsten Morgen nicht stärker als vorher. Sonst Last oder Bewegungsumfang reduzieren und eine Woche halten.",
+      "subItems": []
+    },
+    {
+      "title": "Technik vor Last",
+      "text": "Die Last steigt nur, wenn alle Wiederholungen sauber sind.",
+      "subItems": [
+        "Vor jeder Hauptübung 2 Aufwärmsätze mit leichter Last.",
+        "Kein Satz bis zum Muskelversagen bei Kniebeuge, Kreuzheben und Bankdrücken.",
+        "Beim Bankdrücken mit schwerer Last eine Hilfestellung oder Sicherungsablagen nutzen."
+      ]
+    },
+    {
+      "title": "Sofort aufhören",
+      "text": "",
+      "subItems": [
+        "Stechender oder einschießender Schmerz, Taubheit oder Kribbeln.",
+        "Schwindel, Brustschmerz oder ungewöhnliche Atemnot.",
+        "Bei Vorerkrankungen oder anhaltenden Beschwerden vor dem Weitertrainieren ärztlich oder physiotherapeutisch abklären lassen."
+      ]
+    }
+  ],
+  "periodization": {
+    "phases": [
+      {
+        "id": "phase1",
+        "name": "Grundlage",
+        "firstWeek": 1,
+        "lastWeek": 4,
+        "deloadWeek": 4,
+        "notes": [
+          "Ziel: Technik festigen und Ausgangslasten finden.",
+          "Umfang: 3 Sätze je Übung, Wiederholungen 8–12.",
+          "Anstrengung: RPE 6–8, langsames Absenken (3 s)."
+        ]
+      },
+      {
+        "id": "phase2",
+        "name": "Aufbau",
+        "firstWeek": 5,
+        "lastWeek": 8,
+        "deloadWeek": 8,
+        "notes": [
+          "Ziel: Muskelaufbau durch mehr Umfang.",
+          "Umfang: 4 Sätze bei den Hauptübungen, Wiederholungen 8–10.",
+          "Anstrengung: RPE 7–8."
+        ]
+      },
+      {
+        "id": "phase3",
+        "name": "Kraft",
+        "firstWeek": 9,
+        "lastWeek": 12,
+        "deloadWeek": 12,
+        "notes": [
+          "Ziel: Kraft steigern mit höherer Last.",
+          "Umfang: 4 Sätze bei den Hauptübungen, Wiederholungen 5–6.",
+          "Anstrengung: RPE 8–9. In Woche 12 am Wochenanfang die Kennzahlen testen, danach Entlastung."
+        ]
+      }
+    ],
+    "deloadNote": "Entlastungswochen (W4, W8, W12): Sätze auf etwa die Hälfte, Last etwa −10 %, keine Steigerung. Die Entlastung beugt Überlastung vor und bereitet die nächste Phase vor."
+  },
+  "weeklySchedule": [
+    { "day": "Mo", "content": "Einheit 1 (Kniebeuge, Bankdrücken)" },
+    { "day": "Di", "content": "frei oder lockeres Ausdauertraining" },
+    { "day": "Mi", "content": "Einheit 2 (Kreuzheben, Schulterdrücken)" },
+    { "day": "Do", "content": "frei" },
+    { "day": "Fr", "content": "Einheit 3 (Beinpresse, Klimmzug)" },
+    { "day": "Sa", "content": "frei oder lockeres Ausdauertraining" },
+    { "day": "So", "content": "frei" }
+  ],
+  "weeklyScheduleNotes": [
+    "Zwischen zwei Krafteinheiten liegt mindestens ein freier Tag.",
+    "Andere Wochentage sind möglich, solange die Reihenfolge der Einheiten bleibt."
+  ],
+  "workoutGeneralNotes": {
+    "breaks": "Pausen: Hauptübungen 2–3 min, übrige Übungen 60–90 s.",
+    "tempoNotation": "Tempo-Schreibweise: Absenken – Pause unten – Anheben (in Sekunden), X = so schnell wie kontrolliert möglich."
+  },
+  "phaseProgressionRules": [
+    "Doppelte Progression: Gelingen in einer Einheit alle Sätze am oberen Ende des Wiederholungsbereichs bei höchstens der angegebenen RPE, steigt die Last beim nächsten Mal (Langhantel +2,5 kg, Kurzhantel und Maschine eine Stufe).",
+    "Phase 1: zuerst Wiederholungen, dann Last steigern.",
+    "Phase 2: in W5 mit den Lasten aus W3 beginnen, dann wie oben steigern.",
+    "Phase 3: Last pro Woche um 2,5–5 % steigern, solange die Wiederholungen im Bereich bleiben."
+  ],
+  "badDayTrafficLightRules": [
+    { "level": "Grün", "condition": "Gut geschlafen, der erste Aufwärmsatz fühlt sich normal an.", "action": "Plan wie geschrieben." },
+    { "level": "Gelb", "condition": "Wenig Schlaf, viel Stress oder der Aufwärmsatz fühlt sich schwer an.", "action": "Pro Übung ein Satz weniger, Last etwa −10 %." },
+    { "level": "Rot", "condition": "Krank, Fieber oder Gelenkschmerz über 3 von 10.", "action": "Kein Krafttraining; höchstens Spaziergang und leichte Mobilität." }
+  ],
+  "notes": [
+    {
+      "title": "Verpasste Einheiten",
+      "items": [
+        "Verpasste Einheiten werden nicht nachgeholt; die Woche läuft weiter.",
+        "Nach mehr als einer Woche Pause mit etwa 90 % der letzten Lasten wieder einsteigen."
+      ]
+    },
+    {
+      "title": "Erholung",
+      "items": [
+        "7–9 Stunden Schlaf unterstützen den Muskelaufbau mehr als zusätzliche Sätze.",
+        "Für Muskelaufbau ausreichend Eiweiß (etwa 1,6 g je kg Körpergewicht und Tag) und keine starke Kalorienreduktion."
+      ]
+    }
+  ],
+  "metrics": [
+    {
+      "metric": "Kniebeuge, 5 saubere Wiederholungen",
+      "start": "Test in W1",
+      "goal": "W12: etwa +10 % Last",
+      "ifStalled": "Technik per Video prüfen, Schlaf und Ernährung prüfen, Last 10 % senken und neu steigern"
+    },
+    {
+      "metric": "Klimmzüge, 1 Satz sauber",
+      "start": "Test in W1",
+      "goal": "W12: +2–3 Wiederholungen",
+      "ifStalled": "zusätzlich 2 Sätze Latzug pro Woche"
+    }
+  ],
+  "workouts": [
+    {
+      "id": "e1",
+      "day": "Mo",
+      "title": "Einheit 1 – Kniebeuge und Bankdrücken",
+      "warmup": {
+        "duration": "8 Min",
+        "steps": [
+          "3 Min Rudergerät oder Crosstrainer locker",
+          {
+            "title": "Mobilität",
+            "items": [
+              "Hüftkreisen 10/Seite",
+              "Goblet Squat ohne Last, unten 2 s halten, 8",
+              "Armkreisen 10 vor und 10 zurück"
+            ]
+          },
+          "2 Aufwärmsätze Kniebeuge mit leerer Stange und etwa 50 %"
+        ]
+      },
+      "exercises": [
+        {
+          "id": "kniebeuge",
+          "name": "Kniebeuge (Langhantel)",
+          "rest": "2–3 min",
+          "phaseProgression": {
+            "phase1": "3×8–10",
+            "phase2": "4×8",
+            "phase3": "4×5–6"
+          },
+          "tempo": {
+            "phase1": "3-1-1",
+            "phase2": "2-1-1",
+            "phase3": "2-1-X"
+          },
+          "rpe": "7 → 8",
+          "why": "Hauptübung für Oberschenkel und Gesäß",
+          "instructions": [
+            "Stange auf dem oberen Rücken, Füße etwa schulterbreit, Zehen leicht nach außen",
+            "Hüfte nach hinten und unten, Knie zeigen in Richtung der Zehen, Rücken bleibt gerade",
+            "So tief, wie es mit geradem Rücken geht, dann kräftig nach oben drücken"
+          ],
+          "instructionsNote": "In Sicherungsablagen (Power Rack) trainieren und die Ablagen knapp unter die tiefste Position stellen.",
+          "log": { "fields": ["reps", "weight"] }
+        },
+        {
+          "id": "bankdruecken",
+          "name": "Bankdrücken (Langhantel)",
+          "rest": "2–3 min",
+          "phaseProgression": {
+            "phase1": "3×8–10",
+            "phase2": "4×8",
+            "phase3": "4×5–6"
+          },
+          "tempo": "2-1-1",
+          "rpe": "7 → 8",
+          "why": "Hauptübung für Brust, Schulter und Trizeps",
+          "log": { "fields": ["reps", "weight"] }
+        },
+        {
+          "id": "kabelrudern",
+          "name": "Kabelrudern sitzend",
+          "phaseProgression": "3×10–12",
+          "tempo": "2-1-2",
+          "rpe": "8",
+          "why": "Rücken als Ausgleich zum Drücken",
+          "log": { "fields": ["reps", "weight"] }
+        },
+        {
+          "id": "beinbeuger",
+          "name": "Beinbeuger (Maschine)",
+          "phaseProgression": "3×10–12",
+          "tempo": "2-1-2",
+          "rpe": "8",
+          "why": "Rückseite der Oberschenkel",
+          "log": { "fields": ["reps", "weight"] }
+        },
+        {
+          "id": "plank",
+          "name": "Unterarmstütz (Plank)",
+          "phaseProgression": {
+            "phase1": "3×20–30 s",
+            "phase2": "3×30–45 s",
+            "phase3": "3×45–60 s"
+          },
+          "tempo": "statisch",
+          "why": "Rumpfstabilität",
+          "log": { "fields": ["seconds"] }
+        }
+      ]
+    },
+    {
+      "id": "e2",
+      "day": "Mi",
+      "title": "Einheit 2 – Kreuzheben und Schulterdrücken",
+      "warmup": {
+        "duration": "8 Min",
+        "steps": [
+          "3 Min Rudergerät oder Crosstrainer locker",
+          {
+            "title": "Mobilität",
+            "items": [
+              "Hüftscharnier mit Stab am Rücken 10",
+              "Glute Bridge 12",
+              "Band Pull-Aparts 15"
+            ]
+          },
+          "2 Aufwärmsätze Rumänisches Kreuzheben mit leichter Last"
+        ]
+      },
+      "exercises": [
+        {
+          "id": "rumaenisches-kreuzheben",
+          "name": "Rumänisches Kreuzheben (Langhantel)",
+          "rest": "2–3 min",
+          "phaseProgression": {
+            "phase1": "3×8–10",
+            "phase2": "4×8",
+            "phase3": "4×6"
+          },
+          "tempo": "3-1-1",
+          "rpe": "7 → 8",
+          "why": "Hauptübung für Gesäß, Rückseite der Oberschenkel und unteren Rücken",
+          "instructions": [
+            "Stange nah am Körper, Knie leicht gebeugt",
+            "Hüfte nach hinten schieben, bis die Rückseite der Oberschenkel deutlich spannt; Rücken bleibt gerade",
+            "Hüfte nach vorn bringen, oben aufrecht stehen, nicht ins Hohlkreuz"
+          ],
+          "log": { "fields": ["reps", "weight"] }
+        },
+        {
+          "id": "schulterdruecken-kurzhantel",
+          "name": "Schulterdrücken sitzend (Kurzhantel)",
+          "rest": "90 s",
+          "phaseProgression": {
+            "phase1": "3×10–12",
+            "phase2": "4×8–10",
+            "phase3": "4×6–8"
+          },
+          "tempo": "2-0-1",
+          "rpe": "8",
+          "why": "Schultern und Trizeps",
+          "log": { "fields": ["reps", "weight"], "step": 1 }
+        },
+        {
+          "id": "latzug",
+          "name": "Latzug zur Brust",
+          "phaseProgression": "3×10–12",
+          "tempo": "2-1-2",
+          "rpe": "8",
+          "why": "Breiter Rücken; Vorstufe zum Klimmzug",
+          "log": { "fields": ["reps", "weight"] }
+        },
+        {
+          "id": "ausfallschritt-rueckwaerts",
+          "name": "Ausfallschritt rückwärts (Kurzhantel)",
+          "phaseProgression": "3×8–10/Seite",
+          "tempo": "2-0-1",
+          "rpe": "7–8",
+          "why": "Beine einseitig, verbessert Gleichgewicht und gleicht Seitenunterschiede aus",
+          "log": { "fields": ["reps", "weight"], "step": 1 }
+        },
+        {
+          "id": "wadenheben-stehend",
+          "name": "Wadenheben stehend",
+          "phaseProgression": "3×12–15",
+          "tempo": "2-1-2",
+          "rpe": "8",
+          "why": "Waden; oben und unten kurz halten",
+          "log": { "fields": ["reps", "weight"] }
+        }
+      ]
+    },
+    {
+      "id": "e3",
+      "day": "Fr",
+      "title": "Einheit 3 – Beinpresse und Klimmzug",
+      "warmup": {
+        "duration": "8 Min",
+        "steps": [
+          "3 Min Rudergerät oder Crosstrainer locker",
+          {
+            "title": "Mobilität",
+            "items": [
+              "Ausfallschritt mit Oberkörperdrehung 5/Seite",
+              "Hängen an der Stange 2×20 s",
+              "Band Pull-Aparts 15"
+            ]
+          },
+          "1 Aufwärmsatz Beinpresse mit etwa 50 %"
+        ]
+      },
+      "exercises": [
+        {
+          "id": "beinpresse",
+          "name": "Beinpresse",
+          "rest": "2 min",
+          "phaseProgression": {
+            "phase1": "3×10–12",
+            "phase2": "4×10",
+            "phase3": "4×8"
+          },
+          "tempo": "3-1-1",
+          "rpe": "8",
+          "why": "Zweiter Reiz für die Oberschenkel ohne Last auf dem Rücken",
+          "log": { "fields": ["reps", "weight"] }
+        },
+        {
+          "id": "klimmzug",
+          "name": "Klimmzug",
+          "rest": "2 min",
+          "phaseProgression": {
+            "phase1": "3×5–8",
+            "phase2": "4×6–8",
+            "phase3": "4×5–6 mit Zusatzlast"
+          },
+          "tempo": "2-0-1",
+          "rpe": "8",
+          "why": "Hauptübung für Rücken und Bizeps",
+          "instructionsNote": "Gelingen keine 5 sauberen Wiederholungen, an der Gegengewicht-Maschine oder mit Band trainieren und im Kommentar notieren.",
+          "log": { "fields": ["reps", "addedWeight"] }
+        },
+        {
+          "id": "hip-thrust",
+          "name": "Hip Thrust (Langhantel oder Maschine)",
+          "phaseProgression": "3×10–12",
+          "tempo": "2-1-1",
+          "rpe": "8",
+          "why": "Gesäß ohne Belastung für den Rücken",
+          "log": { "fields": ["reps", "weight"] }
+        },
+        {
+          "id": "face-pull",
+          "name": "Face Pull (Kabelzug, Seil)",
+          "phaseProgression": "3×12–15",
+          "tempo": "2-1-2",
+          "rpe": "7",
+          "why": "Hintere Schulter und Haltung",
+          "log": { "fields": ["reps", "weight"] }
+        },
+        {
+          "id": "bizepscurl-kurzhantel",
+          "name": "Bizepscurl (Kurzhantel)",
+          "phaseProgression": "2×10–12",
+          "tempo": "2-0-2",
+          "rpe": "8",
+          "why": "Arme",
+          "log": { "fields": ["reps", "weight"], "step": 1 }
+        },
+        {
+          "id": "trizepsdruecken-kabel",
+          "name": "Trizepsdrücken am Kabelzug",
+          "phaseProgression": "2×12–15",
+          "tempo": "2-0-2",
+          "rpe": "8",
+          "why": "Arme",
+          "log": { "fields": ["reps", "weight"] }
+        }
+      ]
+    }
+  ],
+  "retiredExercises": [],
+  "finalNote": "Dieser Beispielplan zeigt Aufbau und Möglichkeiten des Formats. Für einen eigenen Plan Ziele, Erfahrung, verfügbare Zeit, Ausstattung und Einschränkungen angeben."
+}

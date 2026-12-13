@@ -229,13 +229,18 @@ input:focus-visible {
 
 /* ---------- 4 Tag- und Phasenwahl, Kopf der Einheit, Aufwärmen ---------- */
 
+/* Tages- und Phasenleiste: --columns setzt ui-workout.js nach der Zahl der Einheiten bzw. Phasen.
+   Jeder Knopf ist etwas schmaler als eine Spalte und wächst mit (flex-grow): So stehen genau
+   --columns Knöpfe in einer Zeile, und die Knöpfe der letzten Zeile füllen die Breite. */
 .day-navigation {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
   gap: 9px;
 }
 
 .day-button {
+  flex: 1 1 calc(100% / var(--columns, 3) - 10px);
+  min-width: 0;
   min-height: 56px;
   padding: 8px 3px;
   border: 1px solid var(--line);
@@ -330,14 +335,16 @@ input:focus-visible {
 }
 
 .phase-navigation {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
   gap: 6px;
   margin-bottom: 12px;
 }
 
-/* Phasenleiste: eine Zeile, „Phase 1  W1–4“ */
+/* Phasenleiste: bis zu vier Knöpfe in einer Zeile, „Phase 1  W1–4“ */
 .phase-button {
+  flex: 1 1 calc(100% / var(--columns, 3) - 7px);
+  min-width: 0;
   display: flex;
   flex-wrap: wrap;
   min-height: 44px;

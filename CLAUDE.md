@@ -37,11 +37,12 @@ reload“ nutzen. Prüfumfang je Art der Änderung: [docs/pruefung.md](docs/prue
 - **IDs nie umbenennen oder wiederverwenden** (Übungen, Einheiten, Phasen) – daran hängt das
   Protokoll.
 - Keine Trainingsinhalte und keine Planstruktur (Phasen, Wochen, Entlastungswochen, Trainingstage)
-  im Code – alles in der Plandatei des Nutzers (einzige Quelle, im Repository liegt kein Plan, auch
-  kein Beispielplan). Die App lädt sie mit „Plan laden“. Planänderungen nach
+  im Code – alles in der Plandatei des Nutzers (einzige Quelle). Im Repository liegt nur der
+  Beispielplan `beispielplan.json` (Muster für die KI und Prüfplan, keine Daten eines Nutzers; bei
+  Formatänderungen mitziehen). Die App lädt Pläne mit „Plan laden“. Planänderungen nach
   [plan-anleitung.md](plan-anleitung.md): entfernte Übungen in `retiredExercises`, keine Supersätze;
   Agenten legen Plandateien nur unter `daten/` ab, nie im Repository, nie in Commit-Nachrichten.
-- Formatänderung an der Plandatei → Prüfung in `js/plan.js` im selben Commit.
+- Formatänderung an der Plandatei → Prüfung in `js/plan.js` und `beispielplan.json` im selben Commit.
 - Formatänderung am Protokoll → `LOG_SCHEMA` erhöhen und Schritt in `MIGRATIONS` (`js/log.js`);
   vorhandene Daten nie verwerfen.
 - Nur `js/log-storage.js` greift auf `localStorage` zu; Fachmodule ohne DOM; Oberfläche nur über

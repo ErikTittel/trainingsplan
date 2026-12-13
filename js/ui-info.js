@@ -2,6 +2,7 @@
 // übergreifender Plan).
 
 import { makeElement } from "./dom.js";
+import { phaseWeeks } from "./format.js";
 
 const elements = {
   safetyRules: document.querySelector("#safety-rules"),
@@ -19,38 +20,38 @@ export function renderSafetyRules(rules) {
 }
 
 // Vollständiger übergreifender Plan (Lesefassung): Grundidee, Annahmen, Wochenverteilung, Phasen,
-// Progression, Ampelregel, verpasste Einheiten, Kennzahlen. Freiwillige Teile fehlen ganz, wenn
-// sie nicht im Plan stehen.
+// Progression, Ampelregel, weitere Themen (notes), Kennzahlen. Freiwillige Teile fehlen ganz, wenn
+// sie nicht im Plan stehen. Nur die Überschriften stehen im Code, alle Inhalte kommen aus dem Plan.
 export function renderPlanDetails(plan) {
   // Bedienhinweis (kein Trainingsinhalt): Die Woche zählt nicht der Kalender, sondern der Nutzer.
   const weekHint = makeElement("p", "", "Die Woche zählst du selbst weiter („+“ oben neben der Woche), sobald du für die nächste bereit bist. Die Phase folgt der Woche.");
 
   const phases = plan.phases.map((phase) => {
     const section = makeElement("section", "rule");
-    section.append(
-      makeElement("h3", "", `${phase.number} ${phase.name} · ${phase.weeks}`),
-      makeElement("p", "", `${phase.volume} Sätze · ${phase.intensityAndTempo}. Knietiefe: ${phase.kneeDepth}.`),
-      makeElement("p", "", phase.jumpAndSpeed)
-    );
+    const deload = phase.deloadWeek === undefined ? "" : ` · Entlastung W${phase.deloadWeek}`;
+    section.append(makeElement("h3", "", `${phase.number} ${phase.name} · ${phaseWeeks(phase)}${deload}`));
+    if (phase.notes.length) section.append(makeList(phase.notes));
     return section;
   });
   const progression = [
     plan.periodization.deloadNote,
     plan.workoutGeneralNotes.breaks,
     plan.workoutGeneralNotes.tempoNotation,
-    ...plan.phaseProgressionRules,
-    plan.jumpAndSpeedProgression?.note
+    ...plan.phaseProgressionRules
   ];
   const schedule = (plan.weeklySchedule ?? []).map((item) => `${item.day}: ${item.content}`);
   const trafficLight = (plan.badDayTrafficLightRules ?? [])
     .map((rule) => `${rule.level}: ${rule.condition} → ${rule.action}`);
+  const notes = (plan.notes ?? []).flatMap((note) => group(note.title, makeList(note.items)));
   const metrics = (plan.metrics ?? []).map((metric) => {
     const section = makeElement("section", "rule");
-    section.append(
-      makeElement("h3", "", metric.metric),
-      makeElement("p", "metric-values", `Start: ${metric.start} · W6: ${metric.week6} · W12: ${metric.week12}`),
-      makeElement("p", "", `Bei Stagnation: ${metric.ifStalled}`)
-    );
+    const values = [
+      metric.start ? `Start: ${metric.start}` : "",
+      metric.goal ? `Ziel: ${metric.goal}` : ""
+    ].filter(Boolean).join(" · ");
+    section.append(makeElement("h3", "", metric.metric));
+    if (values) section.append(makeElement("p", "metric-values", values));
+    if (metric.ifStalled) section.append(makeElement("p", "", `Bei Stagnation: ${metric.ifStalled}`));
     return section;
   });
 
@@ -62,7 +63,7 @@ export function renderPlanDetails(plan) {
     ...group("Phasen", ...phases),
     ...group("Progression", makeList(progression)),
     ...group("Schlechte Tage: Ampelregel", makeList(trafficLight)),
-    ...group("Verpasste Einheiten und Sitzen", makeList(plan.missedTrainingAndSittingNotes ?? [])),
+    ...notes,
     ...group("Kennzahlen", ...metrics),
     ...group("", paragraph(plan.finalNote))
   );

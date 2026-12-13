@@ -10,7 +10,8 @@ Verfassungsänderung angepasst werden. Datenformate:
 
 Eine mobile Trainingsplan-App für das iPhone im Fitnessstudio. Jede Person nutzt sie auf ihrem
 eigenen Gerät mit ihrem eigenen Plan, den sie als Datei lädt (siehe „Ohne Plan“ und „Mein Plan“;
-Format: [docs/datenformate.md](docs/datenformate.md), Teil A). Die App zeigt nur diesen Plan –
+Format: [docs/datenformate.md](docs/datenformate.md), Teil A). Wer noch keinen Plan hat, lässt ihn
+sich von einer KI erstellen (siehe „Plan mit KI erstellen“). Die App zeigt nur den eigenen Plan –
 keinen Beispielplan – und ist zugleich seine Lesefassung. Zwischen zwei Sätzen soll in Sekunden ablesbar sein, was als Nächstes kommt
 und was beim letzten Mal geschafft wurde; das Erfassen kostet wenige Antipper.
 
@@ -22,21 +23,26 @@ Ohne Großbuchstaben-Überschriften und ohne Erklärtexte über den Übungen; Te
 1. **Kopf** – Plantitel klein und gedämpft; darunter groß die Woche („Woche 6 von 12“), rechts
    daneben die Knöpfe **−** und **+**, darunter die Phase („Phase 2“, ggf. „· Entlastungswoche“).
    Siehe „Woche und Phase“.
-2. **Einheit** – ein Knopf je Trainingstag (Kurzname der Einheit); Titel der Einheit, daneben
-   „Heute“ bzw. der Wochentag („· nächste Einheit“ an Tagen ohne Krafttraining). Vorgewählt:
-   heutiger oder nächster Trainingstag.
+2. **Einheit** – ein Knopf je Trainingstag (Wochentag und Kurzname der Einheit), also so viele
+   Knöpfe, wie der Plan Einheiten hat (1–7), in der Reihenfolge der Woche. Höchstens drei Knöpfe
+   je Zeile, gleichmäßig verteilt; die Knöpfe der letzten Zeile füllen die Breite (1, 2, 3 in
+   einer Zeile; 4 → 2 + 2; 5 → 3 + 2; 6 → 3 + 3; 7 → 3 + 3 + 1). Darunter Titel der Einheit,
+   daneben „Heute“ bzw. der Wochentag („· nächste Einheit“ an Tagen ohne Krafttraining).
+   Vorgewählt: heutiger oder nächster Trainingstag.
 3. **Aufwärmen** – aufklappbarer Block „Aufwärmen · 9 Min“ mit nummerierten Schritten; Gruppen
    („5 Min Mobility“) mit Unterpunkten. Offen beim Laden und nach einem Wechsel der Einheit.
 4. **Übungen** – nummeriert 1, 2, 3 … in der Reihenfolge des Plans (keine Supersätze); Zähler
-   „erfasst / gesamt“ (z. B. „3 / 8“); Phasenleiste in einer Zeile
-   („Phase 1 W1–4“ …, vorgewählt die Phase der aktuellen Woche) für Vorgabe, Tempo und Ablauf;
-   Meldungszeile des Protokolls; Karten.
+   „erfasst / gesamt“ (z. B. „3 / 8“); Phasenleiste mit gleich breiten Knöpfen („Phase 1 W1–4“ …,
+   bis zu vier in einer Zeile, mehr brechen um; vorgewählt die Phase der aktuellen Woche) für
+   Vorgabe, Tempo und Ablauf; Meldungszeile des Protokolls; Karten.
 5. **Infokarten** (aufklappbar) – „Sicherheit zuerst“ (alle Sicherheitsregeln), „Kürzel &
    Bedienung“ (Legende aller Kürzel und Symbole, Bedienhinweise), „Plan & Progression“ (der
-   vollständige übergreifende Plan: Bedienhinweis zur Woche, Grundidee, Annahmen, Wochenverteilung
-   mit Laufen, Phasen, Progression mit Entlastung, Pausen und Tempo-Schreibweise, Ampelregel,
-   verpasste Einheiten und Sitz-Ausgleich, Kennzahlen, Schlussbemerkung; Teile, die nicht im
-   Plan stehen, fehlen), „Mein Plan“, „Protokoll sichern“, „Mit KI optimieren“.
+   vollständige übergreifende Plan: Bedienhinweis zur Woche, Grundidee, Annahmen, Wochenverteilung,
+   Phasen – Überschrift „1 Grundlage · W1–4 · Entlastung W4“ mit den Hinweisen der Phase –,
+   Progression mit Entlastung, Pausen und Tempo-Schreibweise, Ampelregel, weitere Themen des Plans
+   mit ihren eigenen Überschriften, Kennzahlen („Start: … · Ziel: …“, „Bei Stagnation: …“),
+   Schlussbemerkung; Teile, die nicht im Plan stehen, fehlen; die Inhalte stammen alle aus dem
+   Plan), „Mein Plan“, „Protokoll sichern“, „Mit KI optimieren“.
 
 **Woche und Phase:** Die aktuelle Woche stellt der Trainierende selbst ein – der Kalender zählt
 nicht mit. „+“ startet die nächste Woche, wenn die Leistung es erlaubt; „−“ kehrt zur vorherigen
@@ -70,13 +76,15 @@ Speicher, ungültiger gespeicherter Plan), zeigt die App nur die **Ladeansicht**
 │ als Datei, z. B. aus der Dateien-App.      │
 │ [              Plan laden                ] │
 │ (Meldungszeile)                            │
+│ ▸ Plan mit KI erstellen                    │
 │ ▸ Protokoll sichern                        │
 └────────────────────────────────────────────┘
 ```
 
-- Keine Woche, keine Einheiten, keine Übungen; keine Infokarten außer „Protokoll sichern“
-  (Sichern, sobald es Trainings gibt; Wiederherstellen – eine Sicherung mit Plan richtet das Gerät
-  in einem Schritt ein). Sicherheitsregeln stammen aus dem Plan und erscheinen mit ihm.
+- Keine Woche, keine Einheiten, keine Übungen; keine Infokarten außer „Plan mit KI erstellen“
+  (nur hier) und „Protokoll sichern“ (Sichern, sobald es Trainings gibt; Wiederherstellen – eine
+  Sicherung mit Plan richtet das Gerät in einem Schritt ein). Sicherheitsregeln stammen aus dem
+  Plan und erscheinen mit ihm.
 - „Plan laden“ wie unter „Mein Plan“; danach erscheint sofort die Einheitenansicht.
 - Ist ein vorheriger Plan vorhanden (nur nach einem ungültigen gespeicherten Plan möglich), steht
   zusätzlich „Vorherigen Plan wiederherstellen“ „Titel“ darunter.
@@ -267,13 +275,32 @@ vollständigen neuen Plandatei; die Erklärung in der Karte sagt, diese als `.js
 der Dateien-App) zu speichern und unter „Mein Plan“ mit „Plan laden“ zu laden – die App ändert den
 Plan nie selbst.
 
+## Plan mit KI erstellen
+
+Infokarte nur in der Ladeansicht (mit Plan nicht sichtbar; ein Folgeplan entsteht über „Mit KI
+optimieren“). Untertitel „Noch keinen Plan? Eine KI erstellt ihn mit dir“. Erklärung: Der Knopf
+kopiert einen Auftrag mit Fragebogen und Beispielplan; in einen KI-Chat einfügen und die Fragen
+beantworten (bisheriges Training, Trainings pro Woche 1–7 und Wochentage, Zeit, Ausstattung, Ziele,
+Beschwerden); die KI erstellt die Plandatei, die als `.json`-Datei gespeichert und mit „Plan
+laden“ geladen wird; nur Gesundheitsangaben weitergeben, die man teilen möchte; meldet die App
+einen Fehler, die Meldung an die KI zurückgeben.
+
+Knopf **Für KI kopieren** legt den Auftrag in die Zwischenablage: Kopf, Anleitung
+([plan-anleitung.md](plan-anleitung.md), Abschnitt „Auftrag: Neuen Plan erstellen“) und den
+Beispielplan (Aufbau: [docs/datenformate.md](docs/datenformate.md), Teil C) – ohne Protokolldaten,
+auch wenn welche vorhanden sind. Meldungen wie bei „Mit KI optimieren“; ohne Zwischenablage als
+Datei `ki-auftrag-plan-JJJJ-MM-TT.md`. Die Zahl der Trainings pro Woche wählt der Nutzer im
+Gespräch mit der KI; sie steckt im Plan (eine Einheit je Trainingstag), die App braucht dafür keine
+eigene Auswahl.
+
 ## Plan ändern
 
 Ein Plan wird außerhalb der App als Datei geändert (Regeln: [plan-anleitung.md](plan-anleitung.md))
 und mit „Plan laden“ als Ganzes ersetzt. Leistungsdaten bleiben erhalten, solange die `id` einer
 Übung gleich bleibt; fehlt eine Übung mit Einträgen, fragt die App vorher nach (siehe „Mein Plan“).
-Im Repository liegt kein Plan; Plandateien bleiben beim Nutzer (für Agenten unter `daten/`, von
-Git ignoriert).
+Im Repository liegt nur der Beispielplan `beispielplan.json` (Muster für die KI, kein Plan eines
+Nutzers; die App zeigt ihn nie an); Plandateien bleiben beim Nutzer (für Agenten unter `daten/`,
+von Git ignoriert).
 
 ## Bewusst nicht enthalten
 

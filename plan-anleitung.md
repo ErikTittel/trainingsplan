@@ -1,11 +1,12 @@
-# Anleitung: Trainingsplan bearbeiten und optimieren
+# Anleitung: Trainingsplan erstellen, bearbeiten und optimieren
 
 Diese Anleitung gilt für Menschen und KI-Agenten. Der Trainingsplan steht vollständig in einer
 Plandatei (JSON) – das ist die einzige Quelle. Jeder Nutzer hat seine eigene Plandatei und lädt sie
 in der App mit „Plan laden“; die App zeigt den Plan an. Für eine Änderung am Plan muss die App
-nicht angepasst werden, und im Repository liegt kein Plan.
+nicht angepasst werden. Im Repository liegt nur ein Beispielplan (`beispielplan.json`) als Muster
+für Format und Aufbau, kein Plan eines Nutzers.
 
-## Auftrag an einen KI-Agenten
+## Auftrag: Plan optimieren
 
 Du bekommst den aktuellen Trainingsplan (die Plandatei), die Leistungsdaten (Trainingsprotokoll)
 und zusätzliche Anweisungen des Trainierenden. Optimiere den Plan auf dieser Grundlage:
@@ -33,6 +34,101 @@ neue Plandatei nur unter `daten/` ab (z. B. `daten/plan-neu.json`); sie kommt ni
 nie in eine Commit-Nachricht und nie in die Dokumentation, ebenso wenig Inhalte daraus oder
 erfasste Trainingswerte. Nenne dem Trainierenden den Pfad der neuen Datei und die Änderungen.
 
+## Auftrag: Neuen Plan erstellen
+
+Der Trainierende hat noch keinen Plan. Du erstellst mit ihm einen fundierten Plan, der zu seiner
+Erfahrung, seiner Zeit, seiner Ausstattung, seinen Zielen und seinen Einschränkungen passt.
+
+### Ablauf
+
+1. **Erst fragen, dann planen.** Stelle die Fragen aus dem Fragebogen, sofern die erste Nachricht
+   sie nicht schon beantwortet. Frage gezielt nach, was fehlt oder unklar ist – höchstens in zwei
+   bis drei Runden. Freiwillige Angaben darf der Trainierende auslassen.
+2. **Zusammenfassen.** Fasse die Angaben kurz zusammen, nenne offensichtliche Konflikte (z. B. Ziel
+   und verfügbare Zeit passen nicht zusammen) und deine wichtigsten Annahmen. Warte auf die
+   Bestätigung.
+3. **Plan erstellen** nach den fachlichen Grundsätzen und im Format des Beispielplans (siehe
+   „Format“), dann die Selbstprüfung, dann die Antwort.
+
+### Fragebogen
+
+- **Person:** Alter; Geschlecht, Größe und Gewicht (freiwillig).
+- **Trainingshistorie:** Seit wann und wie regelmäßig trainierst du? Welche Sportarten? Welche
+  Übungen machst du aktuell, mit ungefähr welchen Gewichten und Wiederholungen? Längste Pause im
+  letzten Jahr?
+- **Umfang:** Wie viele Trainings pro Woche möchtest du machen (1 bis 7), und an welchen
+  Wochentagen? Wie lange darf eine Einheit dauern? Wie viele Wochen soll der Plan laufen
+  (Vorschlag: 12)? Ab wann (Datum)? Welche anderen Sportarten machst du an anderen Tagen?
+- **Ausstattung:** Studio oder zu Hause? Welche Geräte gibt es?
+- **Ziele:** Hauptziel (z. B. Kraft, Muskelaufbau, allgemeine Fitness und Gesundheit,
+  Vorbereitung auf eine Sportart, Abnehmen unterstützen) und bis zu zwei Nebenziele; was möchtest
+  du am Ende messbar erreicht haben?
+- **Gesundheit und Einschränkungen:** Verletzungen, Schmerzen, Operationen, ärztliche Vorgaben;
+  Übungen, die nicht gehen oder die du nicht magst.
+- **Vorlieben:** Lieblingsübungen; was möchtest du erfassen (Gewicht, Wiederholungen, Zeit)?
+
+### Fachliche Grundsätze
+
+- **Periodisierung:** Phasen mit klarer Steigerung (progressive Überlastung), z. B. erst Technik
+  und Grundlage, dann mehr Umfang, dann mehr Last. 2–4 Phasen; Entlastungswochen etwa alle 4–6
+  Wochen bzw. am Phasenende.
+- **Umfang passend zur Erfahrung:** Einsteiger mit wenigen Grundübungen und moderatem Umfang je
+  Muskelgruppe, Fortgeschrittene mehr. Die angegebene Dauer je Einheit einhalten, einschließlich
+  Aufwärmen und Pausen.
+- **Intensität:** über Wiederholungsbereiche und RPE steuern; Einsteiger eher RPE 6–8; bei
+  Grundübungen (Kniebeuge, Kreuzheben, Bankdrücken …) nicht bis zum Muskelversagen.
+- **Übungsauswahl:** ausgewogen (Beugen, Hüftstreckung, Drücken, Ziehen, Rumpf; ggf. einseitige
+  Übungen), bewährte und verbreitete Übungen, nur mit der vorhandenen Ausstattung, Einschränkungen
+  berücksichtigen. Je Einheit ein passendes Aufwärmen.
+- **Sicherheit:** `safetyRules` sind Pflicht – abgeleitet aus den Gesundheitsangaben, dazu
+  allgemeine Abbruchregeln (Gelenkschmerz statt Belastungsgefühl, Schwindel, Taubheit). Bei ernsten
+  oder anhaltenden Beschwerden eine Abklärung durch Arzt oder Physiotherapie empfehlen. Stelle keine
+  Diagnosen.
+- **Transparenz:** Annahmen in `assumptions`, messbare Ziele in `metrics`, eine Regel für schlechte
+  Tage in `badDayTrafficLightRules`.
+
+### Trainingstage (1 bis 7 pro Woche)
+
+- Lege **genau so viele Einheiten** (`workouts`) an, wie der Trainierende Trainings pro Woche
+  gewählt hat, jede an einem der gewählten Wochentage (`day`), in der Reihenfolge der Woche. Die App
+  zeigt für jede Einheit eine Kachel – nicht mehr.
+- `weeklySchedule` nennt alle sieben Wochentage, auch freie Tage und andere Sportarten.
+- 1 Tag: Ganzkörper mit den wichtigsten Grundübungen. 2–3 Tage: Ganzkörper. 4 Tage: z. B. Ober-
+  und Unterkörper im Wechsel. 5–7 Tage: Aufteilung nach Muskelgruppen mit kleinerem Umfang je
+  Einheit; dieselbe Muskelgruppe nicht an zwei Tagen hintereinander schwer belasten. Bei 6–7 Tagen
+  mindestens eine leichte Einheit (z. B. Mobilität, Rumpf) und ein Hinweis auf Erholung.
+
+### Format
+
+Halte dich an Format, Feldnamen und Schreibweisen des **Beispielplans** (`beispielplan.json`; im
+KI-Paket am Ende angehängt). Übernimm aber nicht seine Inhalte (Übungen, Tage, Phasen, Texte),
+sondern leite alles aus den Angaben des Trainierenden ab. Beginne die IDs der Einheiten mit `e1`,
+die der Phasen mit `phase1`; `retiredExercises` ist bei einem neuen Plan leer (`[]`).
+
+### Selbstprüfung vor der Antwort
+
+- Gültiges JSON (keine Kommentare, keine Platzhalter), alle Pflichtfelder wie im Beispielplan.
+- Jede `id` nur aus `a–z`, `0–9`, `-` und im ganzen Plan eindeutig.
+- Je Wochentag höchstens eine Einheit; Zahl der Einheiten = gewählte Trainings pro Woche.
+- Phasenwochen lückenlos ab Woche 1; jede Entlastungswoche innerhalb ihrer Phase.
+- Jeder phasenabhängige Wert (Objekt) hat einen Eintrag für jede Phasen-`id`.
+- `log.fields` nach den Regeln unten; Vorgaben in der Form „3×8–10“ (siehe Regeln).
+- Keine Supersätze; jede Übung steht für sich.
+- Die Einheiten passen in die angegebene Dauer.
+
+### Antwort
+
+- Kurze Begründung des Aufbaus: Phasen, Aufteilung der Woche, wie gesteigert wird.
+- Die **vollständige** Plandatei als JSON (UTF-8, zwei Leerzeichen Einrückung). Kannst du Dateien
+  erzeugen, gib sie zusätzlich als Datei `plan.json` aus – das erleichtert das Speichern auf dem
+  iPhone.
+- Der Hinweis: Datei als `.json` speichern (z. B. in der Dateien-App) und in der App mit „Plan
+  laden“ laden. Meldet die App einen Fehler, schickt der Trainierende dir die Meldung; dann
+  korrigierst du nur diesen Fehler und lieferst wieder die vollständige Datei.
+
+Arbeitest du direkt im Repository, lege den neuen Plan nur unter `daten/` ab (z. B.
+`daten/plan-neu.json`), nie im Repository.
+
 ## Regeln für Änderungen
 
 Die Leistungsdaten hängen an der `id` einer Übung, nicht an Name, Nummer oder Position.
@@ -41,6 +137,7 @@ Die Leistungsdaten hängen an der `id` einer Übung, nicht an Name, Nummer oder 
 | Änderung | So geht es | Leistungsdaten |
 |---|---|---|
 | Beschreibung ändern (`name`, `why`, `instructions`, `instructionsNote`, `phaseProgression`, `tempo`, `rpe`, `rest`) | Text ändern, `id` unverändert lassen | bleiben erhalten |
+| Texte des Plans ändern (Grundidee, Annahmen, Hinweise der Phasen, weitere Themen, Kennzahlen …) | Text ändern | nicht betroffen |
 | Reihenfolge ändern, auch in eine andere Einheit | Übungsobjekt in `exercises` verschieben; die Nummern (1, 2, 3 …) vergibt die App selbst | bleiben erhalten |
 | Aufwärmen ändern | `warmup.duration` und `warmup.steps` bearbeiten | nicht betroffen |
 | Übung hinzufügen | neues Objekt mit neuer, nie benutzter `id` (nur `a–z`, `0–9`, `-`) | beginnen neu |
@@ -62,10 +159,15 @@ Außerdem:
   aus `phaseProgression` ab (erstes „S×A“ bzw. „S×A–B“ ohne folgendes s/m/%/kg, sonst „A Wdh.“);
   schreibe die Vorgabe daher in dieser Form.
 - Je Wochentag (`day`) höchstens eine Einheit; die Phasenwochen beginnen lückenlos bei Woche 1.
+- Angaben zu einer Phase (Umfang, Intensität, Besonderheiten) stehen als freie Texte in
+  `notes` der Phase; Wochen und Entlastungswoche zeigt die App selbst aus `firstWeek`, `lastWeek`
+  und `deloadWeek`. Weitere Themen des Plans (z. B. verpasste Einheiten, Erholung) stehen in
+  `notes` auf oberster Ebene: `[{ "title": "…", "items": ["…"] }]`. Kennzahlen:
+  `{ "metric", "start", "goal", "ifStalled" }`.
 - Die Plandatei enthält nie erfasste Trainingswerte.
 
 Alle Felder im Einzelnen: [docs/datenformate.md](docs/datenformate.md), Teil A. Im Zweifel an
-vorhandenen Einträgen im bisherigen Plan orientieren.
+vorhandenen Einträgen im bisherigen Plan bzw. am Beispielplan orientieren.
 
 ## Änderung prüfen
 

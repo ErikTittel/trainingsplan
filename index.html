@@ -65,6 +65,22 @@
     </section>
 
     <section class="notice-section">
+      <details class="info-card" data-empty-only hidden>
+        <summary>
+          <span class="summary-icon ai-icon" aria-hidden="true">✦</span>
+          <span><strong>Plan mit KI erstellen</strong><small>Noch keinen Plan? Eine KI erstellt ihn mit dir</small></span>
+          <span class="chevron" aria-hidden="true"></span>
+        </summary>
+        <div class="info-content">
+          <p>Kopiert einen Auftrag mit Fragebogen und Beispielplan als Text. Füge ihn in einen KI-Chat ein und beantworte die Fragen: bisheriges Training, Trainings pro Woche (1–7) und Wochentage, Zeit, Ausstattung, Ziele und Beschwerden. Die KI erstellt daraus deine Plandatei. Speichere sie als <code>.json</code>-Datei (z. B. in der Dateien-App) und lade sie mit „Plan laden“.</p>
+          <p>Gib nur Gesundheitsangaben weiter, die du teilen möchtest. Meldet die App beim Laden einen Fehler, gib die Meldung an die KI zurück.</p>
+          <div class="backup-actions">
+            <button id="ai-create-copy" class="backup-button" type="button">Für KI kopieren</button>
+          </div>
+          <p id="ai-create-result" role="status"></p>
+        </div>
+      </details>
+
       <details class="info-card" data-plan-only hidden>
         <summary>
           <span class="summary-icon" aria-hidden="true">!</span>

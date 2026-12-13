@@ -86,7 +86,7 @@ export function compareWithLog(newPlan, currentPlan, log) {
 }
 
 // Prüft den Inhalt einer Plandatei und gibt das Plan-Modell zurück:
-// - phases: Phasen mit number (1, 2, …), firstWeek, lastWeek, deloadWeek und den Texten
+// - phases: Phasen mit number (1, 2, …), firstWeek, lastWeek, deloadWeek und notes (Textliste, ggf. leer)
 // - totalWeeks: Länge des Plans in Wochen
 // - workouts: nach Wochentag sortiert; jede Übung mit number ("1", "2", … in der Reihenfolge der
 //   Einheit) und phasenabhängigen Werten als Objekt { <phasen-id>: Wert } (auch wenn die Plandatei
@@ -144,10 +144,13 @@ const OVERVIEW_TEXTS = {
   assumptions: isTextList,
   weeklySchedule: (value) => isObjectList(value, ["day", "content"]),
   weeklyScheduleNotes: isTextList,
-  jumpAndSpeedProgression: (value) => isPlainObject(value) && (value.note === undefined || isText(value.note)),
   badDayTrafficLightRules: (value) => isObjectList(value, ["level", "condition", "action"]),
-  missedTrainingAndSittingNotes: isTextList,
-  metrics: (value) => isObjectList(value, ["metric", "start", "week6", "week12", "ifStalled"]),
+  // weitere Themen mit eigener Überschrift: [{ title, items[] }]
+  notes: (value) => Array.isArray(value)
+    && value.every((note) => isPlainObject(note) && isText(note.title) && isTextList(note.items)),
+  // Kennzahlen: metric Pflicht, start, goal und ifStalled freiwillig
+  metrics: (value) => isObjectList(value, ["metric"])
+    && value.every((metric) => ["start", "goal", "ifStalled"].every((key) => metric[key] === undefined || isText(metric[key]))),
   finalNote: isText
 };
 
@@ -200,8 +203,11 @@ function preparePhases(list) {
     if (!deloadValid) {
       throw new Error(`Die Entlastungswoche (deloadWeek) von Phase ${number} liegt in der Plandatei nicht innerhalb der Phase.`);
     }
+    if (phase.notes !== undefined && !isTextList(phase.notes)) {
+      throw new Error(`Die Hinweise (notes) von Phase ${number} in der Plandatei müssen eine Textliste sein.`);
+    }
     expectedFirstWeek = phase.lastWeek + 1;
-    return { ...phase, number };
+    return { ...phase, number, notes: phase.notes ?? [] };
   });
 }
 

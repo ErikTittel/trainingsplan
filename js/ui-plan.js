@@ -31,9 +31,11 @@ export function setupPlanLoad(handlers) {
 }
 
 // Schaltet zwischen Ladeansicht (ohne Plan) und Einheitenansicht um: Alles, was einen Plan braucht
-// (data-plan-only in index.html), erscheint nur mit Plan.
+// (data-plan-only in index.html), erscheint nur mit Plan; was nur ohne Plan Sinn hat
+// (data-empty-only, z. B. „Plan mit KI erstellen“), nur in der Ladeansicht.
 export function showPlanMode(hasPlan) {
   for (const element of document.querySelectorAll("[data-plan-only]")) element.hidden = !hasPlan;
+  for (const element of document.querySelectorAll("[data-empty-only]")) element.hidden = hasPlan;
   elements.empty.hidden = hasPlan;
 }
 

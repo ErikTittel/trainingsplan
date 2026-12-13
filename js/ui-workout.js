@@ -56,8 +56,21 @@ export function focusWeekButton(direction) {
   (preferred.disabled ? other : preferred).focus({ preventScroll: true });
 }
 
+// Höchstens so viele Tagesknöpfe je Zeile; die Zeilen werden gleichmäßig gefüllt.
+const MAX_DAY_COLUMNS = 3;
+// Höchstens so viele Phasenknöpfe in einer Zeile; mehr Phasen brechen um.
+const MAX_PHASE_COLUMNS = 4;
+
+// Spalten der Tagesleiste für n Einheiten (1–7): 1 → 1, 2 → 2, 3 → 3, 4 → 2 + 2, 5 → 3 + 2,
+// 6 → 3 + 3, 7 → 3 + 3 + 1. Die Knöpfe der letzten Zeile füllen die Breite (style.css).
+export function dayColumns(count) {
+  const rows = Math.ceil(count / MAX_DAY_COLUMNS);
+  return Math.max(1, Math.ceil(count / Math.max(1, rows)));
+}
+
 // Ein Knopf je Einheit (nur Krafttrainingstage – andere Tage stehen nicht in workouts).
 export function renderDayNavigation(workouts, selectedWorkoutId, onSelect) {
+  elements.dayNavigation.style.setProperty("--columns", String(dayColumns(workouts.length)));
   elements.dayNavigation.replaceChildren(...workouts.map((workout) => {
     const button = makeButton("day-button");
     button.setAttribute("aria-current", String(workout.id === selectedWorkoutId));
@@ -72,8 +85,9 @@ export function renderDayNavigation(workouts, selectedWorkoutId, onSelect) {
   elements.dayNavigation.hidden = false;
 }
 
-// Phasenleiste: eine Zeile „Phase 1  W1–4“ je Phase.
+// Phasenleiste: ein Knopf „Phase 1  W1–4“ je Phase, bis zu vier in einer Zeile.
 export function renderPhaseNavigation(phases, selectedPhaseId, onSelect) {
+  elements.phaseNavigation.style.setProperty("--columns", String(Math.min(phases.length, MAX_PHASE_COLUMNS)));
   elements.phaseNavigation.replaceChildren(...phases.map((phase) => {
     const button = makeButton("phase-button");
     button.setAttribute("aria-pressed", String(phase.id === selectedPhaseId));

@@ -5,7 +5,7 @@ Maßgebliche Beschreibung beider Datenbestände der App. Die Regeln dahinter ste
 
 | | **Plan (Soll)** | **Protokoll (Ist)** |
 |---|---|---|
-| Ort | Plandatei des Nutzers, im `localStorage` des Geräts gespeichert (B1); im Repository liegt kein Plan | `localStorage` auf dem Gerät |
+| Ort | Plandatei des Nutzers, im `localStorage` des Geräts gespeichert (B1); im Repository liegt nur der Beispielplan `beispielplan.json` (A9) | `localStorage` auf dem Gerät |
 | Wer schreibt | Mensch oder KI ([plan-anleitung.md](../plan-anleitung.md)) als Datei; die App speichert sie unverändert beim Laden mit „Plan laden“ | App, bei jeder Eingabe |
 | Inhalt | Phasen, Einheiten, Übungen, Hinweise | Trainings mit je einem Eintrag pro Übung |
 | Code | [js/plan.js](../js/plan.js) (prüfen, aufbereiten, mit dem Protokoll vergleichen), [js/log-storage.js](../js/log-storage.js) (Speicher) | [js/log.js](../js/log.js) (Regeln), [js/log-storage.js](../js/log-storage.js) (Speicher) |
@@ -25,8 +25,8 @@ workouts[] (id: "e1")  ◄─────────────  session.worko
 ## Teil A – Plandatei
 
 Die Plandatei (JSON, UTF-8) ist die einzige Quelle der Trainingsinhalte und der Planstruktur; es
-gibt keine weitere Fassung des Plans (die Lesefassung zeigt die App selbst). Jeder Nutzer hat seine eigene Datei; im Repository
-liegt keine. Die App liest sie nur: Der Nutzer lädt sie mit „Plan laden“, die App prüft sie (A7)
+gibt keine weitere Fassung des Plans (die Lesefassung zeigt die App selbst). Jeder Nutzer hat seine
+eigene Datei; im Repository liegt nur der Beispielplan (A9). Die App liest sie nur: Der Nutzer lädt sie mit „Plan laden“, die App prüft sie (A7)
 und speichert sie unverändert auf dem Gerät (B1). Wie Menschen und KI-Agenten den Plan ändern, ohne
 Leistungsdaten zu verlieren: [plan-anleitung.md](../plan-anleitung.md). Der Dateiname ist
 beliebig (üblich: `plan.json`); Agenten legen Plandateien nur unter `daten/` ab.
@@ -43,7 +43,7 @@ beliebig (üblich: `plan.json`); Agenten legen Plandateien nur unter `daten/` ab
 | `periodization.deloadNote`, `workoutGeneralNotes.breaks`, `workoutGeneralNotes.tempoNotation`, `phaseProgressionRules[]` | ja | „Plan & Progression“ |
 | `workouts[]` | ja | Einheiten, siehe A3 |
 | `retiredExercises[]` | nein | entfernte Übungen, siehe A6 |
-| `basicIdea` (Text), `assumptions` (Textliste), `weeklySchedule` (`[{ day, content }]`), `weeklyScheduleNotes` (Textliste), `jumpAndSpeedProgression` (`{ note }`), `badDayTrafficLightRules` (`[{ level, condition, action }]`), `missedTrainingAndSittingNotes` (Textliste), `metrics` (`[{ metric, start, week6, week12, ifStalled }]`), `finalNote` (Text) | nein | „Plan & Progression“ (vollständiger Plan); fehlende Teile werden weggelassen |
+| `basicIdea` (Text), `assumptions` (Textliste), `weeklySchedule` (`[{ day, content }]`, alle Wochentage), `weeklyScheduleNotes` (Textliste), `badDayTrafficLightRules` (`[{ level, condition, action }]`), `notes` (`[{ title, items[] }]`: weitere Themen mit eigener Überschrift, z. B. verpasste Einheiten, Erholung), `metrics` (`[{ metric, start?, goal?, ifStalled? }]`, alles Texte, `goal` frei, z. B. „W12: +10 % Last“), `finalNote` (Text) | nein | „Plan & Progression“ (vollständiger Plan); fehlende Teile werden weggelassen |
 
 ### A2. Phase (`periodization.phases[]`)
 
@@ -56,7 +56,12 @@ beginnen; die letzte `lastWeek` ist die Planlänge.
 | `name` | ja | z. B. „Fundament“; angezeigt als „1 Fundament“ |
 | `firstWeek`, `lastWeek` | ja | Ganzzahlen; Phasenknopf zeigt „W1–4“ |
 | `deloadWeek` | nein | Entlastungswoche innerhalb der Phase („Entlastungswoche“ im Kopf, „Entl.“ im Protokoll) |
-| `weeks`, `volume`, `intensityAndTempo`, `kneeDepth`, `jumpAndSpeed` | ja | Texte für „Plan & Progression“ |
+| `notes` | nein | Textliste: freie Angaben zur Phase (Umfang, Intensität, Besonderheiten) für „Plan & Progression“; die Überschrift „1 Grundlage · W1–4 · Entlastung W4“ bildet die App aus den Wochenzahlen |
+
+Bis Dezember 2026 hatte eine Phase die Pflichttexte `weeks`, `volume`, `intensityAndTempo`,
+`kneeDepth` und `jumpAndSpeed`, die oberste Ebene `jumpAndSpeedProgression` und
+`missedTrainingAndSittingNotes` und `metrics` die Felder `week6`/`week12`. Diese Felder werden
+ignoriert (nicht abgelehnt, aber nicht angezeigt); ihr Inhalt gehört in `notes` bzw. `goal`.
 
 ### A3. Einheit (`workouts[]`)
 
@@ -130,7 +135,7 @@ wenn: sie kein JSON-Objekt ist; `title` kein nichtleerer Text ist, `safetyRules`
 `phaseProgressionRules` keine Textliste ist (alles, was „Sicherheit zuerst“ und „Plan &
 Progression“ anzeigen); eine Einheit keinen `title` hat; keine Phasen oder Einheiten vorhanden
 sind; Phasenwochen nicht lückenlos bei 1 beginnen oder eine Entlastungswoche außerhalb ihrer Phase
-liegt; eine `id` fehlt, ungültig ist oder doppelt vorkommt; eine Übung eine `id` aus `retiredExercises`
+liegt; `notes` einer Phase keine Textliste ist; eine `id` fehlt, ungültig ist oder doppelt vorkommt; eine Übung eine `id` aus `retiredExercises`
 benutzt; ein Eintrag in `retiredExercises` keine gültige `id` oder keinen `name` hat; ein
 freiwilliger Planteil aus A1 nicht die angegebene Form hat; ein `day` ungültig ist oder doppelt
 vorkommt; ein Name fehlt; `warmup` keine `duration` (Text) oder keine nichtleere `steps`-Liste hat
@@ -149,6 +154,17 @@ noch in `retiredExercises` stehen (mit Namen aus dem geltenden Plan bzw. seinen 
 ohne geltenden Plan die ID, und Zahl der Trainings); (b) bei vorhandenem geltendem Plan und
 Trainings: abweichender `title` = „anderer Plan“. Trifft eines zu, fragt die App nach; die Einträge
 bleiben in jedem Fall gespeichert (B8).
+
+### A9. Beispielplan (`beispielplan.json`)
+
+Der einzige Plan im Repository: ein vollständiger, gültiger Plan mit typischen Studio-Übungen
+(12 Wochen, 3 Phasen mit Entlastungswochen, 3 Ganzkörper-Einheiten), der jede Formatvariante
+mindestens einmal zeigt (Phasenwert als Objekt und als Einzelwert, Aufwärmen mit Text und Gruppe,
+`instructions`, `instructionsNote`, `log.fields` mit Gewicht, Zusatzlast und Zeit, `log.step`,
+Phasen-`notes`, `notes`, `metrics`). Er ist ein **Muster** für die KI („Plan mit KI erstellen“,
+Teil C) und Prüfplan für [pruefung.md](pruefung.md); er enthält keine Daten eines Nutzers. Die App
+liefert ihn aus (Service Worker), zeigt ihn aber nie an und bietet ihn nicht zum Laden an. Ändert
+sich das Format der Plandatei, wird er im selben Commit angepasst und muss die Prüfung A7 bestehen.
 
 ---
 
@@ -303,22 +319,34 @@ Speicher und in der Sicherung; der Name steht in `retiredExercises` (A6).
 
 ---
 
-## Teil C – KI-Paket („Für KI kopieren“)
+## Teil C – KI-Pakete („Für KI kopieren“)
 
-Text (Markdown), den die App aus Plan, Protokoll und Anleitung zusammensetzt
-([js/ai-package.js](../js/ai-package.js)). Er geht in die Zwischenablage; ist sie nicht verfügbar,
-wird er als Datei `ki-paket-JJJJ-MM-TT.md` (`text/markdown`) wie die Sicherung weitergegeben. Die
-App speichert ihn nicht; die Anweisungen im Eingabefeld werden nicht gemerkt.
+Texte (Markdown), die die App zusammensetzt ([js/ai-package.js](../js/ai-package.js)). Sie gehen
+in die Zwischenablage; ist sie nicht verfügbar, werden sie als Datei (`text/markdown`) wie die
+Sicherung weitergegeben. Die App speichert sie nicht; die Anweisungen im Eingabefeld werden nicht
+gemerkt.
+
+### C1. Plan optimieren („Mit KI optimieren“, Datei `ki-paket-JJJJ-MM-TT.md`)
 
 | Abschnitt | Inhalt |
 |---|---|
-| Kopf | „Trainingsplan optimieren“, Datum, eingestellte Woche, Phase (Nummer und Name, ggf. Entlastungswoche), Zahl der Trainings |
+| Kopf | „Trainingsplan optimieren“, Datum, eingestellte Woche, Phase (Nummer und Name, ggf. Entlastungswoche), Zahl der Trainings; Hinweis auf den Abschnitt „Auftrag: Plan optimieren“ der Anleitung |
 | Zusätzliche Anweisungen | Text aus dem Eingabefeld, leer = „keine“ |
 | Anleitung | [plan-anleitung.md](../plan-anleitung.md) unverändert, Überschriften eine Ebene tiefer |
 | Aktueller Trainingsplan | der geltende Plan unverändert (wie geladen, ohne berechnete Felder) als JSON-Block; ohne Plan gibt es die Karte „Mit KI optimieren“ nicht |
 | Leistungsdaten | `{ currentWeek, sessions }` aus dem Protokoll (B2, B3), Trainings nach Datum sortiert, als JSON-Block |
 
-`plan-anleitung.md` lädt die App beim Start vorab (für Safari muss das Schreiben in die
-Zwischenablage ohne Warten auf das Netz geschehen). Die Datei ist die einzige Quelle der
-Bearbeitungsregeln – für das KI-Paket und für Agenten, die im Repository mit Dateien unter `daten/`
-arbeiten.
+### C2. Neuen Plan erstellen („Plan mit KI erstellen“, Datei `ki-auftrag-plan-JJJJ-MM-TT.md`)
+
+| Abschnitt | Inhalt |
+|---|---|
+| Kopf | „Neuen Trainingsplan erstellen“, Datum, Bitte, nach dem Abschnitt „Auftrag: Neuen Plan erstellen“ der Anleitung zu arbeiten (erst Fragen, dann Zusammenfassung, Plan erst nach Bestätigung) |
+| Anleitung | [plan-anleitung.md](../plan-anleitung.md) unverändert, Überschriften eine Ebene tiefer |
+| Beispielplan | `beispielplan.json` unverändert als JSON-Block, Überschrift „nur Muster für Format und Aufbau – Inhalte nicht übernehmen“ (A9) |
+
+Keine Protokolldaten, auch wenn welche vorhanden sind; nur in der Ladeansicht verfügbar.
+
+`plan-anleitung.md` und `beispielplan.json` lädt die App beim Start vorab (für Safari muss das
+Schreiben in die Zwischenablage ohne Warten auf das Netz geschehen). `plan-anleitung.md` ist die
+einzige Quelle der Bearbeitungsregeln und des Auftrags an die KI – für beide Pakete und für
+Agenten, die im Repository mit Dateien unter `daten/` arbeiten.

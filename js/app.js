@@ -21,8 +21,10 @@ import { flashSaved, renderExerciseCard, updateCardSummary } from "./ui-exercise
 import { panelId, renderLogPanel } from "./ui-log-panel.js";
 import { renderPlanDetails, renderSafetyRules } from "./ui-info.js";
 import { deliverFile, renderBackup, setupBackup, showBackupResult } from "./ui-backup.js";
-import { aiPackageFilename, buildAiPackage, loadGuide } from "./ai-package.js";
-import { copyText, setupAiCopy, showAiResult } from "./ui-ai.js";
+import {
+  aiPackageFilename, buildAiPackage, buildCreatePackage, createPackageFilename, loadExamplePlan, loadGuide
+} from "./ai-package.js";
+import { copyText, setupAiCopy, showAiResult, showCreateResult } from "./ui-ai.js";
 import { askConfirm, renderPlanInfo, setupPlanLoad, showPlanMessage, showPlanMode } from "./ui-plan.js";
 
 // So lange wird nach dem Löschen „Rückgängig“ angeboten (Millisekunden)
@@ -54,6 +56,7 @@ const state = {
   warmupOpen: true,      // Aufwärmblock aufgeklappt?
   log: emptyLog(),       // Trainingsprotokoll
   guide: null,           // Text von plan-anleitung.md für „Für KI kopieren“ (null = noch nicht geladen)
+  examplePlan: null,     // Text von beispielplan.json für „Plan mit KI erstellen“ (null = noch nicht geladen)
   logWritable: true,     // false, wenn das Protokoll nicht gespeichert werden darf/kann
   logBlockedText: "",    // Meldung, warum nicht gespeichert wird
   logNotice: "",         // Meldung zum Protokoll beim Start (auch in der Ladeansicht gezeigt)
@@ -75,10 +78,11 @@ function start() {
       saveView();
     });
     setupBackup({ onExport: exportBackup, onImport: importBackup });
-    setupAiCopy({ onCopy: copyForAi });
+    setupAiCopy({ onCopy: copyForAi, onCreate: copyForNewPlan });
     setupPlanLoad({ onFile: loadPlanFile, onRestorePrevious: restorePreviousPlan });
     // Vorab laden, damit „Für KI kopieren“ ohne Warten in die Zwischenablage schreiben kann
     loadGuide().then((text) => { state.guide = text; }).catch(() => {});
+    loadExamplePlan().then((text) => { state.examplePlan = text; }).catch(() => {});
     setupViewSaving();
 
     const problem = openStoredPlan();
@@ -698,14 +702,8 @@ function restoreBackupPlan(raw) {
 // Baut das KI-Paket und legt es in die Zwischenablage; geht das nicht, wird es als Datei
 // weitergegeben. Die Daten verlassen das Gerät nur durch diese ausdrückliche Aktion.
 async function copyForAi(instructions) {
-  if (state.guide === null) {
-    try {
-      state.guide = await loadGuide();
-    } catch (error) {
-      showAiResult(`${error.message} Bitte mit Netz erneut versuchen.`);
-      return;
-    }
-  }
+  // Nur nachladen, wenn nötig: Safari verlangt die Zwischenablage ohne vorheriges Warten (await).
+  if (state.guide === null && !await reload("guide", loadGuide, showAiResult)) return;
   const { plan } = state;
   const week = currentWeek();
   const phase = phaseForWeek(plan.phases, week);
@@ -723,16 +721,41 @@ async function copyForAi(instructions) {
       deload: isDeloadWeek(plan.phases, week)
     }
   });
+  await deliverAiText(text, aiPackageFilename(date), showAiResult);
+}
+
+// „Plan mit KI erstellen“ (Ladeansicht): Auftrag mit Anleitung und Beispielplan, ohne Protokolldaten.
+async function copyForNewPlan() {
+  if (state.guide === null && !await reload("guide", loadGuide, showCreateResult)) return;
+  if (state.examplePlan === null && !await reload("examplePlan", loadExamplePlan, showCreateResult)) return;
+  const date = localDate();
+  const text = buildCreatePackage({ guide: state.guide, examplePlan: state.examplePlan, date });
+  await deliverAiText(text, createPackageFilename(date), showCreateResult);
+}
+
+// Lädt eine Datei nach, die beim Start nicht vorab geladen werden konnte (z. B. erster Start
+// offline). Ergebnis: true, wenn sie da ist; sonst steht die Bitte um Netz in der Ergebniszeile.
+async function reload(key, load, showResult) {
+  try {
+    state[key] = await load();
+    return true;
+  } catch (error) {
+    showResult(`${error.message} Bitte mit Netz erneut versuchen.`);
+    return false;
+  }
+}
+
+// Legt den Text in die Zwischenablage; geht das nicht, wird er als Datei weitergegeben.
+async function deliverAiText(text, filename, showResult) {
   if (await copyText(text)) {
-    showAiResult("Kopiert. Jetzt in einen KI-Chat einfügen und absenden.");
+    showResult("Kopiert. Jetzt in einen KI-Chat einfügen und absenden.");
     return;
   }
-  const filename = aiPackageFilename(date);
   if (await deliverFile(filename, text, "text/markdown") === "aborted") {
-    showAiResult("Abgebrochen.");
+    showResult("Abgebrochen.");
     return;
   }
-  showAiResult(`Die Zwischenablage ist nicht verfügbar – stattdessen „${filename}“ erstellt. Die Datei in einen KI-Chat hochladen.`);
+  showResult(`Die Zwischenablage ist nicht verfügbar – stattdessen „${filename}“ erstellt. Die Datei in einen KI-Chat hochladen.`);
 }
 
 // ---------------------------------------------------------------------------
