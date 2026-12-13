@@ -120,10 +120,9 @@ Bedienelemente im Bereich sind mindestens 48 px hoch.
 
 - Öffnen allein speichert nichts. Es gibt keine Felder für Sätze, RPE oder Seiten, keine Werte je
   Satz, keinen „erledigt“-Schalter, keinen Speichern-Knopf.
-- **Sollwert der Wdh.** aus der Vorgabe der gewählten Phase: das erste „S×A“ bzw. „S×A–B“ (`×`
-  oder `x`), dessen Zahl nicht direkt von `s`, `m`, `%` oder `kg` gefolgt wird, sonst das erste
-  „A Wdh.“ bzw. „A–B Wdh.“, sonst kein Sollwert. Beispiele: „3×10–12“ → 10–12,
-  „4×3–5 mit Zusatzlast“ → 3–5, „3×15–20 s + 3 Wdh./Seite“ → 3.
+- **Sollwert der Wdh.** wird aus der Vorgabe der gewählten Phase abgeleitet (Regel:
+  [docs/datenformate.md](docs/datenformate.md), A5). Beispiele: „3×10–12“ → 10–12,
+  „4×3–5 mit Zusatzlast“ → 3–5, „3×15–20 s + 3 Wdh./Seite“ → 3; ohne ableitbaren Wert kein Soll.
 - Speichern aktualisiert Angaben hinter Name/Zweck, Kennzeichen, Zähler, „nächste Übung“ und
   Status, ohne den Bereich neu aufzubauen (Fokus bleibt).
 

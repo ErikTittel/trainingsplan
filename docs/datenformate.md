@@ -104,7 +104,7 @@ einem Wert je Phasen-`id` (`"tempo": { "phase1": "3-1-1", "phase2": "3-0-1", "ph
 Wiederholungen: eine Ganzzahl je Übung und Training, pro Satz (bei „/Seite“ pro Seite); weichen die
 Sätze ab, der abgerundete Durchschnitt, Einzelheiten im Kommentar.
 
-**Sollwert der Wdh.** (nur Anzeige, nicht gespeichert): `repsTarget` in `js/format.js` leitet ihn
+**Sollwert der Wdh.** (maßgebliche Regel; nur Anzeige, nicht gespeichert): `repsTarget` in `js/format.js` leitet ihn
 aus `phaseProgression` der gewählten Phase ab – erstes „S×A“ bzw. „S×A–B“ (`×` oder `x`, `–` oder
 `-`), dessen Zahl nicht direkt (auch mit Leerzeichen) von `s`, `m`, `%` oder `kg` gefolgt wird, sonst
 das erste „A Wdh.“ bzw. „A–B Wdh.“, sonst kein Sollwert. Die Vorgabe sollte daher in dieser Form

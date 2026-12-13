@@ -69,11 +69,12 @@ export function renderLogPanel(exercise, info, actions) {
   };
 
   const numbers = makeElement("div", "log-numbers");
-  // Wdh. stehen zuerst (links); Vorbelegung: heutige, sonst jüngste Wdh., sonst untere Soll-Grenze
+  // Wdh. stehen zuerst (links); Vorbelegung aus info.reps (Regel in app.js: exerciseLog),
+  // nur ohne heutigen Eintrag ersatzweise die untere Soll-Grenze
   if (spec.fields.includes("reps")) {
     numbers.classList.add("has-reps");
     const stepper = makeStepper({
-      label: repsLabel(target, today), name: "Wiederholungen pro Satz", value: today ? today.reps : (info.reps ?? target?.low),
+      label: repsLabel(target, today), name: "Wiederholungen pro Satz", value: info.reps ?? (today ? undefined : target?.low),
       step: 1, min: LIMITS.reps.min, max: LIMITS.reps.max, start: target?.low ?? LIMITS.reps.min,
       keepMin: true, className: "stepper-reps", onCommit: save
     });
