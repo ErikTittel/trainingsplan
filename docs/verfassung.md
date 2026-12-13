@@ -1,15 +1,13 @@
 <!--
 Änderungsnotiz
-- Version: 2.7.0 → 2.8.0 (MINOR: Wiederholungen werden erfasst)
-- Geändert: Prinzip III – Wiederholungen pro Satz (eine Zahl je Übung, bei Übungen, für die
-  `plan.json` das vorsieht) gehören zu den erfassten Werten und erscheinen im geschlossenen
-  Zustand hinter dem Namen; Sätze und RPE bleiben planmäßig. Prinzip VII – Aufzählung der
-  erfassten Werte ergänzt
-- Begründung: Der Vergleich zwischen vorgegebenen und geschafften Wiederholungen ist für die
-  Progression (doppelte Progression) nötig; bisher stand das nur im Kommentar
-- Unverändert: Prinzipien I, II, IV–VI, Technische Rahmenbedingungen, Entwicklungsablauf,
-  Governance
-- Folgedokumente: SPEC.md, docs/datenformate.md (werden mit der Feature-Umsetzung nachgezogen)
+- Version: 2.8.0 → 2.8.1 (PATCH: Klarstellung zum Sollwert im Protokollbereich)
+- Geändert: Prinzip III – im geöffneten Protokollbereich darf beim Wiederholungsfeld der aus
+  der Vorgabe abgeleitete Sollwert stehen; bewusste Ausnahme von „jede Angabe genau einmal“
+  wie bei „Letztes Mal“
+- Begründung: Der Soll/Ist-Vergleich der Wiederholungen fällt dort, wo erfasst wird
+- Vorher (2.8.0): Wiederholungen pro Satz werden erfasst (Prinzip III, VII)
+- Unverändert: alle übrigen Prinzipien und Abschnitte
+- Folgedokumente: SPEC.md (mit der Feature-Umsetzung)
 -->
 # Verfassung der Trainingsplan-PWA
 
@@ -70,6 +68,8 @@ wechselndem Licht und wenig Aufmerksamkeit für Bedienung.
   ist heute schon erfasst, stehen sie im geöffneten Protokollbereich. Im geöffneten
   Protokollbereich DARF „Letztes Mal“ immer stehen, sobald ein früheres Training existiert –
   das ist eine bewusste Ausnahme von „jede Angabe genau einmal“, weil dort der Vergleich fällt.
+  Aus demselben Grund DARF dort beim Wiederholungsfeld der aus der Vorgabe abgeleitete Sollwert
+  („Soll …“) neben dem erfassten Wert („Ist …“) stehen.
 - Erfasst wird pro Übung und Training nur, was vom Plan abweichen kann: Wiederholungen pro
   Satz (eine Zahl je Übung, nur wo `plan.json` sie vorsieht), Gewicht bzw. Zeit, Power
   (wahrgenommene Anstrengung: schwach, ok, stark; Standard ok) und ein Kommentar. Sätze und RPE
@@ -207,4 +207,4 @@ Export/Import und Migration Pflicht und kein Komfort.
 - Eine Änderung, die einem Prinzip widerspricht, ist unzulässig, solange nicht vorher die
   Verfassung selbst geändert wurde.
 
-**Version**: 2.8.0 | **Ratified**: 2026-11-14 | **Last Amended**: 2026-12-13
+**Version**: 2.8.1 | **Ratified**: 2026-11-14 | **Last Amended**: 2026-12-13
