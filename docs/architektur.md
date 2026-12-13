@@ -37,11 +37,11 @@ index.html ── js/app.js  (Einstieg + Steuerung: Zustand, Aktionen)
 | `js/log.js` | Protokoll-Regeln: Format, Grenzwerte, Prüfung, eingestellte Woche (`currentWeek`: prüfen, Startwert, setzen), Einträge setzen/löschen/wiederherstellen, jüngster Eintrag, Migration, Import/Zusammenführen (inkl. Woche) | calendar |
 | `js/log-storage.js` | einzige Stelle mit `localStorage`: Protokoll laden (inkl. Migration, Beiseitelegen defekter Stände) und speichern; Anzeigezustand laden/speichern | log |
 | `js/ai-package.js` | KI-Paket: `plan-anleitung.md` laden (`loadGuide`), Text aus Anleitung, `plan.json`, Protokoll und Anweisungen bauen (`buildAiPackage`), Dateiname | – |
-| `js/format.js` | Anzeigetexte: Tempo, Kürzel, Zahlen, Einträge, Woche/Phase, Power-Symbole | calendar, log |
+| `js/format.js` | Anzeigetexte: Tempo, Kürzel, Zahlen, Einträge (Wdh. zuerst), Sollwert der Wdh. aus der Vorgabe (`repsTarget`), Woche/Phase, Power-Symbole | calendar, log |
 | `js/dom.js` | `makeElement`, `makeButton` | – |
 | `js/ui-workout.js` | Wochensteuerung im Kopf („Woche N von 12“, „−“/„+“, Phase darunter), Tag- und Phasenknöpfe, Kopf der Einheit, Aufwärmliste, Übungsliste mit Fortschritt („x / y“, nächste Übung), Power-Legende, Rückgängig-Leiste | dom, calendar, format |
 | `js/ui-exercise.js` | Übungskarte (inkl. einklappbarem Hinweis), Protokoll-Zusammenfassung, erledigt-Zustand, Speicher-Bestätigung | dom, format, ui-log-panel |
-| `js/ui-log-panel.js` | Protokollbereich: „Letztes Mal“, Zahlen-Stepper, Power-Knöpfe, Kommentar, Status, „Weiter →“ | dom, log, format |
+| `js/ui-log-panel.js` | Protokollbereich: „Letztes Mal“, Zahlen-Stepper (Wdh. zuerst, Beschriftung mit Soll/Ist), Power-Knöpfe, Kommentar, Status, „Weiter →“ | dom, log, format |
 | `js/ui-info.js` | „Sicherheit zuerst“, „Plan & Progression“ (vollständiger übergreifender Plan: Grundidee, Wochenverteilung, Phasen, Progression, Ampelregel, Kennzahlen …) | dom |
 | `js/ui-backup.js` | „Protokoll sichern“: Stand, Datei teilen/herunterladen (`deliverFile`, auch für das KI-Paket), Datei wählen | – |
 | `js/ui-ai.js` | „Mit KI optimieren“: Eingabefeld für Anweisungen, Knopf „Für KI kopieren“, Zwischenablage (`copyText`), Ergebnis | – |

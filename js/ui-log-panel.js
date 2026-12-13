@@ -1,5 +1,5 @@
 // Oberfläche: aufklappbarer Protokollbereich einer Übungskarte.
-// Aufbau: „Letztes Mal“ (sobald es ein früheres Training gibt) → Wertfelder untereinander →
+// Aufbau: „Letztes Mal“ (sobald es ein früheres Training gibt) → Wertfelder (Wdh. zuerst) →
 // Power als drei Direkt-Knöpfe → Kommentar → Status und „Eintrag löschen“ → „Weiter →“.
 // Die Felder sind mit dem heutigen bzw. dem letzten Eintrag vorbelegt. Jede Änderung speichert
 // sofort den ganzen sichtbaren Stand; ein Antippen einer Power-Stufe speichert also auch
@@ -7,7 +7,7 @@
 
 import { makeElement, makeButton } from "./dom.js";
 import { DEFAULT_POWER, LIMITS, POWER_LEVELS, isValidValue, parseNumber } from "./log.js";
-import { POWER_DISPLAY, formatEntry, formatNumber, trainingDetail } from "./format.js";
+import { POWER_DISPLAY, formatEntry, formatNumber, repsTarget, trainingDetail } from "./format.js";
 
 // Standard-Schrittweite der Gewichtsknöpfe in kg (plan.json: log.step)
 const DEFAULT_WEIGHT_STEP = 2.5;
@@ -15,12 +15,21 @@ const DEFAULT_WEIGHT_STEP = 2.5;
 const SECONDS_STEP = 5;
 const SECONDS_START = 30;
 
+// Beschriftung des Wdh.-Steppers: "Wdh./Satz · Soll 10–12 · Ist 10". Ohne Sollwert entfällt
+// "Soll …", ohne heutige Wdh. entfällt "Ist …". Keine Bewertung (SPEC.md).
+function repsLabel(target, today) {
+  const parts = ["Wdh./Satz"];
+  if (target) parts.push(`Soll ${target.text}`);
+  if (today?.reps !== undefined) parts.push(`Ist ${today.reps}`);
+  return parts.join(" · ");
+}
+
 // ID des Protokollbereichs einer Übung (für aria-controls)
 export function panelId(exerciseId) {
   return `log-${exerciseId}`;
 }
 
-// info:    Protokollstand der Übung { today, latest, previous } (siehe app.js)
+// info:    Protokollstand der Übung { today, latest, previous, reps, phaseTarget } (siehe app.js)
 // actions: save(raw)       → "saved" | "invalid" | "blocked" | "failed"
 //          remove()        – heutigen Eintrag löschen (ohne Rückfrage, mit Rückgängig)
 //          hasTodayEntry() – gibt es jetzt (nicht beim Öffnen) einen heutigen Eintrag?
@@ -31,6 +40,7 @@ export function renderLogPanel(exercise, info, actions) {
   panel.id = panelId(exercise.id);
   const { today } = info;
   const source = today ?? info.latest?.entry ?? {};
+  const target = repsTarget(info.phaseTarget);
 
   const lastLine = makeElement("p", "log-last");
   lastLine.hidden = true;
@@ -44,6 +54,7 @@ export function renderLogPanel(exercise, info, actions) {
   const save = () => {
     for (const input of Object.values(inputs)) input.removeAttribute("aria-invalid");
     const result = actions.save({
+      reps: inputs.reps?.value,
       weight: inputs.weight?.value,
       seconds: inputs.seconds?.value,
       power,
@@ -58,6 +69,17 @@ export function renderLogPanel(exercise, info, actions) {
   };
 
   const numbers = makeElement("div", "log-numbers");
+  // Wdh. stehen zuerst (links); Vorbelegung: heutige, sonst jüngste Wdh., sonst untere Soll-Grenze
+  if (spec.fields.includes("reps")) {
+    numbers.classList.add("has-reps");
+    const stepper = makeStepper({
+      label: repsLabel(target, today), name: "Wiederholungen pro Satz", value: today ? today.reps : (info.reps ?? target?.low),
+      step: 1, min: LIMITS.reps.min, max: LIMITS.reps.max, start: target?.low ?? LIMITS.reps.min,
+      keepMin: true, className: "stepper-reps", onCommit: save
+    });
+    inputs.reps = stepper.input;
+    numbers.append(stepper.element);
+  }
   if (spec.fields.includes("seconds")) {
     const stepper = makeStepper({
       label: "Zeit (s)", name: "Zeit in Sekunden", value: source.seconds,
@@ -122,6 +144,8 @@ export function renderLogPanel(exercise, info, actions) {
 // Aktualisiert Power, Status, „Eintrag löschen“ und „Letztes Mal“ ohne Neuaufbau.
 export function updateLogPanel(panel, exercise, info, totalWeeks) {
   const { today, previous } = info;
+  const repsLabelElement = panel.querySelector(".stepper-reps .stepper-label");
+  if (repsLabelElement) repsLabelElement.textContent = repsLabel(repsTarget(info.phaseTarget), today);
   showPower(panel.querySelector(".power-choice"), today?.power ?? null);
   panel.querySelector(".log-status-text").textContent = today
     ? "✓ Heute erfasst"
@@ -142,9 +166,10 @@ export function updateLogPanel(panel, exercise, info, totalWeeks) {
 
 // Zahlenfeld mit −/+-Knöpfen. Gibt { element, input } zurück.
 // options: label (sichtbar), name (für Screenreader), value, step, min, max, start (Wert beim
-// ersten "+" in einem leeren Feld), inputmode, onCommit.
+// ersten "+" in einem leeren Feld), inputmode, keepMin (nicht unter min, "−" leert das Feld nicht),
+// className (zusätzliche Klasse), onCommit.
 function makeStepper(options) {
-  const wrapper = makeElement("div", "stepper");
+  const wrapper = makeElement("div", options.className ? `stepper ${options.className}` : "stepper");
   wrapper.append(makeElement("span", "stepper-label", options.label));
   const controls = makeElement("div", "stepper-controls");
   const input = makeElement("input", "stepper-input");
@@ -162,6 +187,11 @@ function makeStepper(options) {
       next = options.start ?? options.min;
     } else {
       next = Math.round((current + direction * options.step) * 100) / 100;
+      if (options.keepMin && next < options.min) {
+        // Unter dem Minimum geht es nicht weiter; ein Wert außerhalb des Bereichs wird nicht verändert
+        if (current <= options.min) return;
+        next = options.min;
+      }
     }
     if (next > options.max) next = options.max;
     input.value = next < options.min ? "" : formatNumber(next);

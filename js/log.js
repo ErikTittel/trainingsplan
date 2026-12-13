@@ -5,12 +5,12 @@
 import { localDate, DATE_PATTERN } from "./calendar.js";
 
 export const LOG_APP = "trainingsplan-log";
-export const LOG_SCHEMA = 3;
+export const LOG_SCHEMA = 4;
 
 // Werte, die eine Übung laut plan.json (log.fields) erfassen kann:
-// weight = Gewicht, addedWeight = Zusatzlast zum Körpergewicht (gespeichert als weight),
-// seconds = Zeit
-export const LOG_FIELDS = ["weight", "addedWeight", "seconds"];
+// reps = Wiederholungen pro Satz (eine Zahl je Übung), weight = Gewicht,
+// addedWeight = Zusatzlast zum Körpergewicht (gespeichert als weight), seconds = Zeit
+export const LOG_FIELDS = ["reps", "weight", "addedWeight", "seconds"];
 
 // Wahrgenommene Anstrengung ("Power"), in aufsteigender Reihenfolge; "ok" ist der Standard.
 export const POWER_LEVELS = ["weak", "ok", "strong"];
@@ -18,6 +18,7 @@ export const DEFAULT_POWER = "ok";
 
 // Gültige Werte eines Eintrags
 export const LIMITS = {
+  reps: { min: 1, max: 100 },
   weight: { min: 0, max: 999 },
   seconds: { min: 1, max: 3600 },
   noteLength: 200
@@ -53,7 +54,10 @@ const MIGRATIONS = {
   },
   // Ab Version 3 steht die vom Nutzer eingestellte Planwoche im Dokument (currentWeek). Ältere
   // Stände haben keine; den Startwert setzt die App beim nächsten Start (ensureCurrentWeek).
-  2: (doc) => ({ ...doc, schema: 3, currentWeek: null })
+  2: (doc) => ({ ...doc, schema: 3, currentWeek: null }),
+  // Ab Version 4 kann ein Eintrag die Wiederholungen pro Satz (reps) enthalten. Bestehende
+  // Trainings und Einträge bleiben unverändert.
+  3: (doc) => ({ ...doc, schema: 4 })
 };
 
 export function isPlainObject(value) {
@@ -159,22 +163,28 @@ export function parseNumber(value) {
   return /^\d+(\.\d+)?$/.test(text) ? Number(text) : NaN;
 }
 
-// Prüft einen Zahlenwert ("weight" oder "seconds"). Leer (undefined) ist gültig.
+// Prüft einen Zahlenwert ("reps", "weight" oder "seconds"). Leer (undefined) ist gültig, bei
+// "reps" auch 0 (= nicht erfasst).
 export function isValidValue(field, value) {
   if (value === undefined) return true;
   const { min, max } = LIMITS[field];
-  if (field === "seconds" && !Number.isInteger(value)) return false;
+  if (field === "reps" && value === 0) return true;
+  if ((field === "seconds" || field === "reps") && !Number.isInteger(value)) return false;
   return value >= min && value <= max;
 }
 
 // Prüft die Eingaben einer Übung und gibt die bereinigten Werte zurück – oder null, wenn ein
 // Wert ungültig ist. Leere Felder sind erlaubt und werden weggelassen.
+//   reps:    Ganzzahl 1–100 (0 und leer werden weggelassen)
 //   weight:  Zahl 0–999 kg (0 und leer werden weggelassen)
 //   seconds: Ganzzahl 1–3600
 //   power:   "weak" | "ok" | "strong" (sonst "ok")
 //   note:    Text, höchstens 200 Zeichen (leer wird weggelassen)
 export function validateEntry(raw) {
   const values = {};
+  const reps = parseNumber(raw.reps);
+  if (!isValidValue("reps", reps)) return null;
+  if (reps > 0) values.reps = reps;
   const weight = parseNumber(raw.weight);
   if (!isValidValue("weight", weight)) return null;
   if (weight > 0) values.weight = weight;
@@ -187,7 +197,7 @@ export function validateEntry(raw) {
   return values;
 }
 
-// Schreibt den Eintrag einer Übung im Training: ersetzt Gewicht, Zeit, Power und Kommentar
+// Schreibt den Eintrag einer Übung im Training: ersetzt Wiederholungen, Gewicht, Zeit, Power und Kommentar
 // vollständig durch die übergebenen Werte. Gibt false zurück, wenn ein Wert ungültig ist.
 export function setEntry(log, session, exerciseId, raw, target) {
   const values = validateEntry(raw);
@@ -215,14 +225,16 @@ export function restoreEntry(log, session, exerciseId, entry) {
   session.updatedAt = new Date().toISOString();
 }
 
-// Jüngster Eintrag zu einer Übung – optional ohne ein bestimmtes Training (z. B. das heutige).
+// Jüngster Eintrag zu einer Übung – optional ohne ein bestimmtes Training (z. B. das heutige)
+// und optional nur Einträge, die ein bestimmtes Feld enthalten (z. B. "reps").
 // Ergebnis: { session, entry } oder null.
-export function lastEntry(log, exerciseId, excludeSessionId = null) {
+export function lastEntry(log, exerciseId, excludeSessionId = null, requiredField = null) {
   let best = null;
   for (const session of Object.values(log.sessions)) {
     if (session.id === excludeSessionId) continue;
     const entry = session.entries?.[exerciseId];
     if (!entry) continue;
+    if (requiredField && entry[requiredField] === undefined) continue;
     if (!best
       || session.date > best.session.date
       || (session.date === best.session.date && session.updatedAt > best.session.updatedAt)) {

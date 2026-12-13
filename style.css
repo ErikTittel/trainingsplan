@@ -634,6 +634,28 @@ input:focus-visible {
   min-width: 0;
 }
 
+/* Wdh. und das andere Wertfeld: ab 360 px nebeneinander (Wdh. links), darunter untereinander.
+   Die Beschriftung darf umbrechen; die Felder stehen unten bündig. */
+@media (min-width: 360px) {
+  .log-numbers.has-reps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: end;
+  }
+
+  .has-reps .stepper:only-child {
+    grid-column: 1 / -1;
+  }
+
+  .has-reps .stepper-button {
+    flex-basis: 44px;
+    width: 44px;
+  }
+
+  .has-reps .stepper-input {
+    font-size: 1.15rem;
+  }
+}
+
 .stepper-label,
 .power-label {
   display: block;

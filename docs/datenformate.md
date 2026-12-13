@@ -16,7 +16,7 @@ plan.json                              Protokoll (localStorage)
 ─────────                              ────────────────────────
 workouts[] (id: "e1")  ◄─────────────  session.workoutId
   └─ exercises[] (id: "rdl")  ◄──────  session.entries["rdl"]
-       └─ log: { fields, step }             └─ { target, power, weight?, seconds?, note? }
+       └─ log: { fields, step }             └─ { target, power, reps?, weight?, seconds?, note? }
           (was wird erfasst?)                  (was war heute?)
 ```
 
@@ -94,11 +94,21 @@ einem Wert je Phasen-`id` (`"tempo": { "phase1": "3-1-1", "phase2": "3-0-1", "ph
 
 | Feld | Eingabefeld | hinter dem Namen | gespeichert als |
 |---|---|---|---|
+| `reps` | „Wdh./Satz“ (Beschriftung mit Sollwert, siehe unten) | `10 Wdh.` (vor Gewicht bzw. Zeit) | `reps` |
 | `weight` | „Gewicht (kg)“ | `80 kg` | `weight` |
 | `addedWeight` | „Zusatzlast (kg)“, leer = ohne | `+5 kg` | `weight` |
 | `seconds` | „Zeit (s)“ | `40 s` | `seconds` |
 
-`weight` und `addedWeight` schließen sich aus. Power und Kommentar gibt es bei jeder Übung.
+`reps` lässt sich mit jedem anderen Feld kombinieren und darf allein stehen; `weight` und
+`addedWeight` schließen sich aus. Power und Kommentar gibt es bei jeder Übung.
+Wiederholungen: eine Ganzzahl je Übung und Training, pro Satz (bei „/Seite“ pro Seite); weichen die
+Sätze ab, der abgerundete Durchschnitt, Einzelheiten im Kommentar.
+
+**Sollwert der Wdh.** (nur Anzeige, nicht gespeichert): `repsTarget` in `js/format.js` leitet ihn
+aus `phaseProgression` der gewählten Phase ab – erstes „S×A“ bzw. „S×A–B“ (`×` oder `x`, `–` oder
+`-`), dessen Zahl nicht direkt (auch mit Leerzeichen) von `s`, `m`, `%` oder `kg` gefolgt wird, sonst
+das erste „A Wdh.“ bzw. „A–B Wdh.“, sonst kein Sollwert. Die Vorgabe sollte daher in dieser Form
+stehen. Beschriftung im Protokollbereich: „Wdh./Satz · Soll 10–12 · Ist 10“.
 Einseitige Übungen haben keine Seitenangabe. Kurzhantel = Gewicht einer Hantel, Langhantel =
 Gesamtgewicht.
 
@@ -143,12 +153,12 @@ warmupOpen, scrollY }`. Wird nur übernommen, wenn `date` der heutige Tag ist; u
 werden ignoriert. Er gehört nicht zum Protokoll und nicht zur Sicherungsdatei; Lese- und
 Schreibfehler werden still ignoriert.
 
-### B2. Protokoll-Dokument (Schema 3)
+### B2. Protokoll-Dokument (Schema 4)
 
 | Feld | Typ | Beschreibung |
 |---|---|---|
 | `app` | Text | immer `"trainingsplan-log"` |
-| `schema` | Ganzzahl | Formatversion, aktuell `3` (`LOG_SCHEMA`) |
+| `schema` | Ganzzahl | Formatversion, aktuell `4` (`LOG_SCHEMA`) |
 | `updatedAt` | Zeitstempel | letzte Änderung (ISO 8601, UTC) |
 | `lastExportAt` | Zeitstempel / `null` | letzte Sicherung |
 | `currentWeek` | Objekt / `null` | vom Nutzer eingestellte Planwoche: `number` (Ganzzahl ≥ 1; für Anzeige und Protokoll auf 1 … letzte Planwoche begrenzt) und `changedAt` (Zeitstempel der letzten Änderung durch den Nutzer, `null` = nur Startwert). `null` nur direkt nach der Migration; ein ungültiger Wert gilt als `null` |
@@ -174,6 +184,7 @@ Schreibfehler werden still ignoriert.
 |---|---|---|---|
 | `target` | Text | ja | Vorgabe der Phase zum Zeitpunkt des Trainings (zur Einordnung) |
 | `power` | Text | ja | `"weak"`, `"ok"`, `"strong"`; Standard `"ok"` |
+| `reps` | Ganzzahl | nein | 1–100 (Wiederholungen pro Satz); 0 und leer werden weggelassen |
 | `weight` | Zahl (kg) | nein | 0 < Wert ≤ 999; Komma oder Punkt; 0 und leer werden weggelassen |
 | `seconds` | Ganzzahl | nein | 1–3600 |
 | `note` | Text | nein | höchstens 200 Zeichen; leer wird weggelassen |
@@ -181,12 +192,12 @@ Schreibfehler werden still ignoriert.
 Grenzwerte: `LIMITS` in `log.js`. Ein Eintrag entsteht bei der ersten Änderung im
 Protokollbereich (auch beim Antippen einer Power-Stufe) und wird bei jeder weiteren vollständig
 durch den sichtbaren Stand ersetzt. Ein Training ohne Einträge wird entfernt; „Rückgängig“ nach
-dem Löschen legt es mit dem Eintrag wieder an (`restoreEntry`). Sätze, Wiederholungen, RPE und Seiten werden nicht erfasst.
+dem Löschen legt es mit dem Eintrag wieder an (`restoreEntry`). Sätze, RPE und Seiten werden nicht erfasst; Wiederholungen nur als eine Zahl pro Satz (`reps`).
 
 ```json
 {
   "app": "trainingsplan-log",
-  "schema": 3,
+  "schema": 4,
   "updatedAt": "2026-11-19T18:42:10.000Z",
   "lastExportAt": null,
   "currentWeek": { "number": 6, "changedAt": "2026-11-17T06:30:00.000Z" },
@@ -198,7 +209,7 @@ dem Löschen legt es mit dem Eintrag wieder an (`restoreEntry`). Sätze, Wiederh
       "entries": {
         "sprungblock": { "target": "Beidbeinig · 50–80 Kontakte", "power": "strong" },
         "spanish-squat": { "target": "2×40 s", "seconds": 40, "weight": 10, "power": "ok" },
-        "kniebeuge-box": { "target": "4×6–8", "weight": 70, "power": "weak", "note": "Box eine Stufe tiefer" }
+        "kniebeuge-box": { "target": "4×6–8", "reps": 7, "weight": 70, "power": "weak", "note": "Box eine Stufe tiefer" }
       }
     }
   }
@@ -211,10 +222,10 @@ dem Löschen legt es mit dem Eintrag wieder an (`restoreEntry`). Sätze, Wiederh
 |---|---|
 | Aktuelle Woche | `currentWeek.number`, begrenzt auf 1 … letzte Planwoche; Phase und Entlastung dazu aus `plan.json`. Fehlt `currentWeek` beim Start, setzt die App `{ number: <Startwert aus startDate>, changedAt: null }` (A1) |
 | Aktuelles Training | `sessions[heute_workoutId]`; sonst das jüngste Training derselben Einheit, das vor weniger als 6 Stunden geändert wurde (Training über Mitternacht); sonst wird es beim ersten Eintrag angelegt |
-| Jüngster Eintrag (hinter Name/Zweck) | heutiger Eintrag, sonst der des Trainings mit dem spätesten `date` |
+| Jüngster Eintrag (hinter Name/Zweck) | heutiger Eintrag, sonst der des Trainings mit dem spätesten `date`; Einträge ohne `reps` erscheinen ohne Wdh. |
 | Letztes Mal (im offenen Bereich) | jüngster Eintrag ohne das aktuelle Training; gezeigt, sobald es ihn gibt |
 | Fortschritt | Zahl der Übungen der Einheit mit Eintrag im aktuellen Training; „nächste Übung“ = erste ohne Eintrag |
-| Vorbelegung | Werte des heutigen, sonst des jüngsten Eintrags; Power heutige, sonst `ok`; Kommentar nur vom heutigen Eintrag |
+| Vorbelegung | Werte des heutigen, sonst des jüngsten Eintrags; Wdh.: besteht heute ein Eintrag, dessen Wdh. (ein leeres Feld bleibt leer), sonst die des jüngsten Eintrags, der Wdh. enthält, sonst die untere Soll-Grenze der gewählten Phase (ohne Soll leer); Power heutige, sonst `ok`; Kommentar nur vom heutigen Eintrag |
 
 ### B6. Versionen und Migration
 
@@ -227,6 +238,9 @@ dem Löschen legt es mit dem Eintrag wieder an (`restoreEntry`). Sätze, Wiederh
   `power` = `"ok"`; Wiederholungen, RPE, Seiten, `done`, `count` entfallen.
 - Schritt 2 → 3: `currentWeek: null` ergänzen, Trainings unverändert; den Startwert setzt die App
   beim nächsten Start (B5).
+- Schritt 3 → 4: nur `schema` ändert sich; Trainings und Einträge bleiben unverändert (ab Version 4
+  kann ein Eintrag `reps` enthalten). Eine ältere App-Version, die ein Schema-4-Protokoll sieht,
+  meldet „neuere App-Version“ und speichert nichts.
 - Ein Dokument mit höherem `schema`, als die App kennt, wird nicht verändert; die App meldet das
   und speichert nichts. Unlesbare Stände werden unter `trainingsplan.log.defekt` beiseitegelegt.
 

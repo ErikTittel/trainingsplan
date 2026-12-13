@@ -83,22 +83,50 @@ export function formatTempo(tempo) {
   return { short, long: `Tempo: ${steps.join(", ")}` };
 }
 
-// Kurzform eines Protokolleintrags, z. B. "80 kg 🙂", "+5 kg 💪", "40 s · 10 kg 🙂".
+// Kurzform eines Protokolleintrags, z. B. "10 Wdh. · 80 kg 🙂", "5 Wdh. · +5 kg 💪",
+// "4 Wdh. · 30 s 🙂", "40 s · 10 kg 🙂". Die Wiederholungen stehen immer zuerst.
 // logSpec = log-Angabe der Übung aus plan.json. Ergebnis: { text, spoken } (spoken für Screenreader).
 export function formatEntry(entry, logSpec) {
   const parts = [];
-  if (entry.seconds !== undefined) parts.push(`${entry.seconds} s`);
+  const spoken = [];
+  if (entry.reps !== undefined) {
+    parts.push(`${entry.reps} Wdh.`);
+    spoken.push(`${entry.reps} Wiederholungen`);
+  }
+  if (entry.seconds !== undefined) {
+    parts.push(`${entry.seconds} s`);
+    spoken.push(`${entry.seconds} Sekunden`);
+  }
   if (entry.weight !== undefined) {
     const prefix = logSpec.fields.includes("addedWeight") ? "+" : "";
     parts.push(`${prefix}${formatNumber(entry.weight)} kg`);
+    spoken.push(`${prefix}${formatNumber(entry.weight)} Kilogramm`);
   }
   const values = parts.join(" · ");
   const power = powerDisplay(entry.power);
   return {
     text: values ? `${values} ${power.symbol}` : power.symbol,
-    spoken: [values.replace(" · ", ", ").replace("kg", "Kilogramm").replace(/(\d) s\b/, "$1 Sekunden"), `Power ${power.label}`]
-      .filter(Boolean).join(", ")
+    spoken: [...spoken, `Power ${power.label}`].join(", ")
   };
+}
+
+// Sollwert der Wiederholungen aus der Vorgabe einer Phase (Verfassung IV: allgemeine Regel, keine
+// Planinhalte). Regel 1: das erste "S×A" bzw. "S×A–B" (× oder x, – oder -), dessen Zahl nicht
+// direkt (auch mit Leerzeichen) von s, m, % oder kg gefolgt wird. Regel 2: das erste "A Wdh."
+// bzw. "A–B Wdh.". Ergebnis: { low, text } (z. B. { low: 10, text: "10–12" }) oder null.
+export function repsTarget(progression) {
+  if (typeof progression !== "string") return null;
+  const unit = /^\s*(?:%|(?:s|m|kg)(?![\p{L}\d]))/u;
+  for (const match of progression.matchAll(/(\d+)\s*[×x]\s*(\d+)(?:\s*[–-]\s*(\d+))?/g)) {
+    if (unit.test(progression.slice(match.index + match[0].length))) continue;
+    return targetRange(match[2], match[3]);
+  }
+  const match = progression.match(/(\d+)(?:\s*[–-]\s*(\d+))?\s*Wdh\b/);
+  return match ? targetRange(match[1], match[2]) : null;
+}
+
+function targetRange(first, second) {
+  return { low: Number(first), text: second === undefined ? first : `${first}–${second}` };
 }
 
 // Beschriftung eines Trainings: "W5 · 09.11." (+ "Entl." in einer Entlastungswoche).

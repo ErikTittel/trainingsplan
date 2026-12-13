@@ -58,7 +58,7 @@ sonst ohne Hinweis nichts).
 
 ```text
 ┌────────────────────────────────────────────┐
-│ 3   Rumänisches Kreuzheben (Straps) 80 kg 🥵│  Nummernfeld · Name · jüngster Eintrag
+│ 3   Rumänisches Kreuzheben 8 Wdh. · 80 kg 🥵│  Nummernfeld · Name · jüngster Eintrag
 │ +   4×8  ↓2 · 1 · ↑1  RPE 7 → 8  P 2 min    │  Kennzahlen: Vorgabe, Tempo, RPE, Pause
 │     Hüftstrecker für Sprint … „Straps, gut“ │  Zweck · Kommentar des jüngsten Eintrags
 │     • Ablaufschritt …                       │  nur bei Blöcken
@@ -76,13 +76,15 @@ sonst ohne Hinweis nichts).
 - **Hinweis** unter den Ablaufschritten: eingeklappt eine Zeile („Hinweis ▸ …“), Antippen zeigt
   den ganzen Text, ohne den Protokollbereich zu öffnen.
 - **Kürzel** (in der Infokarte „Kürzel & Bedienung“ erklärt): Tempo `↓3 · 1 · ↑1` = Absenken · Pause unten · Anheben
-  (· Pause oben), `X` = explosiv; `P` = Satzpause; `/S.` = pro Seite; `RPE` = Anstrengung 1–10;
+  (· Pause oben), `X` = explosiv; `P` = Satzpause; `/S.` = pro Seite; `Wdh.` = Wiederholungen pro
+  Satz (bei `/S.` pro Seite); `RPE` = Anstrengung 1–10;
   `✓` = heute erfasst; 🥵 schwach · 🙂 ok · 💪 stark = Power; `Entl.` = Entlastungswoche.
 - Unter dem Nummernfeld: `+` (heute nichts erfasst) bzw. `✓` (heute erfasst), ohne zusätzliche
   Höhe.
 - **Hinter dem Namen** (Akzentfarbe): Werte und Power des jüngsten Eintrags – heute, sonst vom
-  letzten Training –, z. B. `80 kg 🙂`, `+5 kg 💪` (Zusatzlast), `40 s 🙂`, `40 s · 10 kg 🙂`,
-  ohne Werte nur `💪`. Dezimalkomma. Für Screenreader mit „heute“ bzw. „zuletzt W5 · 07.11.“.
+  letzten Training –, z. B. `10 Wdh. · 80 kg 🙂`, `5 Wdh. · +5 kg 💪` (Zusatzlast), `5 Wdh. 🙂`
+  (ohne Zusatzlast), `4 Wdh. · 30 s 🙂`, `40 s · 10 kg 🙂`, ohne Werte nur `💪`. Wiederholungen
+  stehen immer zuerst; Einträge ohne Wiederholungen erscheinen ohne sie. Dezimalkomma. Für Screenreader mit „heute“ bzw. „zuletzt W5 · 07.11.“.
 - **Hinter dem Zweck** (kursiv, in „…“): Kommentar desselben Eintrags.
 
 ## Protokollbereich
@@ -93,10 +95,10 @@ Wechsel der Einheit sind alle geschlossen, ein Phasenwechsel lässt ihn offen.
 
 ```text
 │ ─────────────────────────────────────────── │
-│ Letztes Mal (W4 · 07.11. · Entl.): 80 kg 🥵 │  sobald ein früheres Training existiert
-│   · „Straps, Rücken gut“                    │
-│ Gewicht (kg)                                │  Wertfelder laut Plan, untereinander
-│ [  −  ]          80          [  +  ]        │
+│ Letztes Mal (W4 · 07.11. · Entl.):          │  sobald ein früheres Training existiert
+│   8 Wdh. · 80 kg 🥵 · „Straps, Rücken gut“  │
+│ Wdh./Satz · Soll 8 · Ist 8  Gewicht (kg)    │  Wdh. links, anderer Wert rechts (ab 360 px)
+│ [ − ]   8   [ + ]       [ − ]  80   [ + ]   │
 │ Power                                       │
 │ [ 🥵 schwach ][ 🙂 ok ][ 💪 stark ]          │  ohne heutigen Eintrag: „ok“ gestrichelt
 │ [ Kommentar (optional)                   ]  │
@@ -106,7 +108,9 @@ Wechsel der Einheit sind alle geschlossen, ein Phasenwechsel lässt ihn offen.
 
 | Element | Verhalten |
 |---|---|
-| Werte | Felder je nach Übung (siehe unten), vorbelegt mit dem heutigen, sonst dem letzten Wert. −/+ speichert sofort (Gewicht in Schritten laut Plan, Standard 2,5 kg; Zeit in 5 s, erstes „+“ in leerem Feld = 30 s); Tastatureingabe speichert beim Verlassen bzw. mit Enter. Ungültig: Feld markiert, Meldung, nichts gespeichert. Gespeichert wird mit der heutigen Power, sonst ok. |
+| Werte | Felder je nach Übung (siehe unten), vorbelegt mit dem heutigen, sonst dem letzten Wert. −/+ speichert sofort (Gewicht in Schritten laut Plan, Standard 2,5 kg; Zeit in 5 s, erstes „+“ in leerem Feld = 30 s; Wdh. in Schritten von 1, nicht unter 1); Tastatureingabe speichert beim Verlassen bzw. mit Enter. Ungültig: Feld markiert, Meldung, nichts gespeichert. Gespeichert wird mit der heutigen Power, sonst ok. |
+| Wdh./Satz | Ganzzahl 1–100, leer = nicht erfasst. Vorbelegung: Gibt es heute schon einen Eintrag, nur aus ihm – hat er keine Wdh., bleibt das Feld leer (wie beim Gewicht). Ohne heutigen Eintrag: Wdh. des jüngsten Eintrags mit Wdh.; gibt es keinen, die untere Soll-Grenze der gewählten Phase, ohne Soll leer. „+“ in leerem Feld = untere Soll-Grenze, ohne Soll 1. Beschriftung „Wdh./Satz · Soll 10–12“, nach dem Speichern „· Ist 10“; ohne ableitbaren Sollwert nur „Wdh./Satz“. Keine Bewertung, kein Lastvorschlag. |
+| Anordnung | Ab 360 px Breite stehen Wdh. (links) und das andere Wertfeld (Gewicht, Zusatzlast oder Zeit; rechts) in einer Zeile, darunter ggf. weitere Felder; unter 360 px alle untereinander, Wdh. zuerst. |
 | Power | drei Knöpfe schwach · ok · stark. Ein Antippen wählt die Stufe und speichert den ganzen sichtbaren Stand – auch „ok“ und auch unveränderte Werte vom letzten Mal. Die gespeicherte Stufe ist gefüllt (gedrückt); ohne heutigen Eintrag ist keine gewählt und „ok“ als Vorschlag gestrichelt. |
 | Kommentar | höchstens 200 Zeichen, speichert beim Verlassen bzw. Enter; ein leerer Kommentar allein legt keinen Eintrag an |
 | Eintrag löschen | nur bei heutigem Eintrag, ohne Rückfrage; danach zeigt die Karte wieder das letzte Training, und unten erscheint 6 s lang „Eintrag gelöscht · Rückgängig“ (stellt den Eintrag unverändert wieder her). Verfällt auch beim nächsten Speichern und beim Wechsel von Einheit oder Phase. |
@@ -114,21 +118,28 @@ Wechsel der Einheit sind alle geschlossen, ein Phasenwechsel lässt ihn offen.
 
 Bedienelemente im Bereich sind mindestens 48 px hoch.
 
-- Öffnen allein speichert nichts. Es gibt keine Felder für Sätze, Wiederholungen, RPE oder Seiten,
-  keinen „erledigt“-Schalter, keinen Speichern-Knopf.
+- Öffnen allein speichert nichts. Es gibt keine Felder für Sätze, RPE oder Seiten, keine Werte je
+  Satz, keinen „erledigt“-Schalter, keinen Speichern-Knopf.
+- **Sollwert der Wdh.** aus der Vorgabe der gewählten Phase: das erste „S×A“ bzw. „S×A–B“ (`×`
+  oder `x`), dessen Zahl nicht direkt von `s`, `m`, `%` oder `kg` gefolgt wird, sonst das erste
+  „A Wdh.“ bzw. „A–B Wdh.“, sonst kein Sollwert. Beispiele: „3×10–12“ → 10–12,
+  „4×3–5 mit Zusatzlast“ → 3–5, „3×15–20 s + 3 Wdh./Seite“ → 3.
 - Speichern aktualisiert Angaben hinter Name/Zweck, Kennzeichen, Zähler, „nächste Übung“ und
   Status, ohne den Bereich neu aufzubauen (Fokus bleibt).
 
 | Art der Übung | Beispiele | Felder |
 |---|---|---|
-| Gewicht | Kreuzheben, Squat, Bankdrücken, Shrimp-Squat | Gewicht (kg) |
-| Körpergewicht | Klimmzug, Liegestütz, Einbein-Wadenheben | Zusatzlast (kg), leer = ohne |
-| Zeit | Copenhagen Plank | Zeit (s) |
+| Gewicht | Kreuzheben, Squat, Bankdrücken, Shrimp-Squat | Wdh./Satz, Gewicht (kg) |
+| Körpergewicht | Klimmzug, Liegestütz, Einbein-Wadenheben | Wdh./Satz, Zusatzlast (kg), leer = ohne |
+| Zeit und Wiederholungen | Copenhagen Plank | Wdh./Satz, Zeit (s) |
 | Zeit und Gewicht | Spanish Squat | Zeit (s), Gewicht (kg) |
 | Block | Sprungblock, Drehsprung, Shuttle-Sprint | keine (nur Power und Kommentar) |
 
-Pro Übung und Training gibt es einen Eintrag. Wechselt das Gewicht innerhalb der Übung, wird das
-Arbeitsgewicht (meist das höchste) eingetragen, Details in den Kommentar. Kurzhantel = Gewicht einer
+Welche Felder eine Übung hat, legt `plan.json` fest (`log.fields`). Pro Übung und Training gibt es
+einen Eintrag. Wechselt das Gewicht innerhalb der Übung, wird das Arbeitsgewicht (meist das
+höchste) eingetragen, Details in den Kommentar. Wdh. = Wiederholungen pro Satz, bei einseitigen
+Übungen pro Seite und Satz; weichen die Sätze ab, der abgerundete Durchschnitt, Details in den
+Kommentar. Kurzhantel = Gewicht einer
 Hantel, Langhantel = Gesamtgewicht. „Power“ ist die subjektive Einschätzung nach der Übung, keine
 RPE-Skala.
 

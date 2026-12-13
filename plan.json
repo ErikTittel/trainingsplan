@@ -168,6 +168,7 @@
           "why": "Schnelligkeit und Hüftkraft mit kleinem Kniewinkel. Explosive Dreifach-Streckung aus Hüfte, Knie und Sprunggelenk",
           "log": {
             "fields": [
+              "reps",
               "weight"
             ]
           }
@@ -190,6 +191,7 @@
           "why": "Hüftstrecker für Sprint und Laufökonomie, kaum Kniebelastung",
           "log": {
             "fields": [
+              "reps",
               "weight"
             ]
           }
@@ -203,6 +205,7 @@
           "why": "Sprunggelenk- und Hüftstabilität",
           "log": {
             "fields": [
+              "reps",
               "weight"
             ],
             "step": 1
@@ -217,6 +220,7 @@
           "why": "Soleus für Achillessehne und Laufökonomie",
           "log": {
             "fields": [
+              "reps",
               "weight"
             ]
           }
@@ -238,6 +242,7 @@
           "why": "Zug-Hypertrophie; der Parallelgriff hält das Handgelenk neutral und schont den Zeigefinger.",
           "log": {
             "fields": [
+              "reps",
               "addedWeight"
             ],
             "step": 0.5
@@ -252,6 +257,7 @@
           "why": "zusätzliches Lat-Volumen; Griff parallel, Handgelenke gerade",
           "log": {
             "fields": [
+              "reps",
               "weight"
             ]
           }
@@ -265,6 +271,7 @@
           "why": "Schulter-Ausgleich zum Sitzen; Seil im Neutralgriff, Handgelenke bleiben gerade",
           "log": {
             "fields": [
+              "reps",
               "weight"
             ]
           }
@@ -278,6 +285,7 @@
           "why": "Arme; Hammergriff ist der Neutralgriff, Handgelenk nicht einrollen",
           "log": {
             "fields": [
+              "reps",
               "weight"
             ],
             "step": 1
@@ -296,6 +304,7 @@
           "why": "Adduktoren und Rumpf für Richtungswechsel; auf dem Unterarm",
           "log": {
             "fields": [
+              "reps",
               "seconds"
             ]
           }
@@ -398,6 +407,7 @@
           "why": "Quadrizeps-Hypertrophie; Tiefenlimit: ca. 70° → 90° → parallel.",
           "log": {
             "fields": [
+              "reps",
               "weight"
             ]
           }
@@ -416,6 +426,7 @@
           "why": "spezifisch und einbeinig; hier wird zuerst die Tiefe gesteigert, dann die Last.",
           "log": {
             "fields": [
+              "reps",
               "weight"
             ],
             "step": 1
@@ -434,6 +445,7 @@
           "why": "Ischios ohne Patella-Druck",
           "log": {
             "fields": [
+              "reps",
               "weight"
             ]
           }
@@ -451,6 +463,7 @@
           "why": "Achilles und Sprunggelenk",
           "log": {
             "fields": [
+              "reps",
               "addedWeight"
             ],
             "step": 1
@@ -469,6 +482,7 @@
           "why": "Push-Frequenz; Liegestützgriffe oder Kurzhanteln im Neutralgriff",
           "log": {
             "fields": [
+              "reps",
               "addedWeight"
             ],
             "step": 1
@@ -483,6 +497,7 @@
           "why": "Zugfrequenz; der feste V-Griff hält die Hände parallel",
           "log": {
             "fields": [
+              "reps",
               "weight"
             ]
           }
@@ -588,6 +603,7 @@
           "why": "Gesäß für Sprint und Lauf, ohne Knielast; direkt nach den Antritten, solange die Hüfte frisch ist; Hip-Thrust-Maschine",
           "log": {
             "fields": [
+              "reps",
               "weight"
             ]
           }
@@ -606,6 +622,7 @@
           "why": "zweiter Quadrizeps-Reiz der Woche, einbeinig, ohne Zuglast auf den Fingern: Die Stange liegt auf dem Rücken, die Hände führen nur, das Handgelenk bleibt gerade. Ein Pad unter dem hinteren Knie hält die Tiefe im Limit der Phase (ca. 70° → 90° → parallel). 2 Aufbausätze",
           "log": {
             "fields": [
+              "reps",
               "weight"
             ]
           }
@@ -628,6 +645,7 @@
           "why": "Brust und Schulter; Langhantel oder Kurzhantel",
           "log": {
             "fields": [
+              "reps",
               "weight"
             ],
             "step": 1
@@ -642,6 +660,7 @@
           "why": "zusätzliches Brustvolumen mit wenig Gelenkbelastung; Arme leicht gebeugt, vorn kurz zusammendrücken. Erst 15 Wiederholungen sauber, dann mehr Last",
           "log": {
             "fields": [
+              "reps",
               "weight"
             ]
           }
@@ -659,6 +678,7 @@
           "why": "Rücken, kein Griff-Limit; ab Phase 2 ein Satz weniger, weil die Woche schon viel Zugvolumen hat",
           "log": {
             "fields": [
+              "reps",
               "weight"
             ]
           }
@@ -672,6 +692,7 @@
           "why": "Schulterhypertrophie, gelenkfreundlich; Handflächen zueinander. Mit Langhantel nur, wenn das Handgelenk gerade bleibt (Stange auf dem Handballen)",
           "log": {
             "fields": [
+              "reps",
               "weight"
             ]
           }
@@ -685,6 +706,7 @@
           "why": "Delta hinten und seitlich; Kurzhanteln im Neutralgriff oder Manschette am Kabelzug, Handgelenk gerade. Erst 15 Wiederholungen sauber, dann mehr Last",
           "log": {
             "fields": [
+              "reps",
               "weight"
             ],
             "step": 1
@@ -699,6 +721,7 @@
           "why": "Arme; Seil im Neutralgriff, unten Handgelenke gerade lassen statt abzuknicken",
           "log": {
             "fields": [
+              "reps",
               "weight"
             ]
           }

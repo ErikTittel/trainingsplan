@@ -337,11 +337,16 @@ function todaySession(workout, create = false) {
 //   today    – Eintrag im aktuellen Training (oder null)
 //   latest   – jüngster Eintrag { session, entry }: heute, sonst letztes Training (oder null)
 //   previous – jüngster Eintrag vor dem aktuellen Training (für „Letztes Mal“)
+//   reps     – Wdh. zur Vorbelegung: besteht heute ein Eintrag, dessen Wdh. (ggf. leer); sonst die des
+//              jüngsten Eintrags mit Wdh. (oder undefined)
+//   phaseTarget – Vorgabe der gewählten Phase (daraus leitet die Oberfläche den Sollwert ab)
 function exerciseLog(workout, exercise) {
   const session = todaySession(workout);
   const today = session?.entries[exercise.id] ?? null;
   return {
     today,
+    reps: today ? today.reps : lastEntry(state.log, exercise.id, null, "reps")?.entry.reps,
+    phaseTarget: exercise.phaseProgression[state.phaseId],
     latest: today ? { session, entry: today } : lastEntry(state.log, exercise.id),
     previous: lastEntry(state.log, exercise.id, session?.id)
   };

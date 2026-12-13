@@ -2,7 +2,7 @@
 // Fester Aufbau: Name → Kennzahlenzeile (Vorgabe, Tempo, RPE, Pause) → Zweck, Ablauf, Hinweis.
 // Leere Angaben werden weggelassen. Das Nummernfeld ist zugleich der Schalter für den
 // Protokollbereich darunter; die ganze Kachel öffnet bzw. schließt ihn.
-// Gibt es zur Übung schon einen Eintrag, stehen Gewicht/Zeit und Power hinter dem Namen und der
+// Gibt es zur Übung schon einen Eintrag, stehen Wdh., Gewicht/Zeit und Power hinter dem Namen und der
 // Kommentar hinter dem Zweck (immer der jüngste Eintrag, heute oder vom letzten Training).
 
 import { makeElement, makeButton } from "./dom.js";

@@ -10,7 +10,8 @@ Du bekommst den aktuellen Trainingsplan (`plan.json`), die Leistungsdaten (Train
 und zusätzliche Anweisungen des Trainierenden. Optimiere den Plan auf dieser Grundlage:
 
 1. Lies die zusätzlichen Anweisungen zuerst; sie haben Vorrang vor allgemeinen Empfehlungen.
-2. Werte die Leistungsdaten aus: Verlauf von Gewicht bzw. Zeit je Übung, Power
+2. Werte die Leistungsdaten aus: Verlauf von Wiederholungen (`reps`, pro Satz, bei „/Seite“ pro
+   Seite; vergleiche sie mit der Vorgabe `target`), Gewicht bzw. Zeit je Übung, Power
    (`weak` = schwach, `ok`, `strong` = stark) und Kommentare, jeweils mit Woche (`week`), Phase
    (`phase`) und Entlastungswoche (`deload`). `target` ist die Vorgabe, die beim Training galt.
 3. Ändere nur, was sich begründen lässt. Behalte Sicherheitsregeln (`safetyRules`) und den
@@ -48,9 +49,13 @@ Außerdem:
 - Jede Übung ist eine eigene Karte; es gibt keine Supersätze oder kombinierten Übungen.
 - Phasenabhängige Werte (`phaseProgression`, `tempo`, `instructions`) sind entweder ein Wert für
   alle Phasen oder ein Objekt mit einem Wert je Phasen-`id` (`phase1`, `phase2`, `phase3`).
-- `log.fields` legt fest, was erfasst wird: `[]`, `["weight"]`, `["addedWeight"]`,
-  `["seconds"]` oder `["seconds", "weight"]` (`weight` und `addedWeight` nie zusammen).
-  `log.step` = Schrittweite in kg (Standard 2,5).
+- `log.fields` legt fest, was erfasst wird: `reps` (Wiederholungen pro Satz), `weight`,
+  `addedWeight` und `seconds`, z. B. `[]`, `["reps", "weight"]`, `["reps", "addedWeight"]`,
+  `["reps", "seconds"]` oder `["seconds", "weight"]`. `reps` lässt sich mit jedem Feld
+  kombinieren oder steht allein; `weight` und `addedWeight` nie zusammen, kein Feld doppelt.
+  `log.step` = Schrittweite in kg (Standard 2,5). Die App leitet den Sollwert der Wiederholungen
+  aus `phaseProgression` ab (erstes „S×A“ bzw. „S×A–B“ ohne folgendes s/m/%/kg, sonst „A Wdh.“);
+  schreibe die Vorgabe daher in dieser Form.
 - Je Wochentag (`day`) höchstens eine Einheit; die Phasenwochen beginnen lückenlos bei Woche 1.
 - `plan.json` enthält nie erfasste Trainingswerte.
 

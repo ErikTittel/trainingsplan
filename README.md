@@ -2,7 +2,7 @@
 
 Mobile Web-App (PWA) für einen 12-Wochen-Trainingsplan – gebaut für das iPhone im Fitnessstudio.
 Sie zeigt die heutige Einheit mit allen Planangaben auf einen Blick und protokolliert pro Übung
-Gewicht bzw. Zeit, Power und einen Kommentar – nur auf dem Gerät, offline, ohne Konto.
+Wiederholungen, Gewicht bzw. Zeit, Power und einen Kommentar – nur auf dem Gerät, offline, ohne Konto.
 
 Reines HTML, CSS und JavaScript: keine Frameworks, kein Build, keine Abhängigkeiten.
 
