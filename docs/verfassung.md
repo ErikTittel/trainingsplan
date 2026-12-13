@@ -1,14 +1,14 @@
 <!--
 Änderungsnotiz
-- Version: 2.5.0 → 2.6.0 (MINOR: Entwicklungsablauf und Governance ohne Spec Kit)
-- Geändert: Entwicklungsablauf – neue Funktionen werden direkt umgesetzt, kein Spec-Kit-Ablauf
-  mehr; Governance – Änderungen der Verfassung direkt in dieser Datei statt über
-  `/speckit-constitution`, kein Verfassungs-Check im Implementierungsplan mehr; Überschriften
-  auf Deutsch
-- Verschoben: von `.specify/memory/constitution.md` nach `docs/verfassung.md`; Spec Kit
-  (`.specify/`, `.claude/skills/speckit-*`) und das Archiv `specs/` entfernt (Git-Historie)
-- Unverändert: Prinzipien I–VII, Technische Rahmenbedingungen
-- Folgedokumente: README.md ✅, CLAUDE.md ✅, SPEC.md ✅, docs/*.md ✅
+- Version: 2.6.0 → 2.7.0 (MINOR: Feature-Spezifikationen im Entwicklungsablauf)
+- Geändert: Entwicklungsablauf – neue Funktionen dürfen vorab als Feature-Spezifikation unter
+  `docs/spezifikationen/` beschrieben werden (Ablauf mit den Claude-Code-Agenten
+  `spezifikation`, `implementierung`, `evaluation`); Spec Kit wird weiterhin nicht verwendet;
+  `SPEC.md` bleibt maßgeblich für Oberfläche und Verhalten
+- Begründung: Spezifikation, Umsetzung und Prüfung sollen von unabhängigen Agenten erledigt
+  werden; dafür braucht es einen schriftlichen Auftrag mit Abnahmekriterien
+- Unverändert: Prinzipien I–VII, Technische Rahmenbedingungen, Governance
+- Folgedokumente: README.md ✅, CLAUDE.md ✅
 -->
 # Verfassung der Trainingsplan-PWA
 
@@ -185,10 +185,13 @@ Export/Import und Migration Pflicht und kein Komfort.
   Speicher); bei Änderungen am Service Worker das Offline-Verhalten.
 - Änderungen werden kurz auf Deutsch erklärt, verständlich für Grundkenntnisse.
 - Commit-Nachrichten auf Deutsch, knapp und beschreibend.
-- Neue Funktionen werden direkt umgesetzt, ohne vorgeschaltete Feature-Spezifikation. Vor der
-  Umsetzung wird geprüft, ob die Änderung dieser Verfassung entspricht. Ändert sich Verhalten,
-  Aufbau oder Format, werden `SPEC.md` bzw. das zuständige Dokument in `docs/` im selben Commit
-  nachgezogen.
+- Vor der Umsetzung einer neuen Funktion wird geprüft, ob die Änderung dieser Verfassung
+  entspricht. Ändert sich Verhalten, Aufbau oder Format, werden `SPEC.md` bzw. das zuständige
+  Dokument in `docs/` im selben Commit nachgezogen.
+- Neue Funktionen dürfen vorab als Feature-Spezifikation unter `docs/spezifikationen/`
+  beschrieben werden (Auftrag mit Anforderungen und Abnahmekriterien). Sie ist ein Arbeitsauftrag
+  und wird nach der Umsetzung nicht weiter gepflegt; maßgeblich bleiben `SPEC.md` und `docs/`.
+  Spec Kit oder ein anderes Spezifikations-Framework wird nicht verwendet.
 
 ## Governance
 
@@ -202,4 +205,4 @@ Export/Import und Migration Pflicht und kein Komfort.
 - Eine Änderung, die einem Prinzip widerspricht, ist unzulässig, solange nicht vorher die
   Verfassung selbst geändert wurde.
 
-**Version**: 2.6.0 | **Ratified**: 2026-11-14 | **Last Amended**: 2026-12-10
+**Version**: 2.7.0 | **Ratified**: 2026-11-14 | **Last Amended**: 2026-12-13
