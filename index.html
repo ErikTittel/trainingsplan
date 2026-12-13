@@ -28,6 +28,10 @@
       </div>
     </header>
 
+    <!-- Steht ohne Skript; app.js entfernt ihn beim Start. Erscheint erst nach einigen Sekunden
+         (style.css), damit er bei normalem Start nicht aufblitzt. -->
+    <p id="start-failed" class="load-error start-failed" role="alert">Die App konnte nicht starten. Bitte die Seite neu laden.</p>
+
     <section id="plan-empty" class="empty-plan" hidden>
       <p>Noch kein Plan geladen. Lade deinen Plan als Datei, z. B. aus der Dateien-App.</p>
       <button id="plan-load-empty" class="backup-button plan-button" type="button">Plan laden</button>

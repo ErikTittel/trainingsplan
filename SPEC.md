@@ -194,6 +194,9 @@ Ladeansicht bzw. der Karte „Mein Plan“; bei geltendem Plan stehen sie zusät
 „Plan laden“ bzw. „Vorherigen Plan wiederherstellen“ (die Meldung wird ersetzt) und mit dem
 nächsten erfolgreichen Speichern im Protokoll.
 
+Startet die App gar nicht (z. B. Skripte aus einem veralteten Browser-Cache), erscheint nach
+wenigen Sekunden „Die App konnte nicht starten. Bitte die Seite neu laden.“ statt einer leeren Seite.
+
 ## Mein Plan
 
 Infokarte (nur mit Plan) zwischen „Plan & Progression“ und „Protokoll sichern“. Untertitel: Titel

@@ -111,6 +111,12 @@ Plandatei, ändert sich auch Code, und `CACHE_NAME` muss hoch. Der Cache enthäl
 nur App-Dateien; Protokoll und Plan im `localStorage` bleiben bei Updates unberührt. `sw.js` muss im
 Wurzelverzeichnis liegen (Geltungsbereich `./`).
 
+Beim Install holt `sw.js` alle Dateien aus `APP_SHELL` mit `cache: "reload"` am HTTP-Cache des
+Browsers vorbei. Sonst könnten alte und neue Module gemischt im neuen Cache landen; ein Modul ohne
+eine erwartete Funktion bricht den Start aller Module stillschweigend ab. Für diesen Fall steht in
+`index.html` der Hinweis `#start-failed` („Die App konnte nicht starten …“). `app.js` entfernt ihn
+als Erstes beim Start, `style.css` blendet ihn erst nach 3 s ein, damit er nicht aufblitzt.
+
 ## Konventionen
 
 - Alle Pfade relativ (Deployment unter `/<repo-name>/`, z. B. GitHub Pages).

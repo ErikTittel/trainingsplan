@@ -1034,6 +1034,17 @@ details[open] > summary .chevron {
   color: var(--text);
 }
 
+/* Hinweis, falls die Module nicht starten: erst nach 3 s sichtbar, sonst blitzt er bei jedem Start
+   kurz auf (app.js entfernt ihn). */
+.start-failed {
+  visibility: hidden;
+  animation: start-failed-show 0s linear 3s forwards;
+}
+
+@keyframes start-failed-show {
+  to { visibility: visible; }
+}
+
 /* Rückgängig-Leiste nach dem Löschen: unten im Daumenbereich fixiert. */
 .undo-bar {
   position: fixed;
@@ -1086,5 +1097,10 @@ details[open] > summary .chevron {
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
     animation: none !important;
+  }
+
+  /* Ohne Animation sofort sichtbar – sonst bliebe der Hinweis verborgen. */
+  .start-failed {
+    visibility: visible;
   }
 }

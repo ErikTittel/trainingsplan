@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE_NAME = "trainingsplan-v22";
+const CACHE_NAME = "trainingsplan-v23";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -38,7 +38,11 @@ const NETWORK_TIMEOUT_MS = 4000;
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL))
+    // cache: "reload" umgeht den HTTP-Cache des Browsers: Sonst könnten alte und neue Dateien
+    // gemischt im neuen Cache landen, und die Module der App starten nicht.
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(
+      APP_SHELL.map((url) => new Request(url, { cache: "reload" }))
+    ))
   );
   self.skipWaiting();
 });

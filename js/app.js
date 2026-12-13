@@ -66,6 +66,8 @@ const state = {
 // ---------------------------------------------------------------------------
 
 function start() {
+  // Hinweis aus index.html für den Fall, dass die Module nicht starten – hier sind sie gestartet.
+  document.querySelector("#start-failed")?.remove();
   try {
     state.logStatus = openLog();
     setupWarmup((open) => {

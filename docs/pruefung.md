@@ -105,7 +105,9 @@ laden → App vollständig (auch Plan und „Für KI kopieren“), Protokoll und
 unverändert. DevTools → Network: Es wird kein `plan.json` angefordert, auch nicht beim
 Service-Worker-Install. `plan-anleitung.md` ändern und online neu laden → neuer Text ohne
 Hochzählen; Network-Throttling „Offline“ bzw. sehr langsam → nach höchstens 4 s der zuletzt
-geladene Stand.
+geladene Stand. Normaler Start: Der Hinweis „Die App konnte nicht starten …“ blitzt nicht auf.
+DevTools → Sources: in `js/app.js` einen Syntaxfehler einbauen (nur lokal, nicht committen),
+„Update on reload“, neu laden → nach etwa 3 s erscheint der Hinweis; Fehler zurücknehmen.
 
 ## D. Auf dem iPhone (vor dem ersten echten Training mit einer neuen Version)
 
