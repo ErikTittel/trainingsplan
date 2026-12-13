@@ -110,7 +110,7 @@ export function formatEntry(entry, logSpec) {
   };
 }
 
-// Sollwert der Wiederholungen aus der Vorgabe einer Phase (Verfassung IV: allgemeine Regel, keine
+// Sollwert der Wiederholungen aus der Vorgabe einer Phase (Verfassung III: allgemeine Regel, keine
 // Planinhalte). Regel 1: das erste "S×A" bzw. "S×A–B" (× oder x, – oder -), dessen Zahl nicht
 // direkt (auch mit Leerzeichen) von s, m, % oder kg gefolgt wird. Regel 2: das erste "A Wdh."
 // bzw. "A–B Wdh.". Ergebnis: { low, text } (z. B. { low: 10, text: "10–12" }) oder null.

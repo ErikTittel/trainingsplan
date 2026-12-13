@@ -1,7 +1,7 @@
 # Datenformate
 
 Maßgebliche Beschreibung beider Datenbestände der App. Die Regeln dahinter stehen in der
-[Verfassung](verfassung.md) (Prinzipien IV und VII).
+[Verfassung](verfassung.md) (Prinzipien III und VI).
 
 | | **Plan (Soll)** | **Protokoll (Ist)** |
 |---|---|---|

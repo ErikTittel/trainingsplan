@@ -120,6 +120,6 @@ Wurzelverzeichnis liegen (Geltungsbereich `./`).
 | Protokollformat ändern | `LOG_SCHEMA` erhöhen und Schritt in `MIGRATIONS` ergänzen; [datenformate.md](datenformate.md) B6 |
 | Anderer Speicher (z. B. IndexedDB) | nur `log-storage.js` (gleiche Funktionen `loadLog`, `saveLog`) |
 | Neue Infokarte | Gerüst in `index.html`, Darstellung in `ui-info.js` (oder neues `ui-*.js`), Aufruf in `app.js` |
-| Neue Ansicht (z. B. Verlauf) | neues `ui-*.js`; Auswertung als reine Funktion in `log.js`; nicht in die Übungskarte (Verfassung III) |
+| Neue Ansicht (z. B. Verlauf) | neues `ui-*.js`; Auswertung als reine Funktion in `log.js`; nicht in die Übungskarte ([SPEC.md](../SPEC.md)) |
 | Neue Datei | in `APP_SHELL` aufnehmen, `CACHE_NAME` hochzählen |
 | Neues Kürzel/Symbol | Infokarte „Kürzel & Bedienung“ in `index.html` bzw. Quelle in `format.js` (Power-Symbole: `POWER_DISPLAY`) |

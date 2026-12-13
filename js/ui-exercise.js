@@ -61,7 +61,7 @@ export function renderExerciseCard(exercise, options) {
     body.append(list);
   }
   // Langer Hinweis: eingeklappt nur die erste Zeile, Antippen zeigt den ganzen Text
-  // (Verfassung III, Ausnahme für Hinweistexte).
+  // (SPEC.md, Übungskarte: Ausnahme für Hinweistexte).
   if (exercise.instructionsNote) {
     const note = makeElement("details", "instruction-note");
     const summary = makeElement("summary");

@@ -1,8 +1,9 @@
 # SPEC – Trainingsplan-App
 
-Maßgebliche Beschreibung, **was** die App zeigt und wie sie sich verhält. Nicht verhandelbare
-Grundsätze (kein Build, Mobile-first, alles auf einen Blick, lokales Protokoll …) stehen in der
-[Verfassung](docs/verfassung.md) und werden hier nicht wiederholt. Datenformate:
+Maßgebliche Beschreibung, **was** die App zeigt und wie sie sich verhält. Dauerhafte Grundsätze
+(kein Build, im Studio bedienbar, Plan als Daten, lokales Protokoll …) stehen in der
+[Verfassung](docs/verfassung.md) und werden hier nicht wiederholt; alles Übrige darf hier ohne
+Verfassungsänderung angepasst werden. Datenformate:
 [docs/datenformate.md](docs/datenformate.md). Technischer Aufbau: [docs/architektur.md](docs/architektur.md).
 
 ## Ziel und Nutzung
@@ -66,8 +67,16 @@ sonst ohne Hinweis nichts).
 └────────────────────────────────────────────┘
 ```
 
+- Die Planangaben der gewählten Phase stehen sofort und ohne Antippen da und sind nicht
+  aufklappbar; einzige Ausnahme ist der lange Hinweis (siehe unten). Name, Kennzahlenzeile, Zweck
+  und Ablaufschritte sind immer sichtbar. Kompaktheit entsteht durch festes Layout und Kürzel,
+  nicht durch Verstecken.
 - Feste Reihenfolge; die Vorgabe ist das kräftigste Element der Kennzahlenzeile; die Zeile bricht
-  auf schmalen Geräten um. Jede Angabe einmal, leere Angaben fehlen ganz.
+  auf schmalen Geräten um. Jede Angabe einmal, leere Angaben fehlen ganz. Bewusste Ausnahmen, weil
+  dort der Vergleich fällt: „Letztes Mal“ und der Sollwert der Wdh. im geöffneten Protokollbereich.
+- Ohne Protokolleintrag ist die Karte so hoch wie ohne Protokollfunktion.
+- Eine Karte steht für genau eine Übung (keine kombinierten Karten); Auswertungen über mehrere
+  Wochen gehören nicht in die Karte.
 - Rangordnung: Name, Vorgabe und Wert des jüngsten Eintrags fallen am stärksten auf; Zweck,
   Kommentar und Hinweis sind zurückgenommen.
 - **Zustand** (ohne Höhenänderung): heute erfasst = Nummernfeld gefüllt, Rand in Akzentfarbe;
@@ -75,7 +84,7 @@ sonst ohne Hinweis nichts).
   leuchtet das ✓ kurz auf (ohne Animation bei reduzierter Bewegung).
 - **Hinweis** unter den Ablaufschritten: eingeklappt eine Zeile („Hinweis ▸ …“), Antippen zeigt
   den ganzen Text, ohne den Protokollbereich zu öffnen.
-- **Kürzel** (in der Infokarte „Kürzel & Bedienung“ erklärt): Tempo `↓3 · 1 · ↑1` = Absenken · Pause unten · Anheben
+- **Kürzel** (jedes verwendete Kürzel steht in der Infokarte „Kürzel & Bedienung“): Tempo `↓3 · 1 · ↑1` = Absenken · Pause unten · Anheben
   (· Pause oben), `X` = explosiv; `P` = Satzpause; `/S.` = pro Seite; `Wdh.` = Wiederholungen pro
   Satz (bei `/S.` pro Seite); `RPE` = Anstrengung 1–10;
   `✓` = heute erfasst; 🥵 schwach · 🙂 ok · 💪 stark = Power; `Entl.` = Entlastungswoche.
@@ -118,8 +127,9 @@ Wechsel der Einheit sind alle geschlossen, ein Phasenwechsel lässt ihn offen.
 
 Bedienelemente im Bereich sind mindestens 48 px hoch.
 
-- Öffnen allein speichert nichts. Es gibt keine Felder für Sätze, RPE oder Seiten, keine Werte je
-  Satz, keinen „erledigt“-Schalter, keinen Speichern-Knopf.
+- Öffnen allein speichert nichts. Erfasst wird nur, was vom Plan abweichen kann; Sätze und RPE
+  gelten als planmäßig. Es gibt keine Felder für Sätze, RPE oder Seiten, keine Werte je Satz,
+  keinen „erledigt“-Schalter, keinen Speichern-Knopf und keine Pflichtfelder.
 - **Sollwert der Wdh.** wird aus der Vorgabe der gewählten Phase abgeleitet (Regel:
   [docs/datenformate.md](docs/datenformate.md), A5). Beispiele: „3×10–12“ → 10–12,
   „4×3–5 mit Zusatzlast“ → 3–5, „3×15–20 s + 3 Wdh./Seite“ → 3; ohne ableitbaren Wert kein Soll.
@@ -192,4 +202,4 @@ direkte Anbindung an einen KI-Dienst.
 
 - schematische Darstellung der Übungen
 - Auswertung des Protokolls über mehrere Wochen – als eigene Ansicht, nicht in der Übungskarte
-- Synchronisation zwischen Geräten (erfordert eine Änderung der Verfassung, Prinzip VII)
+- Synchronisation zwischen Geräten (erfordert eine Änderung der Verfassung, Prinzip VI)

@@ -55,4 +55,9 @@ beibehalten (`js/`, `docs/`; kein `src/`, kein `tests/`, kein Test-Framework), `
 hochzählen und den neuen Stand im selben Commit in `SPEC.md` und `docs/` übernehmen.
 
 Größere Funktionen mit `/feature <Wunsch>`: Agenten `spezifikation` → `implementierung` →
-`evaluation` (`.claude/agents/`), Feature-Spezifikationen unter `docs/spezifikationen/`.
+`evaluation` (`.claude/agents/`), Feature-Spezifikationen unter `docs/spezifikationen/`. Eine
+Feature-Spezifikation ist ein Arbeitsauftrag und wird nach der Umsetzung nicht weiter gepflegt;
+maßgeblich bleiben `SPEC.md` und `docs/`.
+
+Widerspricht ein Wunsch einem Prinzip der Verfassung, die Verfassung im selben oder einem
+vorherigen Commit ändern (Änderungsnotiz am Dateianfang). Reine Gestaltungsfragen regelt `SPEC.md`.

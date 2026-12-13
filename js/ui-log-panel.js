@@ -153,7 +153,7 @@ export function updateLogPanel(panel, exercise, info, totalWeeks) {
     : "Noch nicht erfasst – Power wählen zum Speichern";
   panel.querySelector(".log-remove").hidden = !today;
   // „Letztes Mal“ steht im offenen Bereich, sobald es ein früheres Training gibt
-  // (Verfassung III: Ausnahme von „jede Angabe genau einmal“).
+  // (SPEC.md, Übungskarte: Ausnahme von „jede Angabe genau einmal“).
   const lastLine = panel.querySelector(".log-last");
   if (previous) {
     const formatted = formatEntry(previous.entry, exercise.log);
