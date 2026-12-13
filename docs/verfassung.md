@@ -1,14 +1,15 @@
 <!--
 Änderungsnotiz
-- Version: 2.6.0 → 2.7.0 (MINOR: Feature-Spezifikationen im Entwicklungsablauf)
-- Geändert: Entwicklungsablauf – neue Funktionen dürfen vorab als Feature-Spezifikation unter
-  `docs/spezifikationen/` beschrieben werden (Ablauf mit den Claude-Code-Agenten
-  `spezifikation`, `implementierung`, `evaluation`); Spec Kit wird weiterhin nicht verwendet;
-  `SPEC.md` bleibt maßgeblich für Oberfläche und Verhalten
-- Begründung: Spezifikation, Umsetzung und Prüfung sollen von unabhängigen Agenten erledigt
-  werden; dafür braucht es einen schriftlichen Auftrag mit Abnahmekriterien
-- Unverändert: Prinzipien I–VII, Technische Rahmenbedingungen, Governance
-- Folgedokumente: README.md ✅, CLAUDE.md ✅
+- Version: 2.7.0 → 2.8.0 (MINOR: Wiederholungen werden erfasst)
+- Geändert: Prinzip III – Wiederholungen pro Satz (eine Zahl je Übung, bei Übungen, für die
+  `plan.json` das vorsieht) gehören zu den erfassten Werten und erscheinen im geschlossenen
+  Zustand hinter dem Namen; Sätze und RPE bleiben planmäßig. Prinzip VII – Aufzählung der
+  erfassten Werte ergänzt
+- Begründung: Der Vergleich zwischen vorgegebenen und geschafften Wiederholungen ist für die
+  Progression (doppelte Progression) nötig; bisher stand das nur im Kommentar
+- Unverändert: Prinzipien I, II, IV–VI, Technische Rahmenbedingungen, Entwicklungsablauf,
+  Governance
+- Folgedokumente: SPEC.md, docs/datenformate.md (werden mit der Feature-Umsetzung nachgezogen)
 -->
 # Verfassung der Trainingsplan-PWA
 
@@ -63,16 +64,17 @@ wechselndem Licht und wenig Aufmerksamkeit für Bedienung.
   am selben Tag erneut geöffnet (z. B. nachdem das System sie beendet hat), DARF die zuletzt
   offene Übung samt Scrollposition wiederhergestellt werden. Im geschlossenen Zustand zeigt
   die Karte vom Protokoll nur den jüngsten Eintrag der Übung, kompakt und ohne eigene Zeile:
-  Gewicht bzw. Zeit und Power direkt hinter dem Namen, den Kommentar direkt hinter dem Zweck,
+  Wiederholungen, Gewicht bzw. Zeit und Power direkt hinter dem Namen, den Kommentar direkt hinter dem Zweck,
   dazu ein Kennzeichen am Nummernfeld. Ohne Eintrag ist die Karte so hoch wie ohne Protokoll.
 - Die Werte des letzten Trainings MÜSSEN ohne Antippen sichtbar sein (hinter Name und Zweck);
   ist heute schon erfasst, stehen sie im geöffneten Protokollbereich. Im geöffneten
   Protokollbereich DARF „Letztes Mal“ immer stehen, sobald ein früheres Training existiert –
   das ist eine bewusste Ausnahme von „jede Angabe genau einmal“, weil dort der Vergleich fällt.
-- Erfasst wird pro Übung und Training nur, was vom Plan abweichen kann: Gewicht bzw. Zeit,
-  Power (wahrgenommene Anstrengung: schwach, ok, stark; Standard ok) und ein Kommentar. Sätze,
-  Wiederholungen und RPE gelten als planmäßig und werden NICHT erfasst; einseitige Übungen
-  werden nicht nach Seiten getrennt.
+- Erfasst wird pro Übung und Training nur, was vom Plan abweichen kann: Wiederholungen pro
+  Satz (eine Zahl je Übung, nur wo `plan.json` sie vorsieht), Gewicht bzw. Zeit, Power
+  (wahrgenommene Anstrengung: schwach, ok, stark; Standard ok) und ein Kommentar. Sätze und RPE
+  gelten als planmäßig und werden NICHT erfasst; einseitige Übungen werden nicht nach Seiten
+  getrennt.
 - Das Erfassen MUSS mit wenigen Antippern möglich sein: Felder sind mit dem letzten Eintrag
   vorbelegt, ein unveränderter Wert ist mit einem Antippen übernommen, es gibt KEINE
   Pflichtfelder, und das Training ist auch ganz ohne Eingabe nutzbar.
@@ -136,7 +138,7 @@ Training nicht auffindbar sind, schützen nicht.
 
 ### VII. Trainingsprotokoll: lokal, robust, eigene Daten
 
-- Erfasste Trainingswerte (Gewicht bzw. Zeit, Power, Kommentar) werden
+- Erfasste Trainingswerte (Wiederholungen, Gewicht bzw. Zeit, Power, Kommentar) werden
   ausschließlich auf dem Gerät im Speicher des Browsers abgelegt. Es gibt KEINEN Server, KEINE
   gehostete Datenbank, KEINE Anmeldung und KEINE laufenden Kosten.
 - Jede Eingabe MUSS sofort gespeichert werden – ohne „Speichern“-Knopf und ohne Netz. Ein
@@ -205,4 +207,4 @@ Export/Import und Migration Pflicht und kein Komfort.
 - Eine Änderung, die einem Prinzip widerspricht, ist unzulässig, solange nicht vorher die
   Verfassung selbst geändert wurde.
 
-**Version**: 2.7.0 | **Ratified**: 2026-11-14 | **Last Amended**: 2026-12-13
+**Version**: 2.8.0 | **Ratified**: 2026-11-14 | **Last Amended**: 2026-12-13
