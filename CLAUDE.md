@@ -53,4 +53,6 @@ reload“ nutzen. Prüfumfang je Art der Änderung: [docs/pruefung.md](docs/prue
 Direkt umsetzen, ohne Spec Kit: vorher gegen die Verfassung prüfen, die bestehende Struktur
 beibehalten (`js/`, `docs/`; kein `src/`, kein `tests/`, kein Test-Framework), `CACHE_NAME`
 hochzählen und den neuen Stand im selben Commit in `SPEC.md` und `docs/` übernehmen.
-Keine Feature-Spezifikationen anlegen (kein `specs/`, kein Spec Kit).
+
+Größere Funktionen mit `/feature <Wunsch>`: Agenten `spezifikation` → `implementierung` →
+`evaluation` (`.claude/agents/`), Feature-Spezifikationen unter `docs/spezifikationen/`.

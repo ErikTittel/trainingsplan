@@ -26,7 +26,9 @@ plan.json             Trainingsplan (einzige Quelle; die App zeigt ihn an)
 plan-anleitung.md     Regeln zum Bearbeiten des Plans, Auftrag an KI-Agenten
 sw.js                 Service Worker (Offline-Betrieb)
 manifest.webmanifest  PWA-Angaben, icons/ App-Symbole
-docs/                 Verfassung und technische Dokumentation (docs/archiv/: ursprüngliches PDF, nicht gepflegt)
+docs/                 Verfassung und technische Dokumentation (docs/archiv/: ursprüngliches PDF, nicht gepflegt;
+                      docs/spezifikationen/: Feature-Spezifikationen als Arbeitsaufträge, nach Umsetzung nicht gepflegt)
+.claude/              Claude-Code-Agenten und /feature-Ablauf
 daten/                Leistungsdaten für KI-Agenten (nicht im Repository, siehe .gitignore)
 ```
 
@@ -47,7 +49,10 @@ Jede Information steht an genau einer maßgeblichen Stelle; die anderen Dokument
 
 ## Neue Funktionen
 
-Neue Funktionen werden direkt umgesetzt – ohne vorgeschaltete Feature-Spezifikation. Maßstab ist
-die [Verfassung](docs/verfassung.md); geänderte Oberfläche, Formate oder Struktur werden im
-selben Commit in `SPEC.md` bzw. `docs/` nachgezogen. Wie frühere Features entstanden sind
-(ursprünglich mit Spec Kit), zeigt die Git-Historie.
+Maßstab ist die [Verfassung](docs/verfassung.md); geänderte Oberfläche, Formate oder Struktur
+werden im selben Commit in `SPEC.md` bzw. `docs/` nachgezogen. Größere Funktionen entstehen in
+Claude Code mit `/feature <Wunsch>`: Der Agent `spezifikation` schreibt eine Feature-Spezifikation
+unter `docs/spezifikationen/`, `implementierung` setzt sie um, `evaluation` prüft unabhängig und
+bewertet die Architektur (Agenten unter `.claude/agents/`, Ablauf in
+`.claude/skills/feature/SKILL.md`). Spec Kit wird nicht verwendet; wie frühere Features damit
+entstanden sind, zeigt die Git-Historie.
