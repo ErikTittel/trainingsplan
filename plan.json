@@ -2,7 +2,7 @@
   "title": "12-Wochen-Trainingsplan: Muskelaufbau mit Lauf-Support",
   "created": "12. Oktober 2026",
   "startDate": "2026-10-12",
-  "basicIdea": "Ein 3-Tage-Ganzkörperplan mit wechselnden Schwerpunkten (Zug und Hüfte / Beine und Elastizität / Druck, Hüfte und Beschleunigung). Er baut Muskeln mit langsamem, gelenkschonendem Tempo auf, erweitert Kniebeugetiefe und Sprungbelastung stufenweise und nutzt Hang Power Cleans, Kabel-Rotationen und Widerstandsband-Starts als Schnelligkeitsreiz ohne harte Stöße. Das rechte Handgelenk ist wieder belastbar; Neutralgriff-Varianten bleiben als Ausweichmöglichkeit, falls es sich meldet.",
+  "basicIdea": "Ein 3-Tage-Ganzkörperplan mit wechselnden Schwerpunkten (Zug und Hüfte / Beine und Elastizität / Druck, Hüfte und Beschleunigung). Er baut Muskeln mit langsamem, gelenkschonendem Tempo auf, erweitert Kniebeugetiefe und Sprungbelastung stufenweise und nutzt Hang Power Cleans, Shuttle-Sprints und dosierte Drehsprünge als Schnelligkeitsreiz. Das rechte Handgelenk ist wieder belastbar: Drehen ist erlaubt, starkes Strecken oder Beugen unter Last wird vermieden. Neutralgriff-Varianten bleiben als Ausweichmöglichkeit, falls es sich meldet.",
   "assumptions": [
     "Lauftraining: 2–3 Läufe pro Woche, davon einer lang und einer mit Qualität.",
     "Explosive Übungen werden nach Bewegungsgeschwindigkeit dosiert: Die Last bleibt so, dass jede Wiederholung schnell bleibt.",
@@ -21,10 +21,11 @@
     },
     {
       "title": "Rechte Hand",
-      "text": "Wieder belastbar: Langhantel, Fangposition (Clean) und Front Rack sind erlaubt.",
+      "text": "Wieder belastbar. Drehen des Handgelenks (Unterarm ein- und auswärts, z. B. Clean, Bankdrücken) ist erlaubt. Starkes Strecken oder Beugen unter Last wird weiter vermieden.",
       "subItems": [
-        "Das Handgelenk bleibt unter Last gerade in Verlängerung des Unterarms; Gewicht nicht in die Finger kippen lassen.",
-        "Beim Hang Power Clean locker fangen, die Ellbogen schnell nach vorn bringen.",
+        "Das Handgelenk bleibt unter Last gerade in Verlängerung des Unterarms, die Stange liegt auf dem Handballen; Gewicht nicht in die Finger kippen lassen.",
+        "Hang Power Clean: Beim Fangen wird das Handgelenk stark gestreckt. Deshalb nur leicht fangen, die Finger öffnen und die Ellbogen schnell nach vorn bringen. Meldet sich die Hand, auf Hang High Pull ohne Fangen ausweichen.",
+        "Kein Overhead Squat und kein Front Rack mit vollem Griff (starke Streckung unter Last).",
         "Meldet die Hand mehr als 2/10, auf die Neutralgriff-Variante ausweichen (Kurzhantel, Trap Bar, Maschine) und eine Woche halten."
       ]
     },
@@ -55,7 +56,7 @@
         "volume": "ca. 8–10",
         "intensityAndTempo": "RPE 6–8, 3 s exzentrisch",
         "kneeDepth": "bis ca. 70°",
-        "jumpAndSpeed": "W1–2: keine Sprünge (Balance, Kabel-Rotation, Band-Starts, leichter Hang Power Clean). W3–4: Mini-Pogos und Step-offs, ca. 30–40 Kontakte"
+        "jumpAndSpeed": "W1–2: keine Sprünge (Balance, Shuttle-Wende bei 60–70 %, leichter Hang Power Clean). W3–4: Mini-Pogos, Step-offs und 90°-Drehsprünge, ca. 30–40 Kontakte (Einheit 2 und 3 zusammen)"
       },
       {
         "id": "phase2",
@@ -67,7 +68,7 @@
         "volume": "ca. 12–14",
         "intensityAndTempo": "RPE 7–9, 2–3 s exzentrisch",
         "kneeDepth": "bis ca. 90° (ab W7 ca. 100°)",
-        "jumpAndSpeed": "beidbeinige Sprünge, Stick-Landungen, Beschleunigung 10 m, ca. 50–80 Kontakte"
+        "jumpAndSpeed": "beidbeinige Sprünge, Stick-Landungen, Drehsprünge 90° → 180°, Shuttle 2×10 m bei 75–85 %, ca. 50–80 Kontakte (Einheit 2 und 3 zusammen)"
       },
       {
         "id": "phase3",
@@ -79,10 +80,10 @@
         "volume": "ca. 10–12, mehr Last",
         "intensityAndTempo": "RPE 8–9, 5–8 Wdh, Konzentrik explosiv wo unkritisch",
         "kneeDepth": "parallel, voller Shrimp wenn schmerzfrei",
-        "jumpAndSpeed": "einbeinig klein, Sprints 85–90 %, Richtungswechsel 60–75 %, ca. 80–120 Kontakte"
+        "jumpAndSpeed": "einbeinig klein, 5-10-5-Shuttle 90–95 %, flache Sprints 20 m, ca. 80–120 Kontakte (Einheit 2 und 3 zusammen)"
       }
     ],
-    "deloadNote": "Entlastungswochen (W4, W8, W12): Sätze auf etwa 60 % reduzieren, Last −10 %, Sprünge halbieren, keine Sprints. In W12 werden die Tests am Wochenanfang gemacht, danach läuft das reduzierte Programm."
+    "deloadNote": "Entlastungswochen (W4, W8, W12): Sätze auf etwa 60 % reduzieren, Last −10 %, Sprünge halbieren, keine schnellen Sprints (Shuttle nur als Technik bei 70 %). In W12 werden die Tests am Wochenanfang gemacht, danach läuft das reduzierte Programm."
   },
   "weeklySchedule": [
     {
@@ -117,6 +118,7 @@
   "weeklyScheduleNotes": [
     "Bei nur 2 Läufen entfällt der Freitag.",
     "Zwischen Einheit 2 und einem harten Lauf sollten 48 h liegen.",
+    "Einheit 3 (Sa) ist der Tag mit Sprints und Richtungswechseln, deshalb bleibt der Lauf am Sonntag ruhig.",
     "Nach einem Langlauf über 90 Minuten wird das Rumänische Kreuzheben am Montag eine RPE-Stufe niedriger gefahren."
   ],
   "workoutGeneralNotes": {
@@ -347,15 +349,12 @@
               "Hocksprung mit Stick-Landung 3×3",
               "Skater-Schritte ohne Flugphase",
               "Seilspringen beidbeinig 3×30 s (ab W7)",
-              "Sprint-Drills (A-March, A-Skip) 3×15 m",
-              "Beschleunigung 4×10 m @ 70 % (ab W7)"
+              "Sprint-Drills (A-March, A-Skip) 3×15 m"
             ],
             "phase3": [
               "Einbein-Pogos klein 2×10/Seite",
               "Einbein-Landung (Stick) von 20 cm 3×4/Seite",
-              "Skater-Sprünge kurz 3×6 (ab W11)",
-              "Flache Sprints 4–6×15–20 m @ 85–90 % mit 90–120 s Pause",
-              "5-10-5-Richtungswechsel bei 60 % (W10) → 75 % (W11)"
+              "Skater-Sprünge kurz 3×6 (ab W11)"
             ]
           },
           "instructionsNote": "Aufstieg in die nächste Stufe nur, wenn Einbein-Wadenheben links mindestens 90 % von rechts erreicht, der Einbeinstand auf dem Balance-Pad mit geschlossenen Augen 30 s ohne Wackeln seitengleich gelingt und am Morgen nach der letzten Einheit keine Schwellung oder Steifigkeit da ist. Bei Schwierigkeiten in der Stufe bleiben; die Wochenzahlen sind Richtwerte.",
@@ -495,7 +494,7 @@
       "title": "Einheit 3 – Druck, Hüfte und Beschleunigung",
       "day": "Sa",
       "warmup": {
-        "duration": "9 Min",
+        "duration": "10 Min",
         "steps": [
           {
             "title": "2 Min Geschicklichkeit statt Cardio",
@@ -504,42 +503,74 @@
               "Seitliche Shuffles und Carioca locker"
             ]
           },
-          "Armkreisen groß 10 vor/10 zurück",
-          "Band Pull-Aparts mit Daumen oben 15",
-          "Wall Slides 10",
-          "Brustwirbelsäulen-Extension 8",
-          "Hüftbeuger-Dehnung im Ausfallschritt mit Beckenkippung 30 s/Seite",
-          "Scap-Liegestütze an Griffen oder Kurzhanteln (Neutralgriff) 10"
+          {
+            "title": "Sprunggelenk und Hüfte",
+            "items": [
+              "Knee-to-Wall 8/Seite",
+              "Beinpendeln vor/zurück und seitlich 10/Seite",
+              "Ausfallschritt dynamisch mit Hüftstreckung und Armzug nach oben 5/Seite"
+            ]
+          },
+          {
+            "title": "Sprintvorbereitung",
+            "items": [
+              "A-Skip 2×15 m",
+              "3 Steigerungsläufe über 20 m (60 / 75 / 90 %)",
+              "2× Abbremsen: 10 m anlaufen, in 3–4 Schritten stoppen"
+            ]
+          },
+          {
+            "title": "Oberkörper (vor dem Bankdrücken)",
+            "items": [
+              "Armkreisen groß 10 vor/10 zurück",
+              "Band Pull-Aparts mit Daumen oben 15",
+              "Wall Slides 10",
+              "Brustwirbelsäulen-Extension 8",
+              "Scap-Liegestütze an Griffen oder Kurzhanteln (Neutralgriff) 10"
+            ]
+          }
         ]
       },
       "exercises": [
         {
-          "id": "beschleunigungsblock",
-          "name": "Beschleunigungsblock (Kabel-Rotation + Band-Starts)",
+          "id": "rotationssprung",
+          "name": "Drehsprung beidbeinig mit Stick-Landung",
           "phaseProgression": {
-            "phase1": "4×15 m leicht",
-            "phase2": "6×15 m",
-            "phase3": "6×20 m schwer-schnell; ab W9 flache Sprints"
+            "phase1": "W1–2: 0, ab W3: 90°, 2×3/Seite",
+            "phase2": "90°, 3×3/Seite; ab W7 180°, 3×2/Seite",
+            "phase3": "180°, 3×3/Seite; ab W11 zwei Drehsprünge direkt hintereinander"
           },
           "tempo": "explosiv",
-          "rpe": "6 → 8",
-          "why": "Schnelligkeit ohne Stoß, kaum Knietiefe",
-          "instructions": {
-            "phase1": [
-              "Kabel-Rotation explosiv, beidhändig am Einzelgriff im Neutralgriff, Arme lang, Drehung aus der Hüfte: 3×5/Seite",
-              "Widerstandsband-Starts mit Hüftgurt, Band am Rack fixiert: 4×15 m leicht"
-            ],
-            "phase2": [
-              "Kabel-Rotation explosiv, beidhändig am Einzelgriff im Neutralgriff, Arme lang, Drehung aus der Hüfte: 3×5/Seite",
-              "Widerstandsband-Starts mit Hüftgurt, Band am Rack fixiert: 6×15 m"
-            ],
-            "phase3": [
-              "Kabel-Rotation explosiv, beidhändig am Einzelgriff im Neutralgriff, Arme lang, Drehung aus der Hüfte: 3×5/Seite",
-              "Widerstandsband-Starts mit Hüftgurt, Band am Rack fixiert: 6×20 m schwer-schnell",
-              "Ab W9 flache Sprints (siehe Sprungblock, Einheit 2)"
-            ]
+          "rpe": "6–7",
+          "why": "Rotation aus der Hüfte und Landestabilität für Richtungswechsel; zuerst, solange die Beine frisch sind",
+          "instructions": [
+            "Auf Matte oder Turf, niedrig springen, die Drehung kommt aus der Hüfte, nicht aus dem Knie",
+            "Landung beidbeinig und leise, 2 s halten; Knie zeigen über die Zehen und knicken nicht nach innen",
+            "Abwechselnd links- und rechtsherum drehen"
+          ],
+          "instructionsNote": "Zählt zu den Sprungkontakten der Woche (Einheit 2 und 3 zusammen). Gesteigert wird nur nach demselben Kriterium wie im Sprungblock (Wadenheben links mindestens 90 % von rechts, Balance seitengleich, keine Schwellung). Bei einer unsauberen Landung bleibt der Drehwinkel gleich.",
+          "log": {
+            "fields": []
+          }
+        },
+        {
+          "id": "shuttle-sprint",
+          "name": "Shuttle-Sprint",
+          "rest": "90 s (Phase 3: 2 min)",
+          "phaseProgression": {
+            "phase1": "4× 2×10 m mit 180°-Wende @ 60–70 %",
+            "phase2": "6× 2×10 m mit 180°-Wende @ 75 % (W5–6) → 85 % (W7)",
+            "phase3": "4–6× 5-10-5 @ 90–95 % + 2–3 flache Sprints 20 m @ 90 %"
           },
-          "instructionsNote": "Die Kabel-Rotation ersetzt Medball-Brustpass und Rotationswurf: Abwurf und Fangen belasten das Handgelenk in Beugung und Überstreckung. Alternative zu den Band-Starts: Laufband-Gehen bergauf bei 10–12 % Steigung, 6×20–30 s zügig statt Strecke.",
+          "tempo": "explosiv",
+          "rpe": "7 → 9",
+          "why": "Beschleunigen und Abbremsen für den Lauf und Richtungswechsel. Das Abbremsen belastet Knie und Achillessehne stark, deshalb steigt das Tempo stufenweise",
+          "instructions": [
+            "Auf Turf; zum Abbremsen 3–4 kurze Schritte, Hüfte tief und Oberkörper leicht zurück",
+            "Wende mit dem äußeren Fuß, das Knie bleibt über dem Fuß",
+            "Wenn gestoppt: beste Zeit (z. B. 5,2 s) in den Kommentar"
+          ],
+          "instructionsNote": "Sauberes Abbremsen geht vor Tempo. Entlastungswoche: nur 3–4 Wiederholungen bei 70 % als Technik. In W12 wird der 5-10-5 als Test gelaufen. Bei Knie- oder Achillesbeschwerden über 2/10 eine Stufe zurück.",
           "log": {
             "fields": []
           }
@@ -562,21 +593,21 @@
           }
         },
         {
-          "id": "step-up",
-          "name": "Step-up (Kurzhantel), links zuerst",
+          "id": "split-squat-multipresse",
+          "name": "Bulgarian Split Squat (Multipresse), links zuerst",
+          "rest": "90 s nach beiden Seiten",
           "phaseProgression": {
             "phase1": "2×8/Seite",
             "phase2": "3×8/Seite",
             "phase3": "3×6–8/Seite, mehr Last"
           },
-          "tempo": "2-0-1",
-          "rpe": "7",
-          "why": "zweiter Quadrizeps-Reiz der Woche, einbeinig und kniefreundlich; Kasten so hoch, dass der Kniewinkel im Tiefenlimit der Phase bleibt (ca. 70° → 90° → parallel). Nur mit dem oberen Bein hochdrücken, nicht vom unteren abstoßen",
+          "tempo": "3-1-1",
+          "rpe": "7–8",
+          "why": "zweiter Quadrizeps-Reiz der Woche, einbeinig, ohne Zuglast auf den Fingern: Die Stange liegt auf dem Rücken, die Hände führen nur, das Handgelenk bleibt gerade. Ein Pad unter dem hinteren Knie hält die Tiefe im Limit der Phase (ca. 70° → 90° → parallel). 2 Aufbausätze",
           "log": {
             "fields": [
               "weight"
-            ],
-            "step": 1
+            ]
           }
         },
         {
@@ -638,7 +669,7 @@
           "phaseProgression": "3×8–10",
           "tempo": "2-0-1",
           "rpe": "8",
-          "why": "Schulterhypertrophie, gelenkfreundlich; Handflächen zueinander",
+          "why": "Schulterhypertrophie, gelenkfreundlich; Handflächen zueinander. Mit Langhantel nur, wenn das Handgelenk gerade bleibt (Stange auf dem Handballen)",
           "log": {
             "fields": [
               "weight"
@@ -676,6 +707,16 @@
     }
   ],
   "retiredExercises": [
+    {
+      "id": "step-up",
+      "name": "Step-up (Kurzhantel), links zuerst",
+      "retired": "2026-12-13"
+    },
+    {
+      "id": "beschleunigungsblock",
+      "name": "Beschleunigungsblock (Kabel-Rotation + Band-Starts)",
+      "retired": "2026-12-13"
+    },
     {
           "id": "trap-bar-hang-pull",
           "name": "Trap-Bar-Hang-Pull (explosiv, Neutralgriff, Straps)",

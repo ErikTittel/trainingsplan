@@ -125,7 +125,7 @@ Bedienelemente im Bereich sind mindestens 48 px hoch.
 | Körpergewicht | Klimmzug, Liegestütz, Einbein-Wadenheben | Zusatzlast (kg), leer = ohne |
 | Zeit | Copenhagen Plank | Zeit (s) |
 | Zeit und Gewicht | Spanish Squat | Zeit (s), Gewicht (kg) |
-| Block | Sprung-, Beschleunigungsblock | keine (nur Power und Kommentar) |
+| Block | Sprungblock, Drehsprung, Shuttle-Sprint | keine (nur Power und Kommentar) |
 
 Pro Übung und Training gibt es einen Eintrag. Wechselt das Gewicht innerhalb der Übung, wird das
 Arbeitsgewicht (meist das höchste) eingetragen, Details in den Kommentar. Kurzhantel = Gewicht einer
