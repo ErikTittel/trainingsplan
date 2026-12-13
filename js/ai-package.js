@@ -14,7 +14,7 @@ export async function loadGuide(url = GUIDE_URL) {
 
 // Baut den Text des KI-Pakets (Markdown).
 // - guide: Text der Anleitung (plan-anleitung.md)
-// - planSource: unveränderter Inhalt von plan.json
+// - planSource: unveränderter Inhalt des geltenden Plans (Plandatei)
 // - log: Protokoll-Dokument
 // - instructions: zusätzliche Anweisungen des Nutzers (darf leer sein)
 // - context: { date: "JJJJ-MM-TT", week: Zahl, totalWeeks: Zahl, phaseName: Text, deload: Wahr/Falsch }
@@ -37,7 +37,7 @@ export function buildAiPackage({ guide, planSource, log, instructions, context }
     // Überschriften der Anleitung eine Ebene tiefer, damit die Gliederung stimmt
     guide.trim().replace(/^(#+) /gm, "#$1 "),
     "",
-    "## Aktueller Trainingsplan (plan.json)",
+    "## Aktueller Trainingsplan (Plandatei)",
     "",
     "```json",
     JSON.stringify(planSource, null, 2),
@@ -45,7 +45,7 @@ export function buildAiPackage({ guide, planSource, log, instructions, context }
     "",
     "## Leistungsdaten (Trainingsprotokoll)",
     "",
-    "Einträge je Training, Schlüssel = Übungs-id. Übungen, die nicht mehr im Plan stehen, findest du unter `retiredExercises` in plan.json.",
+    "Einträge je Training, Schlüssel = Übungs-id. Übungen, die nicht mehr im Plan stehen, findest du unter `retiredExercises` im Plan.",
     "",
     "```json",
     JSON.stringify(performance, null, 2),

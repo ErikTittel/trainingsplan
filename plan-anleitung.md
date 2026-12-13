@@ -1,12 +1,13 @@
 # Anleitung: Trainingsplan bearbeiten und optimieren
 
-Diese Anleitung gilt für Menschen und KI-Agenten. Der Trainingsplan steht vollständig in
-`plan.json` – das ist die einzige Quelle. Die App liest diese Datei und zeigt den Plan an; für eine
-Änderung am Plan muss die App nicht angepasst werden.
+Diese Anleitung gilt für Menschen und KI-Agenten. Der Trainingsplan steht vollständig in einer
+Plandatei (JSON) – das ist die einzige Quelle. Jeder Nutzer hat seine eigene Plandatei und lädt sie
+in der App mit „Plan laden“; die App zeigt den Plan an. Für eine Änderung am Plan muss die App
+nicht angepasst werden, und im Repository liegt kein Plan.
 
 ## Auftrag an einen KI-Agenten
 
-Du bekommst den aktuellen Trainingsplan (`plan.json`), die Leistungsdaten (Trainingsprotokoll)
+Du bekommst den aktuellen Trainingsplan (die Plandatei), die Leistungsdaten (Trainingsprotokoll)
 und zusätzliche Anweisungen des Trainierenden. Optimiere den Plan auf dieser Grundlage:
 
 1. Lies die zusätzlichen Anweisungen zuerst; sie haben Vorrang vor allgemeinen Empfehlungen.
@@ -21,12 +22,16 @@ und zusätzliche Anweisungen des Trainierenden. Optimiere den Plan auf dieser Gr
 5. Antworte mit
    - einer kurzen Liste der Änderungen, jeweils mit Begründung aus den Leistungsdaten bzw.
      Anweisungen, und
-   - der **vollständigen** neuen `plan.json` als JSON (gültiges JSON, UTF-8, zwei Leerzeichen
-     Einrückung, keine Kommentare).
+   - der **vollständigen** neuen Plandatei als JSON (gültiges JSON, UTF-8, zwei Leerzeichen
+     Einrückung, keine Kommentare). Der Trainierende speichert sie als `.json`-Datei (z. B. in der
+     Dateien-App) und lädt sie in der App mit „Plan laden“.
 
-Arbeitest du direkt im Repository (z. B. mit Claude Code), ändere nur `plan.json` und begründe die
-Änderungen in der Commit-Nachricht. Leistungsdaten liegen dann als Sicherungsdatei unter
-`daten/` (nie committen).
+Arbeitest du direkt im Repository (z. B. mit Claude Code), arbeite nur mit Dateien unter `daten/`
+(von Git ignoriert): Der aktuelle Plan liegt dort als Plandatei (z. B. `daten/plan.json`) oder steht
+im Feld `plan` einer Sicherungsdatei, die Leistungsdaten ebenfalls als Sicherungsdatei. Lege die
+neue Plandatei nur unter `daten/` ab (z. B. `daten/plan-neu.json`); sie kommt nie ins Repository,
+nie in eine Commit-Nachricht und nie in die Dokumentation, ebenso wenig Inhalte daraus oder
+erfasste Trainingswerte. Nenne dem Trainierenden den Pfad der neuen Datei und die Änderungen.
 
 ## Regeln für Änderungen
 
@@ -57,15 +62,18 @@ Außerdem:
   aus `phaseProgression` ab (erstes „S×A“ bzw. „S×A–B“ ohne folgendes s/m/%/kg, sonst „A Wdh.“);
   schreibe die Vorgabe daher in dieser Form.
 - Je Wochentag (`day`) höchstens eine Einheit; die Phasenwochen beginnen lückenlos bei Woche 1.
-- `plan.json` enthält nie erfasste Trainingswerte.
+- Die Plandatei enthält nie erfasste Trainingswerte.
 
 Alle Felder im Einzelnen: [docs/datenformate.md](docs/datenformate.md), Teil A. Im Zweifel an
-vorhandenen Einträgen in `plan.json` orientieren.
+vorhandenen Einträgen im bisherigen Plan orientieren.
 
 ## Änderung prüfen
 
-1. `python -m http.server 8000` und `http://localhost:8000` öffnen. Verstößt `plan.json` gegen
-   eine Regel, zeigt die App eine verständliche Fehlermeldung statt des Plans.
+1. Die App öffnen (lokal: `python -m http.server 8000`, `http://localhost:8000`) und die neue
+   Plandatei mit „Plan laden“ laden. Verstößt sie gegen eine Regel, nennt die App den Grund und
+   ändert nichts. Fehlt eine Übung, zu der es Einträge gibt, fragt die App vorher nach; die Einträge
+   bleiben in jedem Fall gespeichert.
 2. Die geänderten Einheiten in allen Phasen durchsehen.
-3. Commit und veröffentlichen. Die App lädt `plan.json` bei Netz immer neu; ein Hochzählen von
-   `CACHE_NAME` ist für Planänderungen nicht nötig.
+3. Ist alles gut, bleibt der Plan geladen – er gilt sofort, auch offline. Ein Commit oder
+   Veröffentlichen ist nicht nötig. Gefällt das Ergebnis nicht, stellt „Vorherigen Plan
+   wiederherstellen“ (Karte „Mein Plan“) den Stand davor wieder her.

@@ -8,14 +8,16 @@ Verfassungsänderung angepasst werden. Datenformate:
 
 ## Ziel und Nutzung
 
-Eine mobile Trainingsplan-App für das iPhone im Fitnessstudio – für einen 12-Wochen-Plan
-([plan.json](plan.json), einzige Quelle; die App ist zugleich seine Lesefassung). Zwischen zwei Sätzen soll in Sekunden ablesbar sein, was als Nächstes kommt
+Eine mobile Trainingsplan-App für das iPhone im Fitnessstudio. Jede Person nutzt sie auf ihrem
+eigenen Gerät mit ihrem eigenen Plan, den sie als Datei lädt (siehe „Ohne Plan“ und „Mein Plan“;
+Format: [docs/datenformate.md](docs/datenformate.md), Teil A). Die App zeigt nur diesen Plan –
+keinen Beispielplan – und ist zugleich seine Lesefassung. Zwischen zwei Sätzen soll in Sekunden ablesbar sein, was als Nächstes kommt
 und was beim letzten Mal geschafft wurde; das Erfassen kostet wenige Antipper.
 
 ## Aufbau der Seite
 
 Ohne Großbuchstaben-Überschriften und ohne Erklärtexte über den Übungen; Texte mindestens
-0,85 rem.
+0,85 rem. Mit geladenem Plan (ohne Plan: siehe „Ohne Plan“):
 
 1. **Kopf** – Plantitel klein und gedämpft; darunter groß die Woche („Woche 6 von 12“), rechts
    daneben die Knöpfe **−** und **+**, darunter die Phase („Phase 2“, ggf. „· Entlastungswoche“).
@@ -33,8 +35,8 @@ Ohne Großbuchstaben-Überschriften und ohne Erklärtexte über den Übungen; Te
    Bedienung“ (Legende aller Kürzel und Symbole, Bedienhinweise), „Plan & Progression“ (der
    vollständige übergreifende Plan: Bedienhinweis zur Woche, Grundidee, Annahmen, Wochenverteilung
    mit Laufen, Phasen, Progression mit Entlastung, Pausen und Tempo-Schreibweise, Ampelregel,
-   verpasste Einheiten und Sitz-Ausgleich, Kennzahlen, Schlussbemerkung; Teile, die nicht in
-   `plan.json` stehen, fehlen), „Protokoll sichern“, „Mit KI optimieren“.
+   verpasste Einheiten und Sitz-Ausgleich, Kennzahlen, Schlussbemerkung; Teile, die nicht im
+   Plan stehen, fehlen), „Mein Plan“, „Protokoll sichern“, „Mit KI optimieren“.
 
 **Woche und Phase:** Die aktuelle Woche stellt der Trainierende selbst ein – der Kalender zählt
 nicht mit. „+“ startet die nächste Woche, wenn die Leistung es erlaubt; „−“ kehrt zur vorherigen
@@ -44,8 +46,9 @@ eine andere Phase angesehen wurde); Karten zeigen sofort deren Werte, Einheit, o
 Aufwärmen bleiben. Bereich 1 bis letzte Planwoche; an der Grenze ist der Knopf deaktiviert. Die
 Woche bleibt dauerhaft erhalten (Neuladen, folgende Tage, App-Update), ist Teil der Sicherung und
 wird bei einem neuen Training im Protokoll vermerkt (ein schon angelegtes Training behält seine
-Woche). Beim allerersten Start gilt die aus `startDate` berechnete Woche (begrenzt auf den Plan),
-ohne Startdatum Woche 1. Kann nicht gespeichert werden, bleibt die Woche und es erscheint die
+Woche). Gibt es beim Laden eines Plans noch keine eingestellte Woche, gilt die aus `startDate`
+berechnete Woche (begrenzt auf den Plan), ohne Startdatum Woche 1. Wird ein anderer Plan geladen,
+bleibt die eingestellte Woche (auf den neuen Plan begrenzt). Kann nicht gespeichert werden, bleibt die Woche und es erscheint die
 Meldung über der Übungsliste.
 
 **Am selben Tag wieder geöffnet** (z. B. nachdem iOS die App beendet hat): gewählte Einheit und
@@ -54,6 +57,32 @@ nächsten Tag beginnt die App neu (heutige Einheit, Phase der eingestellten Woch
 
 **Bildschirm:** Solange die App sichtbar ist, bleibt der Bildschirm an (wo das Gerät es erlaubt;
 sonst ohne Hinweis nichts).
+
+## Ohne Plan
+
+Ist kein gültiger Plan gespeichert (erster Start, Protokoll ohne gespeicherten Plan, geleerter
+Speicher, ungültiger gespeicherter Plan), zeigt die App nur die **Ladeansicht**:
+
+```text
+┌────────────────────────────────────────────┐
+│ Trainingsplan                              │
+│ Noch kein Plan geladen. Lade deinen Plan   │
+│ als Datei, z. B. aus der Dateien-App.      │
+│ [              Plan laden                ] │
+│ (Meldungszeile)                            │
+│ ▸ Protokoll sichern                        │
+└────────────────────────────────────────────┘
+```
+
+- Keine Woche, keine Einheiten, keine Übungen; keine Infokarten außer „Protokoll sichern“
+  (Sichern, sobald es Trainings gibt; Wiederherstellen – eine Sicherung mit Plan richtet das Gerät
+  in einem Schritt ein). Sicherheitsregeln stammen aus dem Plan und erscheinen mit ihm.
+- „Plan laden“ wie unter „Mein Plan“; danach erscheint sofort die Einheitenansicht.
+- Ist ein vorheriger Plan vorhanden (nur nach einem ungültigen gespeicherten Plan möglich), steht
+  zusätzlich „Vorherigen Plan wiederherstellen“ „Titel“ darunter.
+- Ohne Plan schreibt die App nichts ins Protokoll (auch keinen Startwert der Woche); vorhandene
+  Trainings bleiben unverändert.
+- Die App lädt keinen Plan aus dem Netz oder aus dem Repository.
 
 ## Übungskarte
 
@@ -144,7 +173,7 @@ Bedienelemente im Bereich sind mindestens 48 px hoch.
 | Zeit und Gewicht | Spanish Squat | Zeit (s), Gewicht (kg) |
 | Block | Sprungblock, Drehsprung, Shuttle-Sprint | keine (nur Power und Kommentar) |
 
-Welche Felder eine Übung hat, legt `plan.json` fest (`log.fields`). Pro Übung und Training gibt es
+Welche Felder eine Übung hat, legt der Plan fest (`log.fields`). Pro Übung und Training gibt es
 einen Eintrag. Wechselt das Gewicht innerhalb der Übung, wird das Arbeitsgewicht (meist das
 höchste) eingetragen, Details in den Kommentar. Wdh. = Wiederholungen pro Satz, bei einseitigen
 Übungen pro Seite und Satz; weichen die Sätze ab, der abgerundete Durchschnitt, Details in den
@@ -156,47 +185,100 @@ RPE-Skala.
 
 Über der Übungsliste (bleibt beim Scrollen sichtbar): ungültige Zahl; Speichern fehlgeschlagen;
 Protokoll aus neuerer App-Version bzw. Speicher nicht verfügbar (dann wird nichts gespeichert, der
-Plan funktioniert weiter); unlesbares Protokoll beiseitegelegt. Fehler beim Laden des Plans
-erscheinen unter den Infokarten.
+Plan funktioniert weiter); unlesbares Protokoll beiseitegelegt. Ist der gespeicherte Plan beim
+Start unlesbar oder besteht er die Prüfung nicht, erscheint die Ladeansicht mit einer Meldung, die
+den Grund nennt und bittet, einen korrigierten Plan zu laden; der gespeicherte Stand wird nicht
+gelöscht, sondern beiseitegelegt. Meldungen zu „Plan laden“ und „Vorherigen Plan wiederherstellen“ stehen in der Meldungszeile der
+Ladeansicht bzw. der Karte „Mein Plan“; bei geltendem Plan stehen sie zusätzlich in der Meldungszeile
+über der Übungsliste (die Karte ist meist zugeklappt). Dort verschwinden sie beim nächsten
+„Plan laden“ bzw. „Vorherigen Plan wiederherstellen“ (die Meldung wird ersetzt) und mit dem
+nächsten erfolgreichen Speichern im Protokoll.
+
+## Mein Plan
+
+Infokarte (nur mit Plan) zwischen „Plan & Progression“ und „Protokoll sichern“. Untertitel: Titel
+des Plans. Inhalt: Titel und Stand (`created`), „geladen am TT.MM.JJJJ“, Knöpfe, Meldungszeile.
+
+- **Plan laden** (auch in der Ladeansicht): Dateiauswahl des Systems (iPhone: Dateien-App, auch in
+  der Home-Bildschirm-App); Abbrechen ändert nichts. Die Datei wird nach
+  [docs/datenformate.md](docs/datenformate.md), A7 geprüft; Meldungen sprechen von „der Plandatei“.
+  Ungültig: Grund in der Meldungszeile, nichts ändert sich; ist die Datei eine Protokoll-Sicherung:
+  „Das ist eine Sicherung des Protokolls – bitte mit „Wiederherstellen“ einlesen.“
+- **Prüfung gegen das Protokoll** (vor jedem Laden, auch bei „Vorherigen Plan wiederherstellen“
+  und beim Übernehmen aus einer Sicherung, außer wenn noch kein Plan gespeichert ist): Gibt es
+  Einträge zu Übungen, die im neuen Plan weder als Übung noch unter `retiredExercises` stehen, oder
+  gibt es einen geltenden Plan und Trainings und der neue Plan hat einen anderen Titel, erscheint
+  eine Rückfrage: die betroffenen Übungen mit Namen (ohne geltenden Plan: ID) und Zahl der
+  Trainings bzw. „Anderer Plan: „neu“ statt „bisher“.“, dazu „Die Einträge bleiben gespeichert.“ –
+  „Abbrechen“ ändert nichts. Sonst wird ohne Rückfrage geladen.
+- **Laden:** Der Plan wird unverändert auf dem Gerät gespeichert und gilt sofort; ein bisher
+  geltender Plan wird als vorheriger Plan beiseitegelegt – genau eine Stufe. Meldung „Plan „Titel“
+  geladen.“ Danach: Woche wie unter „Woche und Phase“, Phase der Woche gewählt, gewählte Einheit
+  bleibt, wenn es sie gibt (sonst heutige bzw. nächste), kein Protokollbereich offen, Aufwärmen
+  offen; Kopf, Leisten, Karten und alle Infokarten (auch „Sicherheit zuerst“) zeigen den neuen
+  Plan. Protokolleinträge bleiben unverändert.
+- **Vorherigen Plan wiederherstellen** „Titel“ (nur sichtbar, wenn ein vorheriger Plan existiert):
+  tauscht geltenden und vorherigen Plan, ein zweites Antippen tauscht zurück. Meldung „Plan „Titel“
+  wiederhergestellt.“ Ein Zurück zu „kein Plan“ gibt es nicht.
+- Der Plan gilt offline und nach App-Updates unverändert weiter.
+- Kann nicht gespeichert werden: Der Plan gilt bis zum Schließen der App; Meldung „Plan nur bis zum
+  Schließen der App geladen – auf diesem Gerät kann gerade nichts gespeichert werden.“
 
 ## Protokoll sichern
 
-Infokarte mit Zahl der gespeicherten Trainings und Datum der letzten Sicherung; Untertitel
+Infokarte (auch in der Ladeansicht) mit Zahl der gespeicherten Trainings und Datum der letzten
+Sicherung, mit Plan mit dem Zusatz „mit Plan „Titel““; Untertitel
 „Sicherung empfohlen“, wenn es neuere Trainings gibt und die letzte Sicherung über 14 Tage
 zurückliegt (oder nie war).
 
-- **Sichern** (gesperrt ohne Trainings): Datei über den Teilen-Dialog, wo es den nicht gibt als
-  Download.
+- **Sichern** (gesperrt ohne Trainings und ohne Plan): Datei über den Teilen-Dialog, wo es
+  den nicht gibt als Download. Die Datei enthält den geltenden Plan unverändert; der vorherige Plan
+  kommt nicht hinein.
 - **Wiederherstellen** (gesperrt, wenn nicht gespeichert werden kann): Datei wählen, prüfen,
   pro Training zusammenführen; Ergebnis „x neu, y aktualisiert, z unverändert“ bzw. Fehlermeldung
   ohne Änderung. Die eingestellte Woche der Sicherung wird übernommen, wenn sie neuer ist als die
   auf dem Gerät eingestellte (oder dort noch keine eingestellt wurde) – dann „Woche N übernommen.“
   und die Phase der Woche ist gewählt.
+- **Plan in der Sicherung** (nach dem Zusammenführen der Trainings): keiner enthalten → nichts
+  (in der Ladeansicht bleibt sie); noch kein Plan gespeichert → ohne Rückfrage übernommen, danach
+  erscheint die Einheitenansicht (Gerätewechsel in einem Schritt); inhaltlich gleich dem geltenden
+  Plan → nichts; abweichend → Rückfrage „Plan aus der
+  Sicherung übernehmen?“ mit beiden Titeln und Ständen, bei Ja ersetzt wie unter „Mein Plan“.
+  Besteht der Plan der Datei die Prüfung nicht, werden die Trainings trotzdem übernommen, die
+  Meldung nennt den Grund. Die Ergebnismeldung ergänzt „Plan „Titel“ übernommen.“ bzw. „Plan
+  nicht übernommen.“ Sicherungen ohne Plan bleiben gültig.
 
 ## Mit KI optimieren
 
-Infokarte mit kurzer Erklärung, Eingabefeld „Zusätzliche Anweisungen (optional)“ (wird nicht
-gespeichert) und Knopf **Für KI kopieren**. Der Knopf legt das KI-Paket in die Zwischenablage:
-Anleitung ([plan-anleitung.md](plan-anleitung.md)), `plan.json`, alle Leistungsdaten und die
+Infokarte (nur mit Plan) mit kurzer Erklärung, Eingabefeld „Zusätzliche Anweisungen (optional)“
+(wird nicht gespeichert) und Knopf **Für KI kopieren**. Der Knopf legt das KI-Paket in die
+Zwischenablage: Anleitung ([plan-anleitung.md](plan-anleitung.md)), den geltenden Plan, alle
+Leistungsdaten und die
 Anweisungen (Aufbau: [docs/datenformate.md](docs/datenformate.md), Teil C). Meldung „Kopiert. Jetzt
 in einen KI-Chat einfügen und absenden.“ Ist die Zwischenablage nicht verfügbar, wird das Paket
 als Datei `ki-paket-JJJJ-MM-TT.md` wie eine Sicherung weitergegeben (Meldung mit Dateiname;
 „Abgebrochen.“, wenn der Teilen-Dialog abgebrochen wird). Konnte die Anleitung nicht geladen
 werden (erster Start offline), erscheint eine Meldung mit der Bitte, es mit Netz erneut zu
 versuchen. Der Knopf ist auch ohne Trainings nutzbar. Die KI antwortet mit Änderungen und einer
-neuen `plan.json`; diese kommt per Commit ins Repository – die App ändert den Plan nie selbst.
+vollständigen neuen Plandatei; die Erklärung in der Karte sagt, diese als `.json`-Datei (z. B. in
+der Dateien-App) zu speichern und unter „Mein Plan“ mit „Plan laden“ zu laden – die App ändert den
+Plan nie selbst.
 
 ## Plan ändern
 
-Der Plan wird nur in `plan.json` geändert (Regeln: [plan-anleitung.md](plan-anleitung.md)). Bei
-Netz zeigt die App beim nächsten Öffnen den neuen Plan, ohne App-Update; offline gilt der zuletzt
-geladene Stand. Leistungsdaten bleiben erhalten, solange die `id` einer Übung gleich bleibt.
+Ein Plan wird außerhalb der App als Datei geändert (Regeln: [plan-anleitung.md](plan-anleitung.md))
+und mit „Plan laden“ als Ganzes ersetzt. Leistungsdaten bleiben erhalten, solange die `id` einer
+Übung gleich bleibt; fehlt eine Übung mit Einträgen, fragt die App vorher nach (siehe „Mein Plan“).
+Im Repository liegt kein Plan; Plandateien bleiben beim Nutzer (für Agenten unter `daten/`, von
+Git ignoriert).
 
 ## Bewusst nicht enthalten
 
 Lauf- und Recovery-Tage, Verläufe und Diagramme über viele Wochen, automatische Lastvorschläge,
 Synchronisation zwischen Geräten, Pausen-Timer, Supersätze, Bearbeiten des Plans in der App,
-direkte Anbindung an einen KI-Dienst.
+Beispielplan in der App, Verwaltung mehrerer gespeicherter Pläne (es gibt nur den geltenden und
+einen vorherigen), Entfernen des Plans, Laden eines Plans per Adresse, direkte Anbindung an einen
+KI-Dienst.
 
 ## Offene Punkte
 

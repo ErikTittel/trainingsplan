@@ -3,14 +3,16 @@
 // Fachlogik steht in calendar.js, plan.js und log.js, der Speicherzugriff in log-storage.js,
 // die Darstellung in den ui-*.js-Modulen. Überblick: docs/architektur.md.
 
-import { loadPlan } from "./plan.js";
+import { compareWithLog, parsePlanFile, samePlan, validatePlan } from "./plan.js";
 import { clampWeek, initialWeek, isDeloadWeek, localDate, nextWorkout, phaseForWeek } from "./calendar.js";
 import {
   currentSession, emptyLog, ensureCurrentWeek, exportLog, lastEntry, markExported, mergeLog,
   parseImport, removeEntry, restoreEntry, setCurrentWeek, setEntry, validCurrentWeek, validateEntry
 } from "./log.js";
-import { loadLog, loadViewState, saveLog, saveViewState } from "./log-storage.js";
-import { describeWeek, phaseLabel, weekButtonLabels } from "./format.js";
+import { loadLog, loadPlans, loadViewState, savePlans, saveLog, saveViewState, setAsidePlan } from "./log-storage.js";
+import {
+  describePlanChange, describePlanLine, describeWeek, formatLoadedDate, phaseLabel, weekButtonLabels
+} from "./format.js";
 import {
   findCard, focusWeekButton, hideUndo, renderDayNavigation, renderLegend, renderPhaseNavigation,
   renderProgress, renderWeekControl, renderWorkout, setupWarmup, showUndo
@@ -21,23 +23,31 @@ import { renderPlanDetails, renderSafetyRules } from "./ui-info.js";
 import { deliverFile, renderBackup, setupBackup, showBackupResult } from "./ui-backup.js";
 import { aiPackageFilename, buildAiPackage, loadGuide } from "./ai-package.js";
 import { copyText, setupAiCopy, showAiResult } from "./ui-ai.js";
+import { askConfirm, renderPlanInfo, setupPlanLoad, showPlanMessage, showPlanMode } from "./ui-plan.js";
 
 // So lange wird nach dem Löschen „Rückgängig“ angeboten (Millisekunden)
 const UNDO_MS = 6000;
 // Verzögerung, bevor die Scrollposition gespeichert wird (Millisekunden)
 const SCROLL_SAVE_DELAY_MS = 300;
 
+// Titel in der Kopfzeile, solange kein Plan geladen ist
+const APP_NAME = "Trainingsplan";
+// Meldung, wenn der Plan nicht gespeichert werden konnte
+const PLAN_NOT_SAVED_TEXT = "Plan nur bis zum Schließen der App geladen – auf diesem Gerät kann gerade nichts gespeichert werden.";
+
 const elements = {
   title: document.querySelector("#plan-title"),
-  subtitle: document.querySelector("#plan-subtitle"),
   logMessage: document.querySelector("#log-message"),
   error: document.querySelector("#load-error")
 };
 
-// Zustand der App. Dauerhaft gespeichert wird das Protokoll (state.log); der Anzeigezustand
+// Zustand der App. Dauerhaft gespeichert werden das Protokoll (state.log) und der geladene Plan
+// (state.planRecord, state.previousRecord); der Anzeigezustand
 // (Einheit, Phase, offene Übung, Aufwärmen, Scrollposition) wird nur für denselben Tag gemerkt.
 const state = {
-  plan: null,            // Plan-Modell aus plan.js
+  plan: null,            // Plan-Modell aus plan.js (null = kein gültiger Plan geladen: Ladeansicht)
+  planRecord: null,      // geltender Plan als gespeicherter Eintrag { loadedAt, plan: Inhalt der Plandatei }
+  previousRecord: null,  // vorheriger Plan (gleiche Form) oder null
   workoutId: null,       // gewählte Einheit
   phaseId: null,         // gewählte Phase (für Vorgabe, Tempo, Ablauf)
   openExerciseId: null,  // Übung mit offenem Protokollbereich – höchstens eine
@@ -46,6 +56,8 @@ const state = {
   guide: null,           // Text von plan-anleitung.md für „Für KI kopieren“ (null = noch nicht geladen)
   logWritable: true,     // false, wenn das Protokoll nicht gespeichert werden darf/kann
   logBlockedText: "",    // Meldung, warum nicht gespeichert wird
+  logNotice: "",         // Meldung zum Protokoll beim Start (auch in der Ladeansicht gezeigt)
+  logStatus: "leer",     // Ergebnis von loadLog beim Start
   undoTimer: null        // läuft, solange „Rückgängig“ angeboten wird
 };
 
@@ -53,44 +65,33 @@ const state = {
 // Start
 // ---------------------------------------------------------------------------
 
-async function start() {
+function start() {
   try {
-    state.plan = await loadPlan();
-    const logStatus = openLog();
-
-    const { plan } = state;
-    // Erster Start nach dem Umstieg (oder leerer Speicher): Startwert aus dem Startdatum.
-    // Ein unlesbarer Stand wird dabei nicht überschrieben – das passiert erst bei einer Eingabe.
-    const weekAdded = ensureCurrentWeek(state.log, initialWeek(plan.startDate, plan.totalWeeks));
-    if (weekAdded && state.logWritable && logStatus !== "defekt") {
-      saveLog(state.log); // klappt das nicht, gilt der Startwert nur bis zum nächsten Start
-    }
-    elements.title.textContent = plan.title;
-    showWeek();
-    state.phaseId = phaseForWeek(plan.phases, currentWeek()).id;
-    state.workoutId = nextWorkout(plan.workouts).id;
-    const restored = restoreView();
-
-    showDayNavigation();
-    showPhaseNavigation();
+    state.logStatus = openLog();
     setupWarmup((open) => {
       state.warmupOpen = open;
       saveView();
     });
-    showWorkout();
-    renderSafetyRules(plan.safetyRules);
-    renderPlanDetails(plan);
     setupBackup({ onExport: exportBackup, onImport: importBackup });
-    renderBackup(state.log, state.logWritable);
     setupAiCopy({ onCopy: copyForAi });
+    setupPlanLoad({ onFile: loadPlanFile, onRestorePrevious: restorePreviousPlan });
     // Vorab laden, damit „Für KI kopieren“ ohne Warten in die Zwischenablage schreiben kann
     loadGuide().then((text) => { state.guide = text; }).catch(() => {});
-    if (restored) requestAnimationFrame(() => window.scrollTo(0, restored.scrollY));
     setupViewSaving();
+
+    const problem = openStoredPlan();
+    if (state.plan) {
+      const failure = tryShowPlan({ restore: true });
+      if (failure) {
+        setAsidePlan();
+        showEmptyView(failure);
+      }
+    } else {
+      showEmptyView(problem);
+    }
   } catch (error) {
     elements.error.hidden = false;
-    elements.error.textContent = `${error.message} Öffne die Seite über einen lokalen Webserver, damit der Browser plan.json laden kann.`;
-    elements.subtitle.textContent = "Trainingsplan momentan nicht verfügbar";
+    elements.error.textContent = error.message;
   }
 }
 
@@ -104,9 +105,97 @@ function openLog() {
     state.logWritable = false;
     state.logBlockedText = "Auf diesem Gerät kann gerade nichts gespeichert werden. Der Plan funktioniert weiter.";
   }
-  if (!state.logWritable) showLogMessage(state.logBlockedText);
-  if (status === "defekt") showLogMessage("Das gespeicherte Protokoll war unlesbar und wurde beiseitegelegt.");
+  state.logNotice = state.logBlockedText;
+  if (status === "defekt") state.logNotice = "Das gespeicherte Protokoll war unlesbar und wurde beiseitegelegt.";
+  showLogMessage(state.logNotice);
   return status;
+}
+
+// Liest den gespeicherten Plan. Ist er gültig, wird er zum geltenden Plan (state.plan). Ist er
+// unlesbar oder ungültig, wird er beiseitegelegt und die Ladeansicht erscheint; Ergebnis ist dann
+// die Meldung dafür (sonst leer).
+function openStoredPlan() {
+  const stored = loadPlans();
+  state.previousRecord = stored.previous;
+  if (stored.broken) {
+    return "Der gespeicherte Plan war unlesbar und wurde beiseitegelegt. Bitte lade einen korrigierten Plan.";
+  }
+  if (!stored.current) return "";
+  const result = validatePlan(stored.current.plan);
+  if (result.error) {
+    setAsidePlan();
+    return `Der gespeicherte Plan ist ungültig: ${result.error} Bitte lade einen korrigierten Plan.`;
+  }
+  state.plan = result.plan;
+  state.planRecord = stored.current;
+  return "";
+}
+
+// Zeigt den Plan; wirft das Zeichnen einen Fehler, fällt die App auf die Ladeansicht zurück
+// (state.plan = null). Ergebnis: leer bei Erfolg, sonst die Meldung für die Ladeansicht.
+function tryShowPlan(options) {
+  try {
+    showPlan(options);
+    return "";
+  } catch (error) {
+    state.plan = null;
+    state.planRecord = null;
+    return `Der Plan konnte nicht angezeigt werden (${error.message}). Bitte lade einen korrigierten Plan.`;
+  }
+}
+
+// Meldung zu „Plan laden“: in der Ladeansicht bzw. Karte „Mein Plan“ und – mit Plan – zusätzlich
+// in der Meldungszeile über den Übungen, damit sie auch bei zugeklappter Karte sichtbar ist.
+function announcePlan(text) {
+  showPlanMessage(text);
+  if (state.plan) showLogMessage(text || state.logNotice);
+}
+
+// Ladeansicht: kein Plan. Das Protokoll bleibt unangetastet (auch kein Startwert der Woche).
+function showEmptyView(message) {
+  elements.title.textContent = APP_NAME;
+  showPlanMode(false);
+  showPlanInfo();
+  showBackup();
+  // Ohne Plan wäre „Der Plan funktioniert weiter“ irreführend
+  const notice = state.logStatus === "nicht-verfuegbar"
+    ? "Auf diesem Gerät kann gerade nichts gespeichert werden."
+    : state.logNotice;
+  showPlanMessage([message, notice].filter(Boolean).join(" "));
+}
+
+// Einheitenansicht mit dem geltenden Plan. Gewählt sind die Phase der eingestellten Woche und die
+// bisher gewählte Einheit (gibt es sie nicht: die heutige bzw. nächste); kein Protokollbereich ist
+// offen, das Aufwärmen ist offen. Mit restore wird zusätzlich der Anzeigezustand desselben Tages
+// übernommen (nur beim Start).
+function showPlan({ restore = false } = {}) {
+  const { plan } = state;
+  // Noch keine eingestellte Woche: Startwert aus dem Startdatum. Ein unlesbarer Stand wird dabei
+  // nicht überschrieben – das passiert erst bei einer Eingabe.
+  const weekAdded = ensureCurrentWeek(state.log, initialWeek(plan.startDate, plan.totalWeeks));
+  if (weekAdded && state.logWritable && state.logStatus !== "defekt") {
+    saveLog(state.log); // klappt das nicht, gilt der Startwert nur bis zum nächsten Start
+  }
+  elements.title.textContent = plan.title;
+  state.phaseId = phaseForWeek(plan.phases, currentWeek()).id;
+  if (!plan.workouts.some((workout) => workout.id === state.workoutId)) {
+    state.workoutId = nextWorkout(plan.workouts).id;
+  }
+  state.openExerciseId = null;
+  state.warmupOpen = true;
+  const restored = restore ? restoreView() : null;
+
+  showPlanMode(true);
+  showWeek();
+  showDayNavigation();
+  showPhaseNavigation();
+  showWorkout();
+  renderSafetyRules(plan.safetyRules);
+  renderPlanDetails(plan);
+  showPlanInfo();
+  showBackup();
+  if (restored) requestAnimationFrame(() => window.scrollTo(0, restored.scrollY));
+  else saveView();
 }
 
 // ---------------------------------------------------------------------------
@@ -306,6 +395,10 @@ function focusToggle(exercise) {
   if (toggle) toggle.focus({ preventScroll: true });
 }
 
+function showBackup() {
+  renderBackup(state.log, state.logWritable, state.plan ? state.plan.title : null);
+}
+
 // Zeigt eine Meldung über der Übungsliste. Leerer Text blendet sie aus.
 function showLogMessage(text) {
   elements.logMessage.textContent = text;
@@ -363,7 +456,7 @@ function ensureWritable() {
 function commitLog() {
   if (saveLog(state.log)) {
     showLogMessage("");
-    renderBackup(state.log, state.logWritable);
+    showBackup();
     return true;
   }
   state.log = loadLog().log;
@@ -428,18 +521,107 @@ function cancelUndo() {
 }
 
 // ---------------------------------------------------------------------------
+// Plan laden
+// ---------------------------------------------------------------------------
+
+// Infokarte „Mein Plan“ und „Vorherigen Plan wiederherstellen“ (auch in der Ladeansicht).
+function showPlanInfo() {
+  const previous = state.previousRecord;
+  const raw = state.planRecord?.plan;
+  renderPlanInfo({
+    title: state.plan ? state.plan.title : null,
+    created: typeof raw?.created === "string" ? raw.created : "",
+    loadedOn: formatLoadedDate(state.planRecord?.loadedAt),
+    previousTitle: previous ? (typeof previous.plan.title === "string" ? previous.plan.title : "") : null
+  });
+}
+
+// „Plan laden“: Datei lesen, prüfen, laden. Ungültig: Grund in der Meldungszeile, nichts ändert sich.
+async function loadPlanFile(file) {
+  announcePlan("");
+  let text;
+  try {
+    text = await file.text();
+  } catch (error) {
+    announcePlan("Die Datei konnte nicht gelesen werden.");
+    return;
+  }
+  const parsed = parsePlanFile(text);
+  if (parsed.error) {
+    announcePlan(state.plan ? `${parsed.error} Der geltende Plan ist unverändert.` : parsed.error);
+    return;
+  }
+  const result = replacePlan(parsed.raw, parsed.plan);
+  if (result && result.saved !== null) {
+    announcePlan(result.saved ? `Plan „${state.plan.title}“ geladen.` : PLAN_NOT_SAVED_TEXT);
+  }
+}
+
+// „Vorherigen Plan wiederherstellen“: tauscht geltenden und vorherigen Plan.
+function restorePreviousPlan() {
+  const record = state.previousRecord;
+  if (!record) return;
+  const result = validatePlan(record.plan);
+  if (result.error) {
+    announcePlan(`Der vorherige Plan ist ungültig: ${result.error}`);
+    return;
+  }
+  if (!confirmPlanChange(result.plan)) return;
+  const saved = putPlanIntoEffect(result.plan, record, state.planRecord);
+  if (saved !== null) {
+    announcePlan(saved ? `Plan „${state.plan.title}“ wiederhergestellt.` : PLAN_NOT_SAVED_TEXT);
+  }
+}
+
+// Rückfrage, wenn der neue Plan nicht zum Protokoll passt (fehlende Übungen mit Einträgen, anderer
+// Titel). Ergebnis: true = weitermachen.
+function confirmPlanChange(plan) {
+  const conflicts = compareWithLog(plan, state.plan, state.log);
+  return !conflicts || askConfirm(describePlanChange(conflicts));
+}
+
+// Lädt einen geprüften Plan als neuen geltenden Plan; der bisherige wird zum vorherigen (ohne
+// geltenden Plan bleibt ein vorhandener vorheriger erhalten). check = false: ohne Rückfrage.
+// Ergebnis: null (abgebrochen) oder { saved } – saved = false, wenn er nur bis zum Schließen gilt,
+// null, wenn der Plan nicht angezeigt werden konnte (dann steht die Ladeansicht mit Meldung da).
+function replacePlan(raw, plan, { check = true } = {}) {
+  if (check && !confirmPlanChange(plan)) return null;
+  const record = { loadedAt: new Date().toISOString(), plan: raw };
+  return { saved: putPlanIntoEffect(plan, record, state.planRecord ?? state.previousRecord) };
+}
+
+// Speichert geltenden und vorherigen Plan und zeigt sofort alles mit dem neuen Plan.
+// Ergebnis: true, wenn gespeichert werden konnte. Sonst gilt der Plan nur bis zum Schließen; der
+// gespeicherte Stand bleibt unverändert. null: Anzeige scheiterte, Rückfall auf die Ladeansicht.
+function putPlanIntoEffect(plan, current, previous) {
+  cancelUndo();
+  const saved = savePlans({ current, previous });
+  state.plan = plan;
+  state.planRecord = current;
+  state.previousRecord = previous;
+  const failure = tryShowPlan();
+  if (failure) {
+    // Beiseitelegen nur, wenn der neue Plan wirklich gespeichert wurde; sonst bleibt der alte Stand.
+    if (saved) setAsidePlan();
+    showEmptyView(failure);
+    return null;
+  }
+  return saved;
+}
+
+// ---------------------------------------------------------------------------
 // Sichern und Wiederherstellen
 // ---------------------------------------------------------------------------
 
 async function exportBackup() {
-  const { filename, text } = exportLog(state.log);
+  const { filename, text } = exportLog(state.log, state.planRecord?.plan ?? null);
   if (await deliverFile(filename, text) === "aborted") {
     showBackupResult("Sicherung abgebrochen.");
     return;
   }
   markExported(state.log);
   if (state.logWritable) saveLog(state.log);
-  renderBackup(state.log, state.logWritable);
+  showBackup();
   showBackupResult(`Sicherung „${filename}“ erstellt.`);
 }
 
@@ -465,16 +647,46 @@ async function importBackup(file) {
     return;
   }
   let weekText = "";
-  if (result.weekTaken !== null) {
-    // Die Woche aus der Sicherung gilt jetzt – samt ihrer Phase.
-    state.phaseId = phaseForWeek(state.plan.phases, currentWeek()).id;
-    showWeek();
-    showPhaseNavigation();
-    weekText = ` Woche ${currentWeek()} übernommen.`;
+  if (state.plan) {
+    if (result.weekTaken !== null) {
+      // Die Woche aus der Sicherung gilt jetzt – samt ihrer Phase.
+      state.phaseId = phaseForWeek(state.plan.phases, currentWeek()).id;
+      showWeek();
+      showPhaseNavigation();
+      weekText = ` Woche ${currentWeek()} übernommen.`;
+    }
+    showWorkout();
+    saveView();
+  } else if (result.weekTaken !== null) {
+    weekText = ` Woche ${result.weekTaken} übernommen.`;
   }
-  showWorkout();
-  saveView();
-  showBackupResult(`Wiederhergestellt: ${result.added} neu, ${result.updated} aktualisiert, ${result.unchanged} unverändert.${weekText}`);
+  const planText = restoreBackupPlan(parsed.doc.plan);
+  showBackupResult(`Wiederhergestellt: ${result.added} neu, ${result.updated} aktualisiert, ${result.unchanged} unverändert.${weekText}${planText}`);
+}
+
+// Der Plan aus einer Sicherung (nach dem Zusammenführen der Trainings). Ergebnis: Text für die
+// Ergebnismeldung (mit führendem Leerzeichen) oder leer.
+function restoreBackupPlan(raw) {
+  if (raw === undefined || raw === null) return "";
+  const result = validatePlan(raw);
+  if (result.error) return ` Plan nicht übernommen. ${result.error}`;
+  if (state.plan) {
+    if (samePlan(state.planRecord.plan, raw)) return "";
+    const question = [
+      "Plan aus der Sicherung übernehmen?",
+      "",
+      `Auf diesem Gerät: ${describePlanLine(state.planRecord.plan)}`,
+      `In der Sicherung: ${describePlanLine(raw)}`
+    ].join("\n");
+    if (!askConfirm(question)) return " Plan nicht übernommen.";
+  }
+  // Ohne gespeicherten Plan (Ladeansicht) ohne Rückfrage übernehmen
+  const loaded = replacePlan(raw, result.plan, { check: Boolean(state.plan) });
+  if (!loaded) return " Plan nicht übernommen.";
+  if (loaded.saved === null) return " Plan nicht übernommen.";
+  return loaded.saved
+    ? ` Plan „${state.plan.title}“ übernommen.`
+    : ` Plan „${state.plan.title}“ übernommen. ${PLAN_NOT_SAVED_TEXT}`;
 }
 
 // ---------------------------------------------------------------------------

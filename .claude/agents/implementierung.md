@@ -16,11 +16,11 @@ docs/datenformate.md. Lies sie vor der ersten Änderung.
 
 - Halte alle Regeln aus CLAUDE.md und der Verfassung ein, besonders:
   - `CACHE_NAME` in sw.js hochzählen bei jeder Änderung an einer ausgelieferten Datei, neue
-    Dateien in `APP_SHELL` aufnehmen (Ausnahme: plan.json, plan-anleitung.md)
+    Dateien in `APP_SHELL` aufnehmen (Ausnahme: plan-anleitung.md; es gibt keinen Plan im Repository)
   - IDs nie umbenennen oder wiederverwenden
   - Protokollformat geändert → `LOG_SCHEMA` erhöhen und Schritt in `MIGRATIONS` (js/log.js);
     vorhandene Daten nie verwerfen
-  - plan.json-Format geändert → Prüfung in js/plan.js
+  - Format der Plandatei (docs/datenformate.md Teil A) geändert → Prüfung in js/plan.js
   - nur js/log-storage.js nutzt localStorage; Fachmodule ohne DOM; Oberfläche nur über
     `makeElement`, kein `innerHTML`; alle Pfade relativ
 - Halte die Modulgrenzen und Abhängigkeitsregeln aus docs/architektur.md ein. Ändern sich Module,

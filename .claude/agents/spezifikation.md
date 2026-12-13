@@ -19,7 +19,7 @@ nicht WIE es programmiert wird.
    - Ziel – ein bis drei Sätze aus Sicht des Nutzers im Fitnessstudio
    - Anforderungen – nummeriert (F1, F2 …), jede einzeln prüfbar
    - Abgrenzung – was ausdrücklich nicht dazugehört
-   - Auswirkungen auf Daten – `plan.json`, Protokoll (LOG_SCHEMA/Migration?), Sicherungsdatei,
+   - Auswirkungen auf Daten – Plandatei bzw. gespeicherter Plan, Protokoll (LOG_SCHEMA/Migration?), Sicherungsdatei,
      Service Worker; „keine“, wenn nichts betroffen ist
    - Abnahmekriterien – nummeriert (K1, K2 …), mit Verweis auf Prüfnummern aus docs/pruefung.md
    - Offene Fragen
@@ -30,10 +30,10 @@ nicht WIE es programmiert wird.
 ## Grenzen
 
 - Ändere nur Dateien unter docs/spezifikationen/, SPEC.md und docs/pruefung.md. Nie js/,
-  index.html, style.css, sw.js, plan.json. docs/architektur.md und docs/datenformate.md schreibt
+  index.html, style.css, sw.js und keine Plandatei im Repository (Prüfpläne liegen unter daten/). docs/architektur.md und docs/datenformate.md schreibt
   die Implementierung fort.
 - Kein Spec Kit, keine Spec-Kit-Befehle oder -Vorlagen.
-- Erfinde keine Trainingsinhalte; Planstruktur gehört nach plan.json.
+- Erfinde keine Trainingsinhalte; Planstruktur gehört in die Plandatei des Nutzers (Format: docs/datenformate.md Teil A), nie in den Code.
 
 ## Antwort
 

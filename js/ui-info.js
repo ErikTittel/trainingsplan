@@ -20,7 +20,7 @@ export function renderSafetyRules(rules) {
 
 // Vollständiger übergreifender Plan (Lesefassung): Grundidee, Annahmen, Wochenverteilung, Phasen,
 // Progression, Ampelregel, verpasste Einheiten, Kennzahlen. Freiwillige Teile fehlen ganz, wenn
-// sie nicht in plan.json stehen.
+// sie nicht im Plan stehen.
 export function renderPlanDetails(plan) {
   // Bedienhinweis (kein Trainingsinhalt): Die Woche zählt nicht der Kalender, sondern der Nutzer.
   const weekHint = makeElement("p", "", "Die Woche zählst du selbst weiter („+“ oben neben der Woche), sobald du für die nächste bereit bist. Die Phase folgt der Woche.");

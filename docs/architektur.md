@@ -7,10 +7,12 @@ Oberfläche und Verhalten: [SPEC.md](../SPEC.md).
 ## Überblick
 
 Eine statische Seite ohne Build: Der Browser lädt `index.html`, `style.css` und die
-JavaScript-Module unter `js/` direkt (ES-Module, `<script type="module">`). Inhalte kommen aus
-`plan.json`, das Protokoll liegt im `localStorage`. Ein Service Worker (`sw.js`) hält alle
-App-Dateien für den Offline-Betrieb vor. `plan-anleitung.md` (Regeln zum Bearbeiten des Plans)
-liest die App nur für „Für KI kopieren“.
+JavaScript-Module unter `js/` direkt (ES-Module, `<script type="module">`). Die App bringt keinen
+Plan mit: Der Nutzer lädt seine Plandatei mit „Plan laden“ (Dateiauswahl), `plan.js` prüft sie, und
+`log-storage.js` speichert sie unverändert im `localStorage` – ebenso wie das Protokoll. Ohne
+gespeicherten Plan zeigt die App nur die Ladeansicht. Ein Service Worker (`sw.js`) hält alle
+App-Dateien für den Offline-Betrieb vor (den Plan nicht: er liegt im Gerät). `plan-anleitung.md`
+(Regeln zum Bearbeiten des Plans) liest die App nur für „Für KI kopieren“.
 
 ```text
 index.html ── js/app.js  (Einstieg + Steuerung: Zustand, Aktionen)
@@ -18,11 +20,12 @@ index.html ── js/app.js  (Einstieg + Steuerung: Zustand, Aktionen)
      ┌───────────┼──────────────────────────────┐
      ▼           ▼                              ▼
  Oberfläche   Fachlogik (ohne DOM)                    Speicher
- ui-workout   plan.js        ◄── plan.json            log-storage.js ◄─► localStorage
+ ui-workout   plan.js        ◄── Plandatei            log-storage.js ◄─► localStorage
  ui-exercise  calendar.js
  ui-log-panel log.js
  ui-info      format.js
  ui-backup    ai-package.js  ◄── plan-anleitung.md
+ ui-plan
  ui-ai
  dom.js
 ```
@@ -31,19 +34,20 @@ index.html ── js/app.js  (Einstieg + Steuerung: Zustand, Aktionen)
 
 | Datei | Aufgabe | darf benutzen |
 |---|---|---|
-| `js/app.js` | Einstieg: Service Worker registrieren, Plan und Protokoll laden, Bildschirm wachhalten (Wake Lock). Hält den **Zustand** und die **Aktionen** (Woche weiter/zurück, Tag/Phase wählen, Protokollbereich öffnen, „Weiter“, Eintrag speichern/löschen/rückgängig, sichern, wiederherstellen, für KI kopieren, Anzeigezustand merken) und stößt das Neuzeichnen an. | alle |
-| `js/plan.js` | `plan.json` laden, prüfen, zum Plan-Modell aufbereiten (Phasenwerte immer als Objekt, Einheiten nach Wochentag sortiert, Übungsnummern aus der Reihenfolge, `totalWeeks`, `retiredExercises`, unveränderter Inhalt als `source`) | calendar, log |
+| `js/app.js` | Einstieg: Service Worker registrieren, gespeicherten Plan und Protokoll laden (ohne gültigen Plan: Ladeansicht), Bildschirm wachhalten (Wake Lock). Hält den **Zustand** und die **Aktionen** (Plan laden, vorherigen Plan wiederherstellen, Woche weiter/zurück, Tag/Phase wählen, Protokollbereich öffnen, „Weiter“, Eintrag speichern/löschen/rückgängig, sichern, wiederherstellen samt Plan aus der Sicherung, für KI kopieren, Anzeigezustand merken) und stößt das Neuzeichnen an. | alle |
+| `js/plan.js` | Plandatei prüfen (`parsePlanFile`, `validatePlan`) und zum Plan-Modell aufbereiten (Phasenwerte immer als Objekt, Einheiten nach Wochentag sortiert, Übungsnummern aus der Reihenfolge, `totalWeeks`, `retiredExercises`, unveränderter Inhalt als `source`); Plan mit dem Protokoll vergleichen (`compareWithLog`: fehlende Übungen mit Einträgen, anderer Titel); Inhalte vergleichen (`samePlan`) | calendar, log |
 | `js/calendar.js` | Datum, Wochentage, Woche begrenzen (`clampWeek`), Startwert der Woche aus `startDate` (`initialWeek`), Phase und Entlastungswoche einer Woche, Trainingstag von heute/als Nächstes | – |
 | `js/log.js` | Protokoll-Regeln: Format, Grenzwerte, Prüfung, eingestellte Woche (`currentWeek`: prüfen, Startwert, setzen), Einträge setzen/löschen/wiederherstellen, jüngster Eintrag, Migration, Import/Zusammenführen (inkl. Woche) | calendar |
-| `js/log-storage.js` | einzige Stelle mit `localStorage`: Protokoll laden (inkl. Migration, Beiseitelegen defekter Stände) und speichern; Anzeigezustand laden/speichern | log |
-| `js/ai-package.js` | KI-Paket: `plan-anleitung.md` laden (`loadGuide`), Text aus Anleitung, `plan.json`, Protokoll und Anweisungen bauen (`buildAiPackage`), Dateiname | – |
-| `js/format.js` | Anzeigetexte: Tempo, Kürzel, Zahlen, Einträge (Wdh. zuerst), Sollwert der Wdh. aus der Vorgabe (`repsTarget`), Woche/Phase, Power-Symbole | calendar, log |
+| `js/log-storage.js` | einzige Stelle mit `localStorage`: Protokoll laden (inkl. Migration, Beiseitelegen defekter Stände) und speichern; geltenden und vorherigen Plan laden/speichern (`loadPlans`, `savePlans`, `setAsidePlan`); Anzeigezustand laden/speichern | log |
+| `js/ai-package.js` | KI-Paket: `plan-anleitung.md` laden (`loadGuide`), Text aus Anleitung, geltendem Plan, Protokoll und Anweisungen bauen (`buildAiPackage`), Dateiname | – |
+| `js/format.js` | Anzeigetexte: Tempo, Kürzel, Zahlen, Einträge (Wdh. zuerst), Sollwert der Wdh. aus der Vorgabe (`repsTarget`), Woche/Phase, Power-Symbole, Rückfragetext zum Planwechsel (`describePlanChange`), Planzeile (`describePlanLine`), Ladedatum (`formatLoadedDate`) | calendar, log |
 | `js/dom.js` | `makeElement`, `makeButton` | – |
 | `js/ui-workout.js` | Wochensteuerung im Kopf („Woche N von 12“, „−“/„+“, Phase darunter), Tag- und Phasenknöpfe, Kopf der Einheit, Aufwärmliste, Übungsliste mit Fortschritt („x / y“, nächste Übung), Power-Legende, Rückgängig-Leiste | dom, calendar, format |
 | `js/ui-exercise.js` | Übungskarte (inkl. einklappbarem Hinweis), Protokoll-Zusammenfassung, erledigt-Zustand, Speicher-Bestätigung | dom, format, ui-log-panel |
 | `js/ui-log-panel.js` | Protokollbereich: „Letztes Mal“, Zahlen-Stepper (Wdh. zuerst, Beschriftung mit Soll/Ist), Power-Knöpfe, Kommentar, Status, „Weiter →“ | dom, log, format |
 | `js/ui-info.js` | „Sicherheit zuerst“, „Plan & Progression“ (vollständiger übergreifender Plan: Grundidee, Wochenverteilung, Phasen, Progression, Ampelregel, Kennzahlen …) | dom |
-| `js/ui-backup.js` | „Protokoll sichern“: Stand, Datei teilen/herunterladen (`deliverFile`, auch für das KI-Paket), Datei wählen | – |
+| `js/ui-backup.js` | „Protokoll sichern“ (auch in der Ladeansicht): Stand, Datei teilen/herunterladen (`deliverFile`, auch für das KI-Paket), Datei wählen | – |
+| `js/ui-plan.js` | Ladeansicht (ohne Plan), Infokarte „Mein Plan“, Dateiauswahl „Plan laden“, Meldungszeilen, Rückfrage (`askConfirm`), Umschalten zwischen Ladeansicht und Einheitenansicht (`showPlanMode`: alles mit `data-plan-only` erscheint nur mit Plan) | – |
 | `js/ui-ai.js` | „Mit KI optimieren“: Eingabefeld für Anweisungen, Knopf „Für KI kopieren“, Zwischenablage (`copyText`), Ergebnis | – |
 
 **Abhängigkeitsregeln**
@@ -55,7 +59,7 @@ index.html ── js/app.js  (Einstieg + Steuerung: Zustand, Aktionen)
   (`onSelect`, `save`, `remove` …) von `app.js`. Jedes `ui-*`-Modul kennt nur seine eigenen
   Element-IDs aus `index.html`.
 - Keine Trainingsinhalte und keine Planstruktur im Code: Phasen, Wochen, Entlastungswochen und
-  Trainingstage kommen aus `plan.json`.
+  Trainingstage kommen aus dem geladenen Plan (Plandatei des Nutzers).
 
 ## Zustand und Ablauf
 
@@ -63,12 +67,13 @@ index.html ── js/app.js  (Einstieg + Steuerung: Zustand, Aktionen)
 
 | Feld | Bedeutung | gespeichert? |
 |---|---|---|
-| `plan` | Plan-Modell aus `plan.js` | nein (kommt aus `plan.json`) |
+| `plan` | Plan-Modell aus `plan.js`; `null` = kein gültiger Plan (Ladeansicht) | nein (wird beim Start aus `planRecord` aufbereitet) |
+| `planRecord`, `previousRecord` | geltender und vorheriger Plan als gespeicherte Einträge `{ loadedAt, plan }` (`plan` = Inhalt der Plandatei) | ja, `trainingsplan.plan` bzw. `.previous` |
 | `workoutId`, `phaseId` | gewählte Einheit und Phase; Start: heutiger/nächster Trainingstag, Phase der eingestellten Woche; jeder Wochenwechsel wählt die Phase der neuen Woche | für denselben Tag¹ |
 | `openExerciseId` | Übung mit offenem Protokollbereich (höchstens eine; Einheitenwechsel schließt) | für denselben Tag¹ |
 | `warmupOpen` | Aufwärmblock offen (Einheitenwechsel öffnet) | für denselben Tag¹ |
 | `guide` | Text von `plan-anleitung.md` (vorab geladen; `null` = noch nicht) | nein |
-| `log`, `logWritable`, `logBlockedText` | Protokoll (samt eingestellter Woche `log.currentWeek`, gelesen über `currentWeek()`) und ob gespeichert werden darf | `log` ja |
+| `log`, `logWritable`, `logBlockedText`, `logNotice`, `logStatus` | Protokoll (samt eingestellter Woche `log.currentWeek`, gelesen über `currentWeek()`), ob gespeichert werden darf, Meldung beim Start (auch in der Ladeansicht gezeigt) und Ergebnis von `loadLog` | `log` ja |
 | `undoTimer` | läuft, solange nach dem Löschen „Rückgängig“ angeboten wird | nein |
 
 ¹ Anzeigezustand unter `trainingsplan.view` (samt Scrollposition), siehe
@@ -86,15 +91,24 @@ speichert bei Protokolländerungen sofort (`commitLog`) → zeichnet neu. Zwei A
 Schlägt Speichern fehl, lädt `commitLog` den gespeicherten Stand neu und zeigt eine Meldung in
 `#log-message`.
 
+**Plan laden:** `loadPlanFile` liest die Datei, `parsePlanFile` prüft sie, `confirmPlanChange` fragt
+nach, wenn der Plan nicht zum Protokoll passt (`compareWithLog`), `putPlanIntoEffect` speichert
+geltenden und vorherigen Plan (`savePlans`; scheitert das, gilt der Plan nur im Speicher der laufenden
+App, der gespeicherte Stand bleibt) und `showPlan()` zeichnet alles neu – ohne Neuladen und ohne
+Protokolleinträge anzufassen. Beim Start prüft `openStoredPlan` den gespeicherten Plan erneut;
+ist er ungültig, legt `setAsidePlan` ihn beiseite und `showEmptyView()` zeigt die Ladeansicht, in der
+nichts ins Protokoll geschrieben wird (auch kein Startwert der Woche; der steht in `showPlan()`).
+
 ## Service Worker und Updates
 
 `sw.js` liefert cache-first aus `APP_SHELL` aus. **Jede Änderung an einer ausgelieferten Datei
-erfordert ein Hochzählen von `CACHE_NAME`**, neue Dateien kommen in `APP_SHELL`. Ausnahme: die
-Inhalte in `NETWORK_FIRST` (`plan.json`, `plan-anleitung.md`) holt der Service Worker bei Netz
-immer frisch (höchstens `NETWORK_TIMEOUT_MS` = 4 s Wartezeit, sonst und offline aus dem Cache) –
-Planänderungen brauchen deshalb kein Hochzählen. Ändert sich das **Format** von `plan.json`, ändert
-sich auch Code, und `CACHE_NAME` muss hoch. Der Cache enthält
-nur App-Dateien; das Protokoll im `localStorage` bleibt bei Updates unberührt. `sw.js` muss im
+erfordert ein Hochzählen von `CACHE_NAME`**, neue Dateien kommen in `APP_SHELL`. Ausnahme:
+`plan-anleitung.md` (`NETWORK_FIRST`) holt der Service Worker bei Netz immer frisch (höchstens
+`NETWORK_TIMEOUT_MS` = 4 s Wartezeit, sonst und offline aus dem Cache) – eine Änderung daran braucht
+kein Hochzählen. Einen Plan liefert der Service Worker nicht aus: Er liegt als geladene Datei im
+`localStorage`, nicht im Cache, und ist von Updates unberührt. Ändert sich das **Format** der
+Plandatei, ändert sich auch Code, und `CACHE_NAME` muss hoch. Der Cache enthält
+nur App-Dateien; Protokoll und Plan im `localStorage` bleiben bei Updates unberührt. `sw.js` muss im
 Wurzelverzeichnis liegen (Geltungsbereich `./`).
 
 ## Konventionen
@@ -111,14 +125,14 @@ Wurzelverzeichnis liegen (Geltungsbereich `./`).
 
 | Vorhaben | Änderungen |
 |---|---|
-| Übung hinzufügen, entfernen, ändern, verschieben; Aufwärmen ändern | nur `plan.json` nach [plan-anleitung.md](../plan-anleitung.md) (neue `id` für neue Übungen, entfernte in `retiredExercises`); kein `CACHE_NAME` |
-| Phasen oder Wochen ändern, anderer Trainingstag | nur `plan.json` (Phasen in `periodization.phases`, Tag in `workouts[].day`); Phasen-`id`s nicht umbenennen; kein `CACHE_NAME`. Die eingestellte Woche des Nutzers bleibt; liegt sie hinter dem Planende, gilt die letzte Woche |
-| Plan mit KI optimieren | In der App „Für KI kopieren“ und in einen KI-Chat einfügen – oder Sicherungsdatei nach `daten/` (ignoriert von Git) legen und einen Agenten im Repository mit [plan-anleitung.md](../plan-anleitung.md) arbeiten lassen. Ergebnis: neue `plan.json` per Commit |
+| Übung hinzufügen, entfernen, ändern, verschieben; Aufwärmen ändern | nur die Plandatei (Kopie unter `daten/`) nach [plan-anleitung.md](../plan-anleitung.md) (neue `id` für neue Übungen, entfernte in `retiredExercises`), dann in der App „Plan laden“; kein Commit, kein `CACHE_NAME` |
+| Phasen oder Wochen ändern, anderer Trainingstag | nur die Plandatei (Phasen in `periodization.phases`, Tag in `workouts[].day`); Phasen-`id`s nicht umbenennen; dann „Plan laden“. Die eingestellte Woche des Nutzers bleibt; liegt sie hinter dem Planende, gilt die letzte Woche |
+| Plan mit KI optimieren | In der App „Für KI kopieren“ und in einen KI-Chat einfügen – oder Sicherungsdatei bzw. Plandatei nach `daten/` (ignoriert von Git) legen und einen Agenten im Repository mit [plan-anleitung.md](../plan-anleitung.md) arbeiten lassen. Ergebnis: neue Plandatei unter `daten/` (nie im Repository), die der Nutzer mit „Plan laden“ lädt |
 | Bearbeitungsregeln oder Auftrag an die KI ändern | nur `plan-anleitung.md` |
-| Neues Feld in `plan.json` | Prüfung und Aufbereitung in `plan.js`, Anzeige im passenden `ui-*.js`, [datenformate.md](datenformate.md) Teil A – alles im selben Commit |
+| Neues Feld in der Plandatei | Prüfung und Aufbereitung in `plan.js`, Anzeige im passenden `ui-*.js`, [datenformate.md](datenformate.md) Teil A – alles im selben Commit |
 | Neuer Erfassungswert (z. B. Distanz) | `LOG_FIELDS`, `LIMITS`, `validateEntry` in `log.js`; Stepper in `ui-log-panel.js`; `formatEntry` in `format.js`; ggf. `LOG_SCHEMA` + Migration; Legende; Doku |
 | Protokollformat ändern | `LOG_SCHEMA` erhöhen und Schritt in `MIGRATIONS` ergänzen; [datenformate.md](datenformate.md) B6 |
-| Anderer Speicher (z. B. IndexedDB) | nur `log-storage.js` (gleiche Funktionen `loadLog`, `saveLog`) |
+| Anderer Speicher (z. B. IndexedDB) | nur `log-storage.js` (gleiche Funktionen `loadLog`, `saveLog`, `loadPlans`, `savePlans`, `setAsidePlan`) |
 | Neue Infokarte | Gerüst in `index.html`, Darstellung in `ui-info.js` (oder neues `ui-*.js`), Aufruf in `app.js` |
 | Neue Ansicht (z. B. Verlauf) | neues `ui-*.js`; Auswertung als reine Funktion in `log.js`; nicht in die Übungskarte ([SPEC.md](../SPEC.md)) |
 | Neue Datei | in `APP_SHELL` aufnehmen, `CACHE_NAME` hochzählen |

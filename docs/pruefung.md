@@ -9,10 +9,17 @@ welche Abschnitte nötig sind, steht jeweils dabei.
 python -m http.server 8000
 ```
 
-`http://localhost:8000` öffnen (nicht über `file://` – dort scheitern `fetch("plan.json")` und
-die Module). DevTools → Application → Service Workers → „Update on reload“, sonst liefert der
+`http://localhost:8000` öffnen (nicht über `file://` – dort scheitern die Module).
+DevTools → Application → Service Workers → „Update on reload“, sonst liefert der
 Service Worker den alten Stand aus dem Cache. Protokoll ansehen/leeren: DevTools → Application →
-Local Storage → `trainingsplan.log.v1`.
+Local Storage → `trainingsplan.log.v1`. Gespeicherten Plan ansehen/entfernen: ebenfalls im Local
+Storage (Schlüssel: [datenformate.md](datenformate.md), B1). „Protokoll leeren“ heißt unten: nur
+`trainingsplan.log.v1` löschen, der Plan bleibt; „Speicher leeren“: alle Schlüssel.
+
+**Prüfplan:** Die App bringt keinen Plan mit, und im Repository liegt keiner. Für die Abschnitte
+A und B zuerst mit „Plan laden“ den Prüfplan `daten/plan.json` laden (von Git ignoriert;
+Übungsnamen und die Referenz für B2 beziehen sich auf ihn). Testpläne für A7, A8, B19 und Abschnitt E als
+Kopien davon unter `daten/` anlegen und nur dort ändern; Plandateien kommen nie ins Repository.
 
 Ein „früheres Training“ ohne Warten: Einträge erfassen, dann im Local Storage bei dem Training
 `date` und `id` auf einen früheren Tag und `updatedAt` auf einen Zeitpunkt vor mehr als 6
@@ -29,15 +36,15 @@ Stunden setzen, neu laden.
 | A4a | Aufwärmen | „Aufwärmen · N Min“, nummerierte Schritte mit Unterpunkten, offen beim Laden und nach Einheitenwechsel, zuklappbar |
 | A5 | Wochensteuerung: „−“/„+“ im Kopf, u. a. über die Phasengrenzen 4↔5 und 8↔9; vorher eine andere Phase in der Leiste wählen | „Woche N von 12“, darunter „Phase N“ (+ „Entlastungswoche“); jeder Wechsel wählt die Phase der neuen Woche, offene Übung bleibt; in Woche 1 ist „−“, in Woche 12 „+“ deaktiviert; Neuladen und Folgetag (Systemdatum) behalten die Woche; vorgewählt sind heutiger bzw. nächster Trainingstag und die Phase der Woche; 320 px: Knöpfe 44 × 44 px, kein Querscrollen |
 | A6 | „Sicherheit zuerst“ und „Plan & Progression“ öffnen | vollständig, aufklappbar; „Plan & Progression“ zeigt Grundidee, Annahmen, Wochenverteilung, Phasen, Progression, Ampelregel, verpasste Einheiten, Kennzahlen und Schlussbemerkung |
-| A7 | Fehler in `plan.json` einbauen (z. B. doppelte `id`; eine `id` aus `retiredExercises` bei einer Übung; `metrics` als Text; `log.fields` mit doppeltem `"reps"` oder unbekanntem Feld) | verständliche Ladefehlermeldung |
-| A8 | Zwei Übungen in `plan.json` tauschen bzw. eine in eine andere Einheit verschieben, neu laden (ohne `CACHE_NAME` zu ändern, Service Worker aktiv) | neue Reihenfolge und Nummern sofort sichtbar; Angaben hinter dem Namen (jüngster Eintrag) bleiben an der Übung |
-| A9 | „Mit KI optimieren“: Anweisung eingeben, „Für KI kopieren“, in einen Texteditor einfügen | Meldung „Kopiert …“; Text enthält Kopf mit Woche/Phase, die Anweisung, die Anleitung, `plan.json` (ohne `number`) und alle Trainings; ohne Anweisung „keine“. Ohne Zwischenablage (z. B. `http://` über die Netzwerk-IP): Datei `ki-paket-…md` |
+| A7 | Testplan mit Fehler mit „Plan laden“ laden (z. B. doppelte `id`; eine `id` aus `retiredExercises` bei einer Übung; `metrics` als Text; `log.fields` mit doppeltem `"reps"` oder unbekanntem Feld) | verständliche Meldung, die von „der Plandatei“ spricht; geltender Plan unverändert |
+| A8 | Testplan, in dem zwei Übungen getauscht bzw. eine in eine andere Einheit verschoben ist, mit „Plan laden“ laden | neue Reihenfolge und Nummern sofort sichtbar; Angaben hinter dem Namen (jüngster Eintrag) bleiben an der Übung |
+| A9 | „Mit KI optimieren“: Anweisung eingeben, „Für KI kopieren“, in einen Texteditor einfügen | Meldung „Kopiert …“; Text enthält Kopf mit Woche/Phase, die Anweisung, die Anleitung, den geltenden Plan unverändert (ohne `number`) und alle Trainings; ohne Anweisung „keine“. Ohne Zwischenablage (z. B. `http://` über die Netzwerk-IP): Datei `ki-paket-…md`. Die Erklärung der Karte nennt „Plan laden“ |
 
 ## B. Bei Änderungen am Protokoll
 
 | # | Schritte | Erwartung |
 |---|---|---|
-| B1 | Local Storage leeren, laden | keine Angaben hinter den Namen, alle Nummernfelder „+“, Zähler „0 / N“, erste Karte als nächste markiert, keine Meldung |
+| B1 | Protokoll leeren, laden | keine Angaben hinter den Namen, alle Nummernfelder „+“, Zähler „0 / N“, erste Karte als nächste markiert, keine Meldung |
 | B2 | Höhe von `#exercise-list` mit leerem Protokoll messen | gleich den Referenzwerten unten (Karten ohne Eintrag sind so hoch wie ohne Protokoll) |
 | B3 | „Rumänisches Kreuzheben“ antippen | drei Power-Knöpfe, keiner gedrückt, „ok“ gestrichelt; Status „Noch nicht erfasst – Power wählen zum Speichern“ |
 | B3a | Gewicht 80, Feld verlassen | Bereich bleibt offen; hinter dem Namen „8 Wdh. · 80 kg 🙂“ (Wdh. vorbelegt mit der unteren Soll-Grenze der Phase, z. B. 8), Nummernfeld gefüllt „✓“ (leuchtet kurz auf), Zähler +1, nächste Karte markiert, Status „✓ Heute erfasst“, „ok“ gedrückt |
@@ -55,9 +62,9 @@ Stunden setzen, neu laden.
 | B10 | Neu laden; App-Update (`CACHE_NAME` hochzählen, zweimal laden) | alle Werte erhalten |
 | B11 | DevTools → Network → Offline, Wert ändern, neu laden | gespeichert |
 | B12 | Nummernfeld per Tastatur (Tab, Enter) | öffnet/schließt, `aria-expanded` wechselt |
-| B13 | „Sichern“, Local Storage leeren, „Wiederherstellen“ | alle Trainings wieder da, Meldung „… neu“ |
+| B13 | „Sichern“, Protokoll leeren, „Wiederherstellen“ | alle Trainings wieder da, Meldung „… neu“ |
 | B14 | Nach dem Sichern einen Wert ändern, ältere Datei wiederherstellen | neuerer Gerätestand bleibt („unverändert“) |
-| B15 | `plan.json` als Sicherung wählen | Fehlermeldung, Daten unverändert |
+| B15 | Prüfplan als Sicherung wählen | Fehlermeldung, Daten unverändert |
 | B16 | Dokument im alten Format (Schema 1 mit `sets`) in den Local Storage legen, laden | umgewandelt (höchstes Gewicht, längste Zeit, Kommentar, Power ok); alter Stand unter `trainingsplan.log.backup` |
 | B16a | Dokument mit Schema 2 (ohne `currentWeek`) in den Local Storage legen, laden | Schema 3, `currentWeek` = aus `startDate` berechnete Woche mit `changedAt: null`, Kopf zeigt diese Woche; Trainings unverändert; alter Stand unter `trainingsplan.log.backup` |
 | B16b | Woche einstellen, „Sichern“, Local Storage leeren, „Wiederherstellen“; danach am Gerät eine Woche weiter und dieselbe Datei erneut; zuletzt eine Sicherung mit Schema 2 | erst „… Woche N übernommen.“ samt Phase; dann bleibt die Gerätewoche; Schema 2: Trainings übernommen, Woche unverändert |
@@ -66,7 +73,11 @@ Stunden setzen, neu laden.
 | B16e | Nur nach der einmaligen Umwandlung (Feature 001): umgewandelte Sicherung aus `daten/` mit „Wiederherstellen“ einlesen; `git status` | Durchsicht-Tabelle lag vor; Meldung „… aktualisiert“ für die geänderten Trainings; übernommene Wdh. hinter dem Namen bzw. in „Letztes Mal“, Kommentare unverändert; die Datei erscheint nicht in `git status` |
 | B17 | `schema` auf 99 setzen, laden, Wert ändern bzw. „+“ antippen | Hinweis „neuere App-Version“, Woche bleibt, nichts wird überschrieben |
 | B18 | Unlesbaren Text unter `trainingsplan.log.v1` ablegen, laden | Meldung, Stand unter `trainingsplan.log.defekt`, App läuft leer weiter |
-| B19 | Namen einer Übung in `plan.json` ändern (`id` gleich) | Angaben hinter dem Namen bleiben |
+| B19 | Testplan mit geändertem Namen einer Übung (`id` gleich) laden | Angaben hinter dem Namen bleiben |
+| B20 | Prüfplan laden, Trainings erfassen, „Sichern“; Datei ansehen. Dann Speicher leeren (Ladeansicht), dort „Wiederherstellen“ | Datei enthält den geltenden Plan unverändert (nicht den vorherigen); in der Ladeansicht ohne Rückfrage Trainings und Plan zurück, Meldung „… neu. Plan „Titel“ übernommen.“, danach sofort die Einheitenansicht mit der gesicherten Woche |
+| B21 | Speicher leeren, nur einen Plan laden (keine Trainings), „Sichern“; danach dieselbe Sicherung bei gleichem Plan wiederherstellen; dann einen anderen Plan laden und die Sicherung erneut wiederherstellen (einmal „Abbrechen“, einmal „Ja“) | „Sichern“ ist ohne Trainings möglich; gleicher Plan: keine Rückfrage, Plan unverändert; anderer Plan: Rückfrage mit beiden Titeln und Ständen, Abbrechen → Plan bleibt, „Plan nicht übernommen.“, Trainings trotzdem zusammengeführt; Ja → Plan ersetzt, bisheriger als vorheriger Plan |
+| B22 | In einer Sicherung den Plan ungültig machen (z. B. doppelte Übungs-`id`), wiederherstellen – einmal mit geltendem Plan, einmal in der Ladeansicht | Trainings übernommen, Plan nicht; Meldung nennt den Grund; geltender Plan unverändert bzw. Ladeansicht bleibt |
+| B23 | Sicherung ohne Plan (Schema 4 sowie Schema 2/3) wiederherstellen – mit Plan und in der Ladeansicht; danach Protokoll im Local Storage ansehen | ohne Fehler eingelesen, kein Planschritt, keine Plan-Meldung; Ladeansicht bleibt (dort „Sichern“ jetzt möglich); Protokoll bleibt `schema: 4` ohne neues Feld |
 
 ### Referenz für B2
 
@@ -90,9 +101,11 @@ Schrift ab; entscheidend ist der Vergleich im selben Browser vor und nach einer 
 ## C. Bei Änderungen am Service Worker
 
 `CACHE_NAME` hochgezählt, neue Dateien in `APP_SHELL`; einmal online laden, dann offline neu
-laden → App vollständig (auch Plan und „Für KI kopieren“), Protokoll unverändert. `plan.json`
-ändern und online neu laden → neuer Plan ohne Hochzählen; Network-Throttling „Offline“ bzw. sehr
-langsam → nach höchstens 4 s der zuletzt geladene Plan.
+laden → App vollständig (auch Plan und „Für KI kopieren“), Protokoll und gespeicherter Plan
+unverändert. DevTools → Network: Es wird kein `plan.json` angefordert, auch nicht beim
+Service-Worker-Install. `plan-anleitung.md` ändern und online neu laden → neuer Text ohne
+Hochzählen; Network-Throttling „Offline“ bzw. sehr langsam → nach höchstens 4 s der zuletzt
+geladene Stand.
 
 ## D. Auf dem iPhone (vor dem ersten echten Training mit einer neuen Version)
 
@@ -104,3 +117,23 @@ langsam → nach höchstens 4 s der zuletzt geladene Plan.
 3. Flugmodus: Eintrag erfassen → gespeichert.
 4. „Sichern“ → Teilen-Dialog, „In Dateien sichern“; Datei per „Wiederherstellen“ wieder einlesbar.
 5. „Für KI kopieren“ → „Kopiert …“; in Notizen einfügen → vollständiger Text.
+6. Plandatei (per iCloud Drive oder AirDrop) in die Dateien-App legen; in der Home-Bildschirm-App
+   in der Ladeansicht bzw. unter „Mein Plan“ „Plan laden“ → Datei wählbar, Plan gilt sofort;
+   vorhandene Trainings erscheinen an ihren Übungen.
+7. App aus dem App-Umschalter wischen, Flugmodus, öffnen → Plan gilt weiter; „Sichern“ → Datei
+   enthält den Plan.
+
+## E. Bei Änderungen am Laden und Speichern des Plans
+
+| # | Schritte | Erwartung |
+|---|---|---|
+| E1 | Speicher leeren, laden (Network-Tab offen) | Ladeansicht: App-Name, Erklärung, „Plan laden“, „Protokoll sichern“ („Sichern“ gesperrt, „Wiederherstellen“ verfügbar); keine Woche, Einheit, Übung, kein „Sicherheit zuerst“, „Kürzel & Bedienung“, „Plan & Progression“, „Mein Plan“, „Mit KI optimieren“, kein „Vorherigen Plan wiederherstellen“; `plan.json` wird nicht angefordert; 320 und 390 px ohne Querscrollen, Knöpfe mindestens 44 × 44 px, Hell/Dunkel lesbar; Local Storage danach ohne Protokoll |
+| E2 | In E1 den Prüfplan laden; dann Woche 6 einstellen, eine Einheit wählen, Übung öffnen; Testplan mit geändertem Titel und geändertem Text einer Sicherheitsregel laden (ohne Trainings) | erster Plan: ohne Rückfrage, sofort Einheitenansicht mit der aus `startDate` berechneten Woche, „Sicherheit zuerst“ vorhanden, „Mein Plan“ ohne „Vorherigen Plan wiederherstellen“. Zweiter Plan: keine Rückfrage; sofort (ohne Neuladen) neuer Titel im Kopf, neue Sicherheitsregel, „Plan & Progression“ aus dem neuen Plan; Woche 6, Phase der Woche, gleiche Einheit, kein Protokollbereich offen, Aufwärmen offen; Meldung „Plan „Titel“ geladen.“; „geladen am …“; „Vorherigen Plan wiederherstellen“ mit dem Titel des Prüfplans. Testplan mit nur 8 Wochen bei eingestellter Woche 10 → „Woche 8 von 8“, gespeicherte Woche bleibt 10 |
+| E3 | Als Plan laden (in der Ladeansicht und unter „Mein Plan“): Textdatei ohne JSON; Plan mit doppelter `id`; Plan mit `log.fields` `["weight", "addedWeight"]`; eine Protokoll-Sicherung; Dateiauswahl abbrechen | jeweils verständliche Meldung in der Meldungszeile („Plandatei“; bei der Sicherung Hinweis auf „Wiederherstellen“); geltender Plan bzw. Ladeansicht und Protokoll unverändert; Abbrechen ohne Meldung |
+| E4 | Trainings zu Übung X erfassen. Testplan ohne X laden (Abbrechen, dann erneut und bestätigen); Testplan, in dem X in `retiredExercises` steht, mit gleichem Titel; Testplan mit allen Übungen, aber anderem Titel | ohne X: Rückfrage nennt X mit Namen und Zahl der Trainings und „Die Einträge bleiben gespeichert.“; Abbrechen ändert nichts; nach Bestätigen bleiben die Einträge zu X im Local Storage; X in `retiredExercises`: keine Rückfrage; anderer Titel: Rückfrage „Anderer Plan …“ |
+| E5 | Nach E2 „Vorherigen Plan wiederherstellen“, dann erneut; danach zwei Pläne nacheinander laden; neu laden | erst Prüfplan (Knopf nennt den Testplan), dann wieder der Testplan; Meldung „Plan „Titel“ wiederhergestellt.“; nur der zuletzt ersetzte ist als vorheriger angeboten; Neuladen behält geltenden und vorherigen Plan; es gibt keinen Weg zurück zur Ladeansicht |
+| E6 | Plan laden; neu laden; offline neu laden; App-Update (`CACHE_NAME` hochzählen, zweimal laden) | Plan gilt jedes Mal, ohne Netz; Protokoll unverändert |
+| E7 | Speichern verhindern (z. B. `setItem` in der Konsole überschreiben), Plan laden, neu laden | Plan gilt bis zum Neuladen; Meldung „Plan nur bis zum Schließen der App geladen …“; danach wieder der vorher gespeicherte Plan bzw. die Ladeansicht |
+| E8 | Nach E5 den gespeicherten Plan im Local Storage unlesbar machen bzw. eine doppelte `id` einbauen, neu laden | Ladeansicht mit Meldung (Grund, Bitte um korrigierten Plan); der Stand liegt beiseitegelegt im Local Storage (nicht gelöscht); „Vorherigen Plan wiederherstellen“ wird angeboten und stellt den vorherigen Plan her; Protokoll unverändert |
+| E9 | Protokoll mit Trainings, aber ohne gespeicherten Plan (Plan-Schlüssel löschen, Stand vorher notieren), laden; „Sichern“; dann Prüfplan laden | Ladeansicht; Protokoll im Local Storage vor „Sichern“ byte-gleich (keine Woche gesetzt, kein `updatedAt` geändert), nach „Sichern“ nur `lastExportAt` und `updatedAt` verändert; „Sichern“ liefert eine Datei mit allen Trainings ohne Plan; nach dem Laden: Trainings erscheinen an ihren Übungen, eingestellte Woche aus dem Protokoll; fehlt eine Übungs-ID, Rückfrage mit der ID |
+| E10 | `git ls-files`, `git status`; `sw.js`, plan-anleitung.md, docs/datenformate.md, docs/architektur.md, README.md, CLAUDE.md durchsehen | kein `plan.json` und keine andere Plandatei im Repository; `daten/plan.json` vorhanden, aber nicht in `git status`; `sw.js` nennt `plan.json` weder in `APP_SHELL` noch in `NETWORK_FIRST`; kein Dokument verweist auf einen Plan im Repository oder auf Planänderungen per Commit; Agenten-Arbeitsweise über `daten/` beschrieben |

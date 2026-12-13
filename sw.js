@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE_NAME = "trainingsplan-v19";
+const CACHE_NAME = "trainingsplan-v22";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -18,8 +18,8 @@ const APP_SHELL = [
   "./js/ui-exercise.js",
   "./js/ui-info.js",
   "./js/ui-log-panel.js",
+  "./js/ui-plan.js",
   "./js/ui-workout.js",
-  "./plan.json",
   "./plan-anleitung.md",
   "./manifest.webmanifest",
   "./icons/apple-touch-icon.png",
@@ -29,9 +29,10 @@ const APP_SHELL = [
   "./icons/icon-maskable-512.png"
 ];
 
-// Inhalte, die sich ohne App-Update ändern dürfen: bei Netz immer frisch (network-first), ohne
-// Netz oder bei zu langsamer Antwort aus dem Cache. Für sie muss CACHE_NAME nicht hochgezählt werden.
-const NETWORK_FIRST = ["plan.json", "plan-anleitung.md"];
+// Inhalt, der sich ohne App-Update ändern darf: bei Netz immer frisch (network-first), ohne Netz
+// oder bei zu langsamer Antwort aus dem Cache. Dafür muss CACHE_NAME nicht hochgezählt werden.
+// Der Plan gehört nicht dazu: Er liegt im Browserspeicher des Geräts, nicht im Cache.
+const NETWORK_FIRST = ["plan-anleitung.md"];
 // So lange wird auf das Netz gewartet, bevor der Stand aus dem Cache gilt (Millisekunden)
 const NETWORK_TIMEOUT_MS = 4000;
 

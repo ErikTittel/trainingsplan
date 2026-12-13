@@ -7,7 +7,7 @@ import { localDate, DATE_PATTERN } from "./calendar.js";
 export const LOG_APP = "trainingsplan-log";
 export const LOG_SCHEMA = 4;
 
-// Werte, die eine Übung laut plan.json (log.fields) erfassen kann:
+// Werte, die eine Übung laut Plan (log.fields) erfassen kann:
 // reps = Wiederholungen pro Satz (eine Zahl je Übung), weight = Gewicht,
 // addedWeight = Zusatzlast zum Körpergewicht (gespeichert als weight), seconds = Zeit
 export const LOG_FIELDS = ["reps", "weight", "addedWeight", "seconds"];
@@ -248,11 +248,13 @@ export function lastEntry(log, exerciseId, excludeSessionId = null, requiredFiel
 // Sicherung (Export/Import)
 // ---------------------------------------------------------------------------
 
-// Inhalt der Sicherungsdatei.
-export function exportLog(log) {
+// Inhalt der Sicherungsdatei. planSource = der geltende Plan (unveränderter Inhalt der Plandatei)
+// oder null; er kommt als freiwilliges Feld `plan` mit hinein, das Protokollformat bleibt gleich.
+export function exportLog(log, planSource = null) {
+  const doc = planSource ? { ...log, plan: planSource } : log;
   return {
     filename: `trainingsprotokoll-${localDate()}.json`,
-    text: JSON.stringify(log, null, 2)
+    text: JSON.stringify(doc, null, 2)
   };
 }
 
@@ -260,7 +262,8 @@ export function markExported(log) {
   log.lastExportAt = new Date().toISOString();
 }
 
-// Prüft den Text einer Sicherungsdatei. Ergebnis: { doc } oder { error }.
+// Prüft den Text einer Sicherungsdatei. Ergebnis: { doc } oder { error }. Ein enthaltener Plan
+// (doc.plan) wird hier nicht geprüft – das macht plan.js, ohne die Trainings zu blockieren.
 export function parseImport(text) {
   let doc;
   try {

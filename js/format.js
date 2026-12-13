@@ -63,7 +63,7 @@ export function shortWorkoutTitle(title) {
   return title.replace(/^Einheit \d+\s*[–-]\s*/, "");
 }
 
-// Kürzt wiederkehrende Begriffe nur für die Anzeige (plan.json bleibt unverändert).
+// Kürzt wiederkehrende Begriffe nur für die Anzeige (der Plan bleibt unverändert).
 export function abbreviate(text) {
   return text.replace(/\/Seite/g, "/S.");
 }
@@ -85,7 +85,7 @@ export function formatTempo(tempo) {
 
 // Kurzform eines Protokolleintrags, z. B. "10 Wdh. · 80 kg 🙂", "5 Wdh. · +5 kg 💪",
 // "4 Wdh. · 30 s 🙂", "40 s · 10 kg 🙂". Die Wiederholungen stehen immer zuerst.
-// logSpec = log-Angabe der Übung aus plan.json. Ergebnis: { text, spoken } (spoken für Screenreader).
+// logSpec = log-Angabe der Übung aus dem Plan. Ergebnis: { text, spoken } (spoken für Screenreader).
 export function formatEntry(entry, logSpec) {
   const parts = [];
   const spoken = [];
@@ -140,4 +140,35 @@ export function trainingDetail(session, totalWeeks) {
   parts.push(`${day}.${month}.`);
   if (session.deload) parts.push("Entl.");
   return parts.join(" · ");
+}
+
+// Text der Rückfrage vor dem Laden oder Ersetzen eines Plans (conflicts: Ergebnis von
+// compareWithLog in plan.js).
+export function describePlanChange(conflicts) {
+  const lines = ["Der neue Plan passt nicht ganz zu deinem Protokoll:"];
+  if (conflicts.titleChange) {
+    lines.push(`• Anderer Plan: „${conflicts.titleChange.to}“ statt „${conflicts.titleChange.from}“.`);
+  }
+  if (conflicts.missing.length) {
+    lines.push("• Zu diesen Übungen gibt es Einträge, die im neuen Plan fehlen:");
+    for (const item of conflicts.missing) {
+      lines.push(`   – ${item.name} (${item.sessions} ${item.sessions === 1 ? "Training" : "Trainings"})`);
+    }
+  }
+  lines.push("", "Die Einträge bleiben gespeichert. Plan trotzdem laden?");
+  return lines.join("\n");
+}
+
+// „geladen am 13.12.2026“ aus einem ISO-Zeitstempel (null/ungültig → null)
+export function formatLoadedDate(isoTimestamp) {
+  const date = isoTimestamp ? new Date(isoTimestamp) : null;
+  if (!date || Number.isNaN(date.getTime())) return null;
+  return date.toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric" });
+}
+
+// „Titel“ (Stand: 12. Oktober 2026) – ein Plan in einer Rückfrage
+export function describePlanLine(rawPlan) {
+  const title = typeof rawPlan.title === "string" ? rawPlan.title : "ohne Titel";
+  const created = typeof rawPlan.created === "string" && rawPlan.created ? ` (Stand: ${rawPlan.created})` : "";
+  return `„${title}“${created}`;
 }

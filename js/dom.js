@@ -1,5 +1,5 @@
 // Kleine Helfer zum Aufbau der Oberfläche. Inhalte werden immer als Text gesetzt
-// (textContent), nie als HTML (innerHTML) – so kann nichts aus plan.json oder dem
+// (textContent), nie als HTML (innerHTML) – so kann nichts aus der Plandatei oder dem
 // Protokoll als Code ausgeführt werden.
 
 export function makeElement(tag, className, text) {

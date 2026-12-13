@@ -9,7 +9,7 @@ import { makeElement, makeButton } from "./dom.js";
 import { DEFAULT_POWER, LIMITS, POWER_LEVELS, isValidValue, parseNumber } from "./log.js";
 import { POWER_DISPLAY, formatEntry, formatNumber, repsTarget, trainingDetail } from "./format.js";
 
-// Standard-Schrittweite der Gewichtsknöpfe in kg (plan.json: log.step)
+// Standard-Schrittweite der Gewichtsknöpfe in kg (Plan: log.step)
 const DEFAULT_WEIGHT_STEP = 2.5;
 // Zeitknöpfe: Schrittweite und Startwert beim ersten "+" in einem leeren Feld (Sekunden)
 const SECONDS_STEP = 5;

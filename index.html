@@ -18,9 +18,9 @@
   <main class="app-shell">
     <header class="app-header">
       <h1 id="plan-title">Trainingsplan</h1>
-      <div class="week-control">
+      <div class="week-control" data-plan-only hidden>
         <div class="week-text" aria-live="polite">
-          <p id="plan-subtitle" class="plan-subtitle">Trainingsplan wird geladen …</p>
+          <p id="plan-subtitle" class="plan-subtitle"></p>
           <p id="week-phase" class="week-phase" hidden></p>
         </div>
         <button id="week-back" class="week-button" type="button" hidden>−</button>
@@ -28,7 +28,14 @@
       </div>
     </header>
 
-    <section class="day-section" aria-labelledby="workout-title">
+    <section id="plan-empty" class="empty-plan" hidden>
+      <p>Noch kein Plan geladen. Lade deinen Plan als Datei, z. B. aus der Dateien-App.</p>
+      <button id="plan-load-empty" class="backup-button plan-button" type="button">Plan laden</button>
+      <button id="plan-restore-empty" class="backup-button backup-button-outline plan-button" type="button" hidden></button>
+      <p id="plan-message-empty" class="plan-message" role="status" hidden></p>
+    </section>
+
+    <section class="day-section" data-plan-only hidden aria-labelledby="workout-title">
       <nav id="day-navigation" class="day-navigation" aria-label="Trainingstag" hidden></nav>
       <div class="workout-head">
         <h2 id="workout-title" class="workout-title"></h2>
@@ -43,7 +50,7 @@
       </details>
     </section>
 
-    <section class="exercise-section" aria-labelledby="exercise-heading">
+    <section class="exercise-section" aria-labelledby="exercise-heading" data-plan-only hidden>
       <div class="section-heading">
         <h2 id="exercise-heading">Übungen</h2>
         <span id="exercise-count" class="count-badge"></span>
@@ -54,7 +61,7 @@
     </section>
 
     <section class="notice-section">
-      <details class="info-card">
+      <details class="info-card" data-plan-only hidden>
         <summary>
           <span class="summary-icon" aria-hidden="true">!</span>
           <span><strong>Sicherheit zuerst</strong><small>Schmerzregel und wichtige Hinweise</small></span>
@@ -63,7 +70,7 @@
         <div id="safety-rules" class="info-content"></div>
       </details>
 
-      <details class="info-card">
+      <details class="info-card" data-plan-only hidden>
         <summary>
           <span class="summary-icon legend-icon" aria-hidden="true">?</span>
           <span><strong>Kürzel &amp; Bedienung</strong><small>Was die Zeichen auf den Karten bedeuten</small></span>
@@ -93,13 +100,31 @@
         </div>
       </details>
 
-      <details class="info-card">
+      <details class="info-card" data-plan-only hidden>
         <summary>
           <span class="summary-icon progression-icon" aria-hidden="true">↗</span>
           <span><strong>Plan &amp; Progression</strong><small>Grundidee, Woche, Phasen, Regeln und Kennzahlen</small></span>
           <span class="chevron" aria-hidden="true"></span>
         </summary>
         <div id="plan-details" class="info-content"></div>
+      </details>
+
+      <details class="info-card" data-plan-only hidden>
+        <summary>
+          <span class="summary-icon plan-icon" aria-hidden="true">☰</span>
+          <span><strong>Mein Plan</strong><small id="my-plan-hint"></small></span>
+          <span class="chevron" aria-hidden="true"></span>
+        </summary>
+        <div id="my-plan-panel" class="info-content">
+          <p id="my-plan-name"></p>
+          <p id="my-plan-loaded"></p>
+          <p>Der Plan liegt nur auf diesem Gerät. Einen neuen Plan lädst du als Datei, z. B. aus der Dateien-App; deine Einträge bleiben dabei erhalten.</p>
+          <div class="backup-actions">
+            <button id="plan-load-card" class="backup-button plan-button" type="button">Plan laden</button>
+            <button id="plan-restore-card" class="backup-button backup-button-outline plan-button" type="button" hidden></button>
+          </div>
+          <p id="plan-message-card" class="plan-message" role="status" hidden></p>
+        </div>
       </details>
 
       <details class="info-card">
@@ -120,14 +145,14 @@
         </div>
       </details>
 
-      <details class="info-card">
+      <details class="info-card" data-plan-only hidden>
         <summary>
           <span class="summary-icon ai-icon" aria-hidden="true">✦</span>
           <span><strong>Mit KI optimieren</strong><small>Plan und Leistungsdaten für einen KI-Chat kopieren</small></span>
           <span class="chevron" aria-hidden="true"></span>
         </summary>
         <div class="info-content">
-          <p>Kopiert Anleitung, Trainingsplan, alle Leistungsdaten und deine Anweisungen als Text. In einen KI-Chat einfügen; die KI antwortet mit Änderungen und einer neuen <code>plan.json</code>, die per Commit ins Repository kommt.</p>
+          <p>Kopiert Anleitung, Trainingsplan, alle Leistungsdaten und deine Anweisungen als Text. In einen KI-Chat einfügen; die KI antwortet mit Änderungen und einer neuen Plandatei. Speichere sie als <code>.json</code>-Datei (z. B. in der Dateien-App) und lade sie unter „Mein Plan“ mit „Plan laden“.</p>
           <label class="ai-label" for="ai-instructions">Zusätzliche Anweisungen (optional)</label>
           <textarea id="ai-instructions" class="ai-instructions" rows="4" placeholder="z. B. Knie links meldet 3/10 bei Shrimp-Squats; Clean stagniert seit W5"></textarea>
           <div class="backup-actions">
@@ -138,6 +163,7 @@
       </details>
     </section>
 
+    <input id="plan-file" type="file" accept="application/json,.json" hidden>
     <p id="load-error" class="load-error" role="alert" hidden></p>
   </main>
 

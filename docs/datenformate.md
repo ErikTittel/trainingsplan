@@ -5,14 +5,14 @@ Maßgebliche Beschreibung beider Datenbestände der App. Die Regeln dahinter ste
 
 | | **Plan (Soll)** | **Protokoll (Ist)** |
 |---|---|---|
-| Ort | `plan.json` im Repository | `localStorage` auf dem Gerät |
-| Wer schreibt | Mensch oder KI-Agent, per Commit ([plan-anleitung.md](../plan-anleitung.md)) | App, bei jeder Eingabe |
+| Ort | Plandatei des Nutzers, im `localStorage` des Geräts gespeichert (B1); im Repository liegt kein Plan | `localStorage` auf dem Gerät |
+| Wer schreibt | Mensch oder KI ([plan-anleitung.md](../plan-anleitung.md)) als Datei; die App speichert sie unverändert beim Laden mit „Plan laden“ | App, bei jeder Eingabe |
 | Inhalt | Phasen, Einheiten, Übungen, Hinweise | Trainings mit je einem Eintrag pro Übung |
-| Code | [js/plan.js](../js/plan.js) (lesen, prüfen, aufbereiten) | [js/log.js](../js/log.js) (Regeln), [js/log-storage.js](../js/log-storage.js) (Speicher) |
+| Code | [js/plan.js](../js/plan.js) (prüfen, aufbereiten, mit dem Protokoll vergleichen), [js/log-storage.js](../js/log-storage.js) (Speicher) | [js/log.js](../js/log.js) (Regeln), [js/log-storage.js](../js/log-storage.js) (Speicher) |
 | Verbindung | – | über `workoutId` und Übungs-`id` |
 
 ```text
-plan.json                              Protokoll (localStorage)
+Plandatei                              Protokoll (localStorage)
 ─────────                              ────────────────────────
 workouts[] (id: "e1")  ◄─────────────  session.workoutId
   └─ exercises[] (id: "rdl")  ◄──────  session.entries["rdl"]
@@ -22,20 +22,22 @@ workouts[] (id: "e1")  ◄─────────────  session.worko
 
 ---
 
-## Teil A – `plan.json`
+## Teil A – Plandatei
 
-`plan.json` ist die einzige Quelle der Trainingsinhalte und der Planstruktur; es gibt keine
-weitere Fassung des Plans (die Lesefassung zeigt die App selbst, das ursprüngliche PDF liegt nur
-noch als Archiv unter `docs/archiv/`). Die App liest die Datei nur. Wie Menschen und KI-Agenten
-den Plan ändern, ohne Leistungsdaten zu verlieren: [plan-anleitung.md](../plan-anleitung.md).
+Die Plandatei (JSON, UTF-8) ist die einzige Quelle der Trainingsinhalte und der Planstruktur; es
+gibt keine weitere Fassung des Plans (die Lesefassung zeigt die App selbst). Jeder Nutzer hat seine eigene Datei; im Repository
+liegt keine. Die App liest sie nur: Der Nutzer lädt sie mit „Plan laden“, die App prüft sie (A7)
+und speichert sie unverändert auf dem Gerät (B1). Wie Menschen und KI-Agenten den Plan ändern, ohne
+Leistungsdaten zu verlieren: [plan-anleitung.md](../plan-anleitung.md). Der Dateiname ist
+beliebig (üblich: `plan.json`); Agenten legen Plandateien nur unter `daten/` ab.
 
 ### A1. Oberste Ebene
 
 | Feld | Pflicht | Verwendet für |
 |---|---|---|
-| `title` | ja | Überschrift |
-| `created` | ja | Stand des Plans (Text); derzeit nicht angezeigt |
-| `startDate` | nein | `JJJJ-MM-TT`, geplanter Beginn von Woche 1 – nur Startwert der aktuellen Woche beim allerersten Start (daraus berechnete Woche, begrenzt auf den Plan; ohne Startdatum Woche 1). Danach stellt der Nutzer die Woche selbst ein (`currentWeek`, B2). |
+| `title` | ja | Überschrift (nichtleerer Text); an ihm erkennt die App „anderer Plan“ |
+| `created` | ja | Stand des Plans (Text); angezeigt in „Mein Plan“ und in Rückfragen |
+| `startDate` | nein | `JJJJ-MM-TT`, geplanter Beginn von Woche 1 – nur Startwert der aktuellen Woche, solange noch keine eingestellt ist (beim ersten Anzeigen eines Plans; daraus berechnete Woche, begrenzt auf den Plan; ohne Startdatum Woche 1). Danach stellt der Nutzer die Woche selbst ein (`currentWeek`, B2). |
 | `safetyRules[]` | ja | „Sicherheit zuerst“: `title`, `text` (darf leer sein), `subItems[]` |
 | `periodization.phases[]` | ja | Phasen, siehe A2 |
 | `periodization.deloadNote`, `workoutGeneralNotes.breaks`, `workoutGeneralNotes.tempoNotation`, `phaseProgressionRules[]` | ja | „Plan & Progression“ |
@@ -121,7 +123,12 @@ einen lesbaren Namen (auch im KI-Paket, Teil C).
 
 ### A7. Prüfung beim Laden
 
-`plan.js` bricht mit einer verständlichen Meldung ab, wenn: keine Phasen oder Einheiten vorhanden
+`plan.js` lehnt eine Plandatei mit einer verständlichen Meldung ab (sie spricht von „der Plandatei“),
+wenn: sie kein JSON-Objekt ist; `title` kein nichtleerer Text ist, `safetyRules` nicht aus
+`{ title, text?, subItems }` (Texte, `subItems` Textliste) besteht, `periodization.deloadNote`,
+`workoutGeneralNotes.breaks` oder `workoutGeneralNotes.tempoNotation` kein Text oder
+`phaseProgressionRules` keine Textliste ist (alles, was „Sicherheit zuerst“ und „Plan &
+Progression“ anzeigen); eine Einheit keinen `title` hat; keine Phasen oder Einheiten vorhanden
 sind; Phasenwochen nicht lückenlos bei 1 beginnen oder eine Entlastungswoche außerhalb ihrer Phase
 liegt; eine `id` fehlt, ungültig ist oder doppelt vorkommt; eine Übung eine `id` aus `retiredExercises`
 benutzt; ein Eintrag in `retiredExercises` keine gültige `id` oder keinen `name` hat; ein
@@ -130,7 +137,18 @@ vorkommt; ein Name fehlt; `warmup` keine `duration` (Text) oder keine nichtleere
 oder ein Schritt weder Text noch `{ title, items }` mit mindestens einem Punkt ist; `log.fields`
 keine Liste ist, ein unbekanntes oder doppeltes Feld oder
 `weight` und `addedWeight` zugleich enthält; `log.step` keine Zahl > 0 ist; ein Phasenwert für eine
-Phase fehlt oder den falschen Typ hat.
+Phase fehlt oder den falschen Typ hat. Dieselbe Prüfung gilt beim Start für den gespeicherten Plan
+und für einen Plan aus einer Sicherung.
+
+### A8. Prüfung gegen das Protokoll
+
+Vor jedem Laden oder Ersetzen eines Plans (Datei, „Vorherigen Plan wiederherstellen“, Plan aus
+einer Sicherung bei vorhandenem Plan) vergleicht `compareWithLog` (`plan.js`) den neuen Plan mit dem
+Protokoll: (a) Übungs-IDs, zu denen es Einträge gibt und die im neuen Plan weder unter den Übungen
+noch in `retiredExercises` stehen (mit Namen aus dem geltenden Plan bzw. seinen `retiredExercises`,
+ohne geltenden Plan die ID, und Zahl der Trainings); (b) bei vorhandenem geltendem Plan und
+Trainings: abweichender `title` = „anderer Plan“. Trifft eines zu, fragt die App nach; die Einträge
+bleiben in jedem Fall gespeichert (B8).
 
 ---
 
@@ -144,9 +162,16 @@ Phase fehlt oder den falschen Typ hat.
 | `trainingsplan.log.backup` | Stand vor der letzten Migration | bei Migration |
 | `trainingsplan.log.defekt` | unlesbarer Stand | beim Laden, falls gefunden |
 | `trainingsplan.view` | Anzeigezustand (kein Protokoll), siehe unten | bei Auswahl, Aufklappen, Scrollen, Verlassen der App |
+| `trainingsplan.plan` | geltender Plan: `{ "loadedAt": Zeitstempel, "plan": <Inhalt der Plandatei, unverändert> }` | beim Laden eines Plans, beim Tauschen mit dem vorherigen Plan, beim Übernehmen aus einer Sicherung |
+| `trainingsplan.plan.previous` | vorheriger Plan, gleiche Form; genau eine Stufe | wenn ein geltender Plan ersetzt wird |
+| `trainingsplan.plan.defekt` | beiseitegelegter unlesbarer oder ungültiger Plan (Rohtext): beim Start gefunden, auch ein unlesbarer vorheriger Plan, oder weil die Anzeige direkt nach dem Laden scheiterte (dann nur, wenn der neue Plan gespeichert wurde, sonst bleibt der alte Stand). Liegt dort schon einer, bekommt der neue den Schlüssel `trainingsplan.plan.defekt.<Zeitstempel>` (Zeitstempel = Millisekunden) | beim Start bzw. nach dem Laden, falls nötig |
 
-Der Schlüsselname bleibt „…v1“; die Formatversion steht im Dokument (`schema`). Der Service
-Worker berührt diese Schlüssel nie.
+Der Schlüsselname des Protokolls bleibt „…v1“; die Formatversion steht im Dokument (`schema`).
+Der Plan hat kein eigenes Schema: Er hat das Format von Teil A und wird bei jedem Start neu
+geprüft (A7). Ist er unlesbar oder besteht er die Prüfung nicht, wird er unter
+`trainingsplan.plan.defekt` beiseitegelegt (nicht gelöscht) und gilt nicht mehr als geltender Plan;
+der vorherige Plan bleibt. Ohne Plan schreibt die App nichts ins Protokoll (auch keine Woche). Der
+Service Worker berührt diese Schlüssel nie, der Plan liegt nicht im Cache.
 
 **Anzeigezustand** `trainingsplan.view`: `{ date, workoutId, phaseId, openExerciseId,
 warmupOpen, scrollY }`. Wird nur übernommen, wenn `date` der heutige Tag ist; unbekannte IDs
@@ -220,7 +245,7 @@ dem Löschen legt es mit dem Eintrag wieder an (`restoreEntry`). Sätze, RPE und
 
 | Wert | Berechnung |
 |---|---|
-| Aktuelle Woche | `currentWeek.number`, begrenzt auf 1 … letzte Planwoche; Phase und Entlastung dazu aus `plan.json`. Fehlt `currentWeek` beim Start, setzt die App `{ number: <Startwert aus startDate>, changedAt: null }` (A1) |
+| Aktuelle Woche | `currentWeek.number`, begrenzt auf 1 … letzte Planwoche; Phase und Entlastung dazu aus dem Plan. Fehlt `currentWeek`, wenn ein Plan angezeigt wird (Start oder Laden), setzt die App `{ number: <Startwert aus startDate>, changedAt: null }` (A1) |
 | Aktuelles Training | `sessions[heute_workoutId]`; sonst das jüngste Training derselben Einheit, das vor weniger als 6 Stunden geändert wurde (Training über Mitternacht); sonst wird es beim ersten Eintrag angelegt |
 | Jüngster Eintrag (hinter Name/Zweck) | heutiger Eintrag, sonst der des Trainings mit dem spätesten `date`; Einträge ohne `reps` erscheinen ohne Wdh. |
 | Letztes Mal (im offenen Bereich) | jüngster Eintrag ohne das aktuelle Training; gezeigt, sobald es ihn gibt |
@@ -247,7 +272,10 @@ dem Löschen legt es mit dem Eintrag wieder an (`restoreEntry`). Sätze, RPE und
 ### B7. Sicherungsdatei
 
 - Name `trainingsprotokoll-JJJJ-MM-TT.json`, Typ `application/json`, Inhalt = Protokoll-Dokument
-  (eingerückt).
+  (eingerückt) und – wenn ein Plan geladen ist – das freiwillige Feld `plan` mit dem geltenden Plan
+  (unveränderter Inhalt der Plandatei; der vorherige Plan kommt nicht hinein). `schema` bleibt 4;
+  ältere App-Versionen ignorieren `plan`. Eine Sicherung ist möglich, sobald es Trainings oder einen
+  Plan gibt.
 - Gültig, wenn JSON, `app` stimmt, `schema` Ganzzahl ≥ 1 und jedes Training `id`, `date`
   (`JJJJ-MM-TT`), `workoutId`, `updatedAt` und `entries` hat. Sonst Ablehnung ohne Änderung am
   Speicher. Höheres `schema` → Hinweis, die App zu aktualisieren.
@@ -257,10 +285,16 @@ dem Löschen legt es mit dem Eintrag wieder an (`restoreEntry`). Sätze, RPE und
   (`changedAt` gesetzt) und auf dem Gerät nur ein Startwert steht (`changedAt: null`) oder die
   Gerätewoche älter ist. Fehlt sie in der Datei (Schema 2) oder ist sie ungültig, bleibt die
   Gerätewoche; die Trainings werden trotzdem übernommen.
+- Plan (`plan`): wird erst nach dem Zusammenführen der Trainings behandelt. Fehlt er → nichts.
+  Besteht er die Prüfung (A7) nicht → Trainings bleiben übernommen, Plan nicht (Meldung mit Grund).
+  Ist noch kein Plan gespeichert (Ladeansicht) → ohne Rückfrage übernommen (ohne Prüfung gegen das
+  Protokoll, A8). Gleicher Inhalt wie der geltende Plan → nichts. Sonst Rückfrage mit beiden
+  Titeln und Ständen (`created`); bei „Ja“ wie „Plan laden“ (A8, vorheriger Plan).
 
 ### B8. Planänderungen
 
-Regeln für Planänderungen: [plan-anleitung.md](../plan-anleitung.md). Wirkung auf das Protokoll:
+Ein Plan wird als Datei geändert ([plan-anleitung.md](../plan-anleitung.md)) und mit „Plan laden“
+als Ganzes ersetzt (der bisherige Plan wird zum vorherigen). Wirkung auf das Protokoll:
 Name, Beschreibung oder Reihenfolge ändern, auch Verschieben in eine andere Einheit: keine Wirkung
 (die `id` bleibt; „Letztes Mal“ sucht über alle Einheiten). Plan kürzer als die
 eingestellte Woche: gespeicherte Zahl bleibt, angezeigt und vermerkt wird die letzte Planwoche. Geänderte `log.fields`:
@@ -281,9 +315,10 @@ App speichert ihn nicht; die Anweisungen im Eingabefeld werden nicht gemerkt.
 | Kopf | „Trainingsplan optimieren“, Datum, eingestellte Woche, Phase (Nummer und Name, ggf. Entlastungswoche), Zahl der Trainings |
 | Zusätzliche Anweisungen | Text aus dem Eingabefeld, leer = „keine“ |
 | Anleitung | [plan-anleitung.md](../plan-anleitung.md) unverändert, Überschriften eine Ebene tiefer |
-| Aktueller Trainingsplan | `plan.json` unverändert (wie geladen, ohne berechnete Felder) als JSON-Block |
+| Aktueller Trainingsplan | der geltende Plan unverändert (wie geladen, ohne berechnete Felder) als JSON-Block; ohne Plan gibt es die Karte „Mit KI optimieren“ nicht |
 | Leistungsdaten | `{ currentWeek, sessions }` aus dem Protokoll (B2, B3), Trainings nach Datum sortiert, als JSON-Block |
 
 `plan-anleitung.md` lädt die App beim Start vorab (für Safari muss das Schreiben in die
 Zwischenablage ohne Warten auf das Netz geschehen). Die Datei ist die einzige Quelle der
-Bearbeitungsregeln – für das KI-Paket und für Agenten, die direkt im Repository arbeiten.
+Bearbeitungsregeln – für das KI-Paket und für Agenten, die im Repository mit Dateien unter `daten/`
+arbeiten.

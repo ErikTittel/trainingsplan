@@ -16,7 +16,7 @@ Deutsch; Erklärungen verständlich für Grundkenntnisse. Bezeichner im Code eng
 - [docs/verfassung.md](docs/verfassung.md) – verbindliche Regeln, Vorrang vor allem anderen
 - [SPEC.md](SPEC.md) – Oberfläche und Verhalten
 - [docs/architektur.md](docs/architektur.md) – Module, Zustand, Abhängigkeitsregeln, „wo ändere ich was?“
-- [docs/datenformate.md](docs/datenformate.md) – `plan.json`, Protokoll, Migration, Sicherungsdatei
+- [docs/datenformate.md](docs/datenformate.md) – Plandatei, Protokoll, Migration, Sicherungsdatei
 - [docs/pruefung.md](docs/pruefung.md) – manuelle Prüfung vor dem Commit
 
 Ändert sich Verhalten, Aufbau oder Format, im selben Commit das zuständige Dokument nachziehen.
@@ -33,20 +33,22 @@ reload“ nutzen. Prüfumfang je Art der Änderung: [docs/pruefung.md](docs/prue
 ## Regeln, die leicht übersehen werden
 
 - **`CACHE_NAME` in `sw.js` hochzählen** bei jeder Änderung an einer ausgelieferten Datei; neue
-  Dateien in `APP_SHELL` aufnehmen. Ausnahme: `plan.json` und `plan-anleitung.md` (network-first).
+  Dateien in `APP_SHELL` aufnehmen. Ausnahme: `plan-anleitung.md` (network-first).
 - **IDs nie umbenennen oder wiederverwenden** (Übungen, Einheiten, Phasen) – daran hängt das
   Protokoll.
 - Keine Trainingsinhalte und keine Planstruktur (Phasen, Wochen, Entlastungswochen, Trainingstage)
-  im Code – alles in `plan.json` (einzige Quelle, es gibt kein `plan.md`). Planänderungen nach
-  [plan-anleitung.md](plan-anleitung.md): entfernte Übungen in `retiredExercises`, keine Supersätze.
-- Formatänderung an `plan.json` → Prüfung in `js/plan.js` im selben Commit.
+  im Code – alles in der Plandatei des Nutzers (einzige Quelle, im Repository liegt kein Plan, auch
+  kein Beispielplan). Die App lädt sie mit „Plan laden“. Planänderungen nach
+  [plan-anleitung.md](plan-anleitung.md): entfernte Übungen in `retiredExercises`, keine Supersätze;
+  Agenten legen Plandateien nur unter `daten/` ab, nie im Repository, nie in Commit-Nachrichten.
+- Formatänderung an der Plandatei → Prüfung in `js/plan.js` im selben Commit.
 - Formatänderung am Protokoll → `LOG_SCHEMA` erhöhen und Schritt in `MIGRATIONS` (`js/log.js`);
   vorhandene Daten nie verwerfen.
 - Nur `js/log-storage.js` greift auf `localStorage` zu; Fachmodule ohne DOM; Oberfläche nur über
   `makeElement` (kein `innerHTML`).
 - Alle Pfade relativ (Deployment unter `/<repo-name>/`).
-- Erfasste Trainingswerte gehören nie ins Repository (Sicherungsdateien für Agenten nur unter
-  `daten/`, von Git ignoriert).
+- Erfasste Trainingswerte und Pläne des Nutzers gehören nie ins Repository (Sicherungs- und
+  Plandateien für Agenten nur unter `daten/`, von Git ignoriert).
 
 ## Neue Funktionen
 

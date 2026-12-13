@@ -15,7 +15,7 @@ Prüfe den Arbeitsstand (`git diff`, `git status`, auch neue Dateien) gegen:
   SPEC.md: Ist jede Anforderung umgesetzt? Gibt es Umgesetztes, das nicht spezifiziert ist?
 - docs/verfassung.md und die Regeln in CLAUDE.md: `CACHE_NAME` hochgezählt und `APP_SHELL`
   vollständig, IDs unverändert, `LOG_SCHEMA` und `MIGRATIONS` bei Protokolländerungen,
-  plan.json-Prüfung in js/plan.js, localStorage nur in js/log-storage.js, kein `innerHTML`,
+  Prüfung der Plandatei in js/plan.js; kein Plan im Repository, localStorage nur in js/log-storage.js, kein `innerHTML`,
   relative Pfade, keine Trainingsinhalte im Code, keine Trainingswerte im Repository
 - Dokumentation: docs/architektur.md und docs/datenformate.md passen zum neuen Code
 - docs/pruefung.md: welche Abschnitte (A–D) und Zeilen von der Änderung betroffen sind

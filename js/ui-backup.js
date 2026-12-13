@@ -1,4 +1,5 @@
 // Oberfläche: Infokarte „Protokoll sichern“ (Stand anzeigen, Datei weitergeben, Datei wählen).
+// Sie gibt es auch in der Ladeansicht ohne Plan.
 // deliverFile nutzt auch „Für KI kopieren“, wenn die Zwischenablage nicht verfügbar ist.
 
 const elements = {
@@ -25,19 +26,22 @@ export function setupBackup(handlers) {
   });
 }
 
-export function renderBackup(log, writable) {
+// planTitle: Titel des geltenden Plans (der in die Sicherung kommt) oder null ohne Plan
+export function renderBackup(log, writable, planTitle) {
+  const hasPlan = planTitle !== null;
   const sessions = Object.values(log.sessions);
   const count = sessions.length;
   const exported = log.lastExportAt ? new Date(log.lastExportAt) : null;
   const exportedText = exported
     ? `zuletzt gesichert am ${exported.toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric" })}`
     : "noch nie gesichert";
-  elements.status.textContent = `${count} ${count === 1 ? "Training" : "Trainings"} gespeichert · ${exportedText}`;
+  const planText = hasPlan ? ` · mit Plan „${planTitle}“` : "";
+  elements.status.textContent = `${count} ${count === 1 ? "Training" : "Trainings"} gespeichert · ${exportedText}${planText}`;
 
   const newer = sessions.some((session) => !log.lastExportAt || session.updatedAt > log.lastExportAt);
   const old = !exported || Date.now() - exported.getTime() > BACKUP_REMINDER_DAYS * DAY_MS;
   elements.hint.textContent = newer && old ? "Sicherung empfohlen" : "Sichern und Wiederherstellen";
-  elements.exportButton.disabled = count === 0;
+  elements.exportButton.disabled = count === 0 && !hasPlan;
   elements.importButton.disabled = !writable;
 }
 

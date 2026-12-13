@@ -1,10 +1,10 @@
 // Kalender: Datum, Wochentage, Planwoche, Phase und Trainingstag.
 // Rein rechnerisch – kein DOM, kein Speicher. Die Planstruktur (Phasen, Wochen,
-// Entlastungswochen, Trainingstage) kommt aus plan.json, nicht aus diesem Code.
+// Entlastungswochen, Trainingstage) kommt aus dem Plan (Plandatei), nicht aus diesem Code.
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
-// Wochentage, wie sie in plan.json (workouts[].day) stehen. number = Date.getDay().
+// Wochentage, wie sie in der Plandatei (workouts[].day) stehen. number = Date.getDay().
 export const WEEKDAYS = {
   Mo: { number: 1, name: "Montag" },
   Di: { number: 2, name: "Dienstag" },
